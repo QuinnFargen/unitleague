@@ -68,3 +68,13 @@ seeds:
         tests: [not_null]
       - name: edge_type
         tests: [not_null]
+      - name: rarity
+        description: "'Rook' | 'Star' | 'MVP' | 'HOF' (base cost 1 | 2 | 3 | 5). Edge-only, NULL for clv/team."
+
+  - name: idea_enhancement
+    description: >
+      Parked Edge ideas that aren't buildable with today's schema (see enhancement.md for
+      what each needs). Same columns as enhancement. Not loaded; move a row into
+      enhancement.csv once its tracking exists.
+    config:
+      enabled: false

@@ -541,7 +541,7 @@ enum Mock {
         runnerId: 5, bettorId: 42, syndicateId: 1, enhancementId: 20,
         enhancementType: "edge", edgeType: "risk", name: "Underdog Edge",
         description: "Boosts payout on underdog wins.",
-        betType: nil, rarity: "dollar", cost: 1, effect: "payout_mult", value: 1.5,
+        betType: nil, rarity: "Rook", cost: 1, effect: "payout_mult", value: 1.5,
         leagueId: 1, symbol: "bolt.fill", availableAttrValue: nil,
         optionHash: "mockhash_edge"
     )

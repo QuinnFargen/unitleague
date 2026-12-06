@@ -85,7 +85,7 @@ private struct CardEnhancementDef: View {
                             .background(Color.secondary.opacity(0.12))
                             .clipShape(Capsule())
                         if let rarity = def.rarity {
-                            Text(rarity.capitalized)
+                            Text(rarity)
                                 .font(.caption2.weight(.bold))
                                 .foregroundStyle(enhancementRarityColor(rarity))
                                 .padding(.horizontal, 6).padding(.vertical, 3)

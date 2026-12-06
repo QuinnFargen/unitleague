@@ -19,10 +19,10 @@ const SYNDICATE_TYPES = [
 ];
 
 const RARITIES = [
-  { name: "Dollar", cost: 1, note: "Cheap and common. Small, steady bonuses." },
-  { name: "Nickel", cost: 2, note: "Solid upgrades to odds, stake, or balance." },
-  { name: "Dime", cost: 3, note: "Stronger effects that often scale or have conditions." },
-  { name: "Whale", cost: 5, note: "Rare, build-defining effects, usually with a catch." },
+  { name: "Rook", cost: 1, note: "Cheap and common. Small, steady bonuses." },
+  { name: "Star", cost: 2, note: "Solid upgrades to odds, stake, or balance." },
+  { name: "MVP", cost: 3, note: "Stronger effects that often scale or have conditions." },
+  { name: "HOF", cost: 5, note: "Rare, build-defining effects, usually with a catch." },
 ];
 
 export default function Page() {
@@ -110,8 +110,8 @@ export default function Page() {
 
       <h3>Rarity and cost</h3>
       <p>
-        Edges are ranked with betting slang for bet sizes: a “dollar” is $100, a “nickel” $500,
-        and a “dime” $1,000. The rarer the Edge, the more it costs.
+        Edges are ranked like a player’s career: Rook (rookie), Star, MVP, and HOF (Hall of
+        Fame). The rarer the Edge, the more it costs.
       </p>
       <table>
         <thead>

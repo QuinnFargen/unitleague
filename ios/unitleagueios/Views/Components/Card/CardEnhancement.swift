@@ -48,10 +48,10 @@ struct EnhancementSymbolIcon: View {
 
 func enhancementRarityColor(_ rarity: String?) -> Color {
     switch rarity {
-    case "dollar": return .gray
-    case "nickel": return .green
-    case "dime":   return .purple
-    case "whale":  return .orange
+    case "Rook": return .gray
+    case "Star": return .green
+    case "MVP":  return .purple
+    case "HOF":  return .orange
     default:       return .secondary
     }
 }
@@ -108,7 +108,7 @@ struct CardEnhancement: View {
                             .background(Color.secondary.opacity(0.12))
                             .clipShape(Capsule())
                         if let rarity = option.rarity {
-                            Text(rarity.capitalized)
+                            Text(rarity)
                                 .font(.caption2.weight(.bold))
                                 .foregroundStyle(enhancementRarityColor(rarity))
                                 .padding(.horizontal, 6)

@@ -9,10 +9,10 @@ struct ViewLearnUnitLeague: View {
     ]
 
     private let rarities: [[String]] = [
-        ["Dollar", "1", "Cheap and common. Small, steady bonuses."],
-        ["Nickel", "2", "Solid upgrades to odds, stake, or balance."],
-        ["Dime", "3", "Stronger effects that often scale or have conditions."],
-        ["Whale", "5", "Rare, build-defining effects, usually with a catch."],
+        ["Rook", "1", "Cheap and common. Small, steady bonuses."],
+        ["Star", "2", "Solid upgrades to odds, stake, or balance."],
+        ["MVP", "3", "Stronger effects that often scale or have conditions."],
+        ["HOF", "5", "Rare, build-defining effects, usually with a catch."],
     ]
 
     var body: some View {
@@ -62,7 +62,7 @@ struct ViewLearnUnitLeague: View {
             LearnText("If you hit your syndicate's Edge limit, you sell one you hold to make room.")
 
             LearnHeading("Rarity and cost", level: 3)
-            LearnText("Edges are ranked with betting slang for bet sizes: a “dollar” is $100, a “nickel” $500, and a “dime” $1,000. The rarer the Edge, the more it costs.")
+            LearnText("Edges are ranked like a player's career: Rook (rookie), Star, MVP, and HOF (Hall of Fame). The rarer the Edge, the more it costs.")
             LearnTable(header: ["Rarity", "Base cost", "What to expect"], rows: rarities)
 
             LearnCallout("Real books have no Juice that helps you. Every “boost” they offer is priced to keep their edge.")

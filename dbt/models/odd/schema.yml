@@ -203,9 +203,9 @@ models:
       - name: bet_type
         description: "For clv enhancements: 'h2h', 'spread', or 'total'. NULL for edge/team."
       - name: rarity
-        description: "'dollar', 'nickel', 'dime', or 'whale'. Edge-only, NULL for clv/team."
+        description: "'Rook', 'Star', 'MVP', or 'HOF'. Edge-only, NULL for clv/team."
       - name: cost
-        description: "Base cost tier: 1 (dollar), 2 (nickel), 3 (dime), or 5 (whale). Syndicate admins may apply a 2x/3x/4x multiplier on top. NULL for clv/team."
+        description: "Base cost tier: 1 (Rook), 2 (Star), 3 (MVP), or 5 (HOF). Syndicate admins may apply a 2x/3x/4x multiplier on top. NULL for clv/team."
       - name: effect
         description: "The mechanic this edge applies, e.g. odds_add, odds_mult, stake_add, units_add, payout_mult, grant_clv, clv_duplicate, interest, refund_pct, retrigger, copy_left"
       - name: value

@@ -1,0 +1,128 @@
+// src schema
+// https://dbdiagram.io/d/unitleague-src-6b1d672520ca4fa7a81f13f3
+// Source: db/tables/src/*.sql (excludes espn_week and foot_espn box/summary tables)
+// Raw landing tables, one per external source. No relationships shown.
+
+Project unitleague_src {
+  database_type: 'PostgreSQL'
+  Note: 'Raw source data: ESPN schedules, The Odds API, Kalshi and OpenWeather.'
+}
+
+Table src.espn_schedule {
+  league_id smallint [pk, not null]
+  game_id integer [pk, not null]
+  gamedate timestamptz
+  name text
+  shortname text
+  season_year smallint
+  season_type smallint
+  season_slug text
+  status_period smallint
+  home_score smallint
+  home_team text
+  home_abbr text
+  home_short text
+  home_team_id bigint
+  h1 smallint
+  h2 smallint
+  h3 smallint
+  h4 smallint
+  h5 smallint
+  h6 smallint
+  h7 smallint
+  h8 smallint
+  h9 smallint
+  h10 smallint
+  away_score smallint
+  away_team text
+  away_abbr text
+  away_short text
+  away_team_id bigint
+  a1 smallint
+  a2 smallint
+  a3 smallint
+  a4 smallint
+  a5 smallint
+  a6 smallint
+  a7 smallint
+  a8 smallint
+  a9 smallint
+  a10 smallint
+
+  Note: 'Source: ESPN scoreboard API'
+}
+
+Table src.the_odds_api {
+  odd_hash varchar(32) [not null, note: 'md5(id || bookmakers_key || markets_key || market_name || markets_last_update_ts)']
+  id varchar(50) [not null]
+  bookmakers_key varchar(50) [not null]
+  markets_key varchar(50) [not null]
+  market_name varchar(50) [not null]
+  markets_last_update_ts timestamp [not null]
+  sport_key varchar(50)
+  sport_title varchar(50)
+  commence_ts timestamp
+  home_team varchar(100)
+  away_team varchar(100)
+  bookmakers_title varchar(50)
+  price float4
+  point float4
+
+  Note: 'Source: The Odds API'
+}
+
+Table src.kalshi_game {
+  kalshi_hash varchar(32) [not null]
+  event_ticker varchar
+  league_id int2
+  game_dt date
+  pull_dt date
+  home_team varchar
+  away_team varchar
+  home_yes float4
+  home_volume float4
+  home_liquidity float4
+  away_yes float4
+  away_volume float4
+  away_liquidity float4
+  insert_ts timestamp [not null, default: `now()`]
+
+  Note: 'Source: Kalshi'
+}
+
+Table src.weather_forecast {
+  weather_forecast_id bigint [pk, increment]
+  insert_ts timestamp [not null, default: `now()`]
+  lat decimal(8,6) [not null]
+  lon decimal(9,6) [not null]
+  daily_epoch bigint [not null]
+  daily_dt date [not null, note: 'to_timestamp(daily_epoch)::date']
+  num_days_ahead smallint [not null, note: 'current_date - daily_dt']
+  weather_id smallint
+  temp_min decimal(6,3)
+  temp_max decimal(6,3)
+  temp_morn decimal(6,3)
+  temp_eve decimal(6,3)
+  wind_speed decimal(6,3)
+  snow_vol_mm decimal(6,3)
+  rain_vol_mm decimal(6,3)
+
+  Note: 'Source: OpenWeather daily forecast'
+}
+
+Table src.weather_game {
+  weather_game_id bigint [pk, increment]
+  game_id bigint [not null]
+  game_epoch bigint [not null]
+  game_dt date [not null]
+  game_time time [not null]
+  weather_id smallint
+  temp decimal(6,3)
+  wind_speed decimal(6,3)
+  rain_mm_h decimal(6,3)
+  snow_mm_h decimal(6,3)
+  is_hist_avg bit [default: '0']
+  insert_ts timestamp [not null, default: `now()`]
+
+  Note: 'Source: OpenWeather, weather at game time'
+}

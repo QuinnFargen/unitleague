@@ -1,0 +1,153 @@
+// ball schema
+// https://dbdiagram.io/d/unitleague-ball-6b1b77bc6206f531c16e06cb
+// Source: db/tables/ball/*.sql
+// Relationships are logical (the DDL declares no foreign keys).
+// Identity columns are shown as pk even where the DDL omits PRIMARY KEY.
+
+Project unitleague_ball {
+  database_type: 'PostgreSQL'
+  Note: 'Sports reference data: leagues, teams, seasons, weeks, schedules and games.'
+}
+
+Table ball.league {
+  league_id smallint [pk]
+  abbr varchar(3)
+  name varchar(50)
+  yr_orig smallint
+  yr_data smallint
+  sport varchar(20)
+  weather bit [note: '1 outside, 0 indoor stadium']
+}
+
+Table ball.team {
+  team_id int [pk, note: 'Manual values starting at league_id x 10000, grouped by conf/div']
+  league_id smallint [not null]
+  abbr varchar(10) [not null]
+  team_concat varchar(20) [note: 'NBA_LAL']
+  name varchar(50)
+  loc varchar(50) [note: '"CITY, ST"; right 2 = state, used for historical weather averages']
+  conf varchar(20) [note: '1000 increment, 2 per league']
+  div varchar(20) [note: '100 increment']
+  lat decimal(8,6)
+  lon decimal(9,6)
+  weather smallint [note: '0 = dome']
+  town varchar(50)
+  st varchar(50)
+  mascot varchar(50)
+  color varchar(50)
+  region varchar(50)
+  category varchar(50)
+}
+
+Table ball.season {
+  season_id int [pk, increment, note: 'league_id x 100000 + YYYY, e.g. 402011 = MLB 2011']
+  league_id smallint [not null]
+  season_concat varchar(20) [note: 'MLB_2024, NBA_23_24']
+  pre_dt date
+  reg_start_dt date
+  reg_end_dt date
+  post_start_dt date
+  champ_series_start_dt date [note: 'Equal to champ_dt for NFL']
+  champ_dt date
+  yr_var varchar(10) [not null]
+  yr smallint [note: 'Football: regular-season year; others: championship year']
+}
+
+Table ball.week {
+  week_id int [pk, increment, note: 'season_id * 1000 + WW, e.g. 402011024 = MLB 2011 week 24']
+  season_id int [not null]
+  league_id smallint [not null]
+  week_start_dt date [not null]
+  week_end_dt date [not null]
+  week_num smallint [not null, note: 'Same as game for football']
+  week_concat varchar(20) [note: 'MLB_2024_1, NBA_23_24_1']
+  week_name varchar(50) [note: 'pre 1-4, regular, post, bowls, playoff R1-4, championship']
+  is_pre boolean [default: false]
+  is_post boolean [default: false]
+  insert_ts timestamp [not null, default: `now()`]
+}
+
+Table ball.game {
+  game_id bigint [pk, increment]
+  source_game_id int [note: 'ESPN game id']
+  league_id smallint [not null]
+  home_team_id int [not null]
+  away_team_id int [not null]
+  game_dt date [not null]
+  game_time time
+  game_concat varchar [note: 'NBA_LAL_OKC_20241015']
+  h smallint [note: 'Home final score']
+  a smallint [note: 'Away final score']
+  won_team_id int
+  h1 smallint
+  a1 smallint
+  // // Commented out for readability
+  // h2 smallint
+  // a2 smallint
+  // h3 smallint
+  // a3 smallint
+  // h4 smallint
+  // a4 smallint
+  // h5 smallint
+  // a5 smallint
+  // h6 smallint
+  // a6 smallint
+  // h7 smallint
+  // a7 smallint
+  // h8 smallint
+  // a8 smallint
+  // h9 smallint
+  // a9 smallint
+  h10 smallint
+  a10 smallint
+  insert_ts timestamp [not null, default: `now()`]
+  update_ts timestamp
+}
+
+Table ball.sched {
+  sched_id bigint [pk, increment]
+  league_id smallint [not null]
+  season_id int [not null]
+  week_id int
+  team_id int [not null]
+  game_num smallint [not null, note: 'Number in schedule']
+  opp_team_id int [not null]
+  sched_concat varchar [note: 'NBA_23_24_LAL_###_OKC']
+  game_dt date
+  home boolean
+  won boolean
+  team smallint [note: 'Points']
+  opp smallint [note: 'Opponent points']
+  game_id bigint [note: 'Backfilled after game is created']
+  insert_ts timestamp [not null, default: `now()`]
+}
+
+Table ball.meta {
+  meta_id bigint [pk, increment]
+  league_id smallint
+  meta_type varchar(100)
+  meta_key varchar
+  meta_keyid bigint [note: 'Polymorphic: joins to game_id, sched_id or team_id depending on meta_type']
+  meta_value varchar
+  meta_source varchar(100)
+  meta_json json
+  meta_dt date
+  insert_ts timestamp [not null, default: `now()`]
+}
+
+// ---- Relationships ----
+Ref: ball.team.league_id > ball.league.league_id
+Ref: ball.season.league_id > ball.league.league_id
+// Ref: ball.week.league_id > ball.league.league_id
+// Ref: ball.week.season_id > ball.season.season_id
+Ref: ball.game.league_id > ball.league.league_id
+Ref: ball.game.home_team_id > ball.team.team_id
+Ref: ball.game.away_team_id > ball.team.team_id
+Ref: ball.game.won_team_id > ball.team.team_id
+Ref: ball.sched.league_id > ball.league.league_id
+Ref: ball.sched.season_id > ball.season.season_id
+// Ref: ball.sched.week_id > ball.week.week_id
+Ref: ball.sched.team_id > ball.team.team_id
+Ref: ball.sched.opp_team_id > ball.team.team_id
+Ref: ball.sched.game_id > ball.game.game_id
+// Ref: ball.meta.league_id > ball.league.league_id

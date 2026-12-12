@@ -1,0 +1,198 @@
+// odd schema
+// https://dbdiagram.io/d/unitleague-odd-6b1cb58261898383f18ea378
+// Source: db/tables/odd/*.sql
+// Relationships are logical; ball.* columns are noted but not linked (see ball.dbml).
+// Identity columns are shown as pk even where the DDL omits PRIMARY KEY.
+
+Project unitleague_odd {
+  database_type: 'PostgreSQL'
+  Note: 'Betting data: bettors, syndicates, runners, bets, parlays, transactions, enhancements, edges and juice.'
+}
+
+Table odd.bettor {
+  bettor_id bigint [pk, increment]
+  insert_ts timestamp [not null, default: `now()`]
+  last_login_ts timestamp [not null, default: `now()`]
+  apple_sub varchar(100) [unique, not null]
+  apple_email varchar(300)
+  apple_name varchar(100)
+  profile_name varchar(100)
+  symbol varchar(100)
+  color varchar(100)
+  favorite_team_id int [note: 'ball.team.team_id']
+}
+
+Table odd.syndicate {
+  syndicate_id bigint [pk, increment]
+  name varchar(100)
+  description varchar(500)
+  code text [default: `upper(substring(replace(gen_random_uuid()::text, '-', ''), 1, 4))`]
+  is_public boolean [default: false]
+  password varchar(100)
+  max_runner int
+  created_by_bettor_id bigint
+  symbol varchar(100)
+  color varchar(100)
+  start_units smallint
+  config json
+  is_started boolean [not null, default: false]
+  insert_ts timestamp [not null, default: `now()`]
+  syndicate_type text
+  league_id smallint [note: 'ball.league.league_id']
+  yr smallint [note: 'ball.season.yr of the league season at creation']
+}
+
+Table odd.runner {
+  runner_id bigint [pk, increment]
+  bettor_id bigint [not null]
+  syndicate_id bigint [not null]
+  role varchar(20) [not null, default: 'member', note: "'admin' | 'member'"]
+  profile_name varchar(100)
+  symbol varchar(100)
+  color varchar(100)
+  active boolean [default: true]
+  start_ts timestamp
+  end_ts timestamp
+  insert_ts timestamp [not null, default: `now()`]
+  sort_order int [note: "Position in the bettor's Syndicate tab; NULL = hidden"]
+}
+
+Table odd.bet {
+  bet_id bigint [pk, increment]
+  bet_hash varchar(32) [not null, note: "md5(bookmaker || game_id || coalesce(team_id, 'total') || bet_type)"]
+  bet_source_id bigint
+  bookmaker varchar(30) [not null, note: 'DraftKings, Kalshi']
+  game_id bigint [not null, note: 'ball.game.game_id']
+  team_id int [note: 'ball.team.team_id; NULL for totals']
+  bet_type varchar(15) [not null, note: "'ML', 'SPR', 'OVER', 'UNDER'"]
+  bet_concat varchar(100) [note: 'NBA_LAL_OKC_20241015_ML_LAL']
+  price float
+  points float
+  active boolean [default: true]
+  start_ts timestamp [not null]
+  end_ts timestamp
+  insert_ts timestamp [not null, default: `now()`]
+}
+
+Table odd.parlay {
+  parlay_id bigint [pk, increment]
+  insert_ts timestamp [not null, default: `now()`]
+  price_mult float
+  unit_enhanced float
+}
+
+Table odd.leg {
+  leg_id bigint [pk, increment]
+  insert_ts timestamp [not null, default: `now()`]
+  parlay_id bigint
+  bet_hash varchar(32)
+  price float
+  price_enhanced float
+}
+
+Table odd.txn_type {
+  txn_type_id smallint [pk]
+  name varchar(20) [not null]
+}
+
+Table odd.txn {
+  txn_id bigint [pk, increment]
+  insert_dt timestamp [not null, default: `now()`]
+  bettor_id bigint [not null]
+  syndicate_id bigint [not null]
+  bet_hash varchar(32)
+  parlay_id bigint
+  unit float
+  price float
+  unit_enhanced float
+  price_enhanced float
+  game_dt date
+  txn_type_id smallint [not null, default: 1]
+  description varchar(500)
+  canceled boolean [default: false]
+  cancel_ts timestamp
+
+  Note: 'CHECK (txn_type_id = 3 OR bet_hash IS NOT NULL OR parlay_id IS NOT NULL)'
+}
+
+Table odd.enhancement {
+  enhancement_id bigint [pk]
+  enhancement_type varchar(10) [not null, note: "'clv' | 'edge' | 'team'"]
+  edge_type varchar(10) [not null, note: "'price' | 'unit' | 'clv' | 'team' | 'balance' | 'trigger' | 'risk'"]
+  name varchar(100) [not null]
+  description varchar(500)
+  symbol varchar(100)
+  bet_type varchar(15) [note: "CLV only: 'h2h' | 'spread' | 'total'"]
+  rarity varchar(10) [note: "Edge only: 'Rook' | 'Star' | 'MVP' | 'HOF'"]
+  cost smallint [note: 'Base cost tier: 1 | 2 | 3 | 5']
+  effect varchar(20) [note: 'odds_add, odds_mult, stake_add, units_add, payout_mult, grant_clv, ...']
+  value numeric(6,2) [note: 'Magnitude of effect']
+  config jsonb [not null, default: '{}']
+  active boolean [not null, default: true]
+  insert_ts timestamp [not null, default: `now()`]
+
+  Indexes {
+    (enhancement_type, bet_type) [unique, name: 'uq_clv_bet_type']
+  }
+}
+
+Table odd.edge {
+  edge_id bigint [pk, increment]
+  bettor_id bigint [not null]
+  syndicate_id bigint [not null]
+  runner_id bigint
+  enhancement_id bigint [not null]
+  team_id int [not null, default: 0, note: 'ball.team.team_id; 0 for non-team enhancements']
+  level smallint [not null, default: 1, note: 'CHECK level >= 1']
+  option_hash varchar(32) [note: 'The juice option this edge was picked from']
+  active boolean [not null, default: true]
+  start_dt timestamp [not null, default: `now()`]
+  end_dt timestamp
+  insert_ts timestamp [not null, default: `now()`]
+
+  Indexes {
+    (bettor_id, syndicate_id, enhancement_id, team_id, level) [unique, name: 'uq_edge_active', note: 'WHERE active = true']
+  }
+}
+
+Table odd.juice {
+  runner_id bigint [not null]
+  bettor_id bigint [not null]
+  syndicate_id bigint [not null]
+  league_id smallint [note: 'ball.league.league_id']
+  enhancement_id bigint [not null]
+  enhancement_type varchar(10) [note: "'clv' | 'edge' | 'team'"]
+  available_attr_value text [note: 'Team enhancements only: picked Region / Conference / Mascot / Color value']
+  option_hash varchar(32) [pk, note: 'md5(runner_id || enhancement_id || league_id || available_attr_value)']
+
+  Note: '''
+  dbt table model (odd_enhance_options). One row per active runner x enhancement offered:
+  all CLV, up to 3 random Edge, and one random attribute value per Team enhancement.
+  '''
+}
+
+// ---- Relationships ----
+Ref: odd.syndicate.created_by_bettor_id > odd.bettor.bettor_id
+
+Ref: odd.runner.bettor_id > odd.bettor.bettor_id
+Ref: odd.runner.syndicate_id > odd.syndicate.syndicate_id
+
+Ref: odd.leg.parlay_id > odd.parlay.parlay_id
+Ref: odd.leg.bet_hash > odd.bet.bet_hash  // bet_hash is not unique in odd.bet (one row per price change)
+
+Ref: odd.txn.bettor_id > odd.bettor.bettor_id
+Ref: odd.txn.syndicate_id > odd.syndicate.syndicate_id
+Ref: odd.txn.parlay_id > odd.parlay.parlay_id
+Ref: odd.txn.bet_hash > odd.bet.bet_hash  // bet_hash is not unique in odd.bet
+Ref: odd.txn.txn_type_id > odd.txn_type.txn_type_id
+
+Ref: odd.edge.bettor_id > odd.bettor.bettor_id
+Ref: odd.edge.syndicate_id > odd.syndicate.syndicate_id
+Ref: odd.edge.runner_id > odd.runner.runner_id
+Ref: odd.edge.enhancement_id > odd.enhancement.enhancement_id
+Ref: odd.edge.option_hash > odd.juice.option_hash
+
+Ref: odd.juice.runner_id > odd.runner.runner_id
+Ref: odd.juice.bettor_id > odd.bettor.bettor_id
+Ref: odd.juice.syndicate_id > odd.syndicate.syndicate_id
+Ref: odd.juice.enhancement_id > odd.enhancement.enhancement_id

@@ -27,9 +27,9 @@ This page describes the rules as the code implements them today. Where the code 
 
 ## 2. Syndicates
 
-1. **Create.** Any bettor can create a syndicate. They become its admin. Settings: name, sport, symbol and colour, public or private, optional password, optional max runners, **start units** (the buy-in) and a `config` (e.g. `max_active_edges`).
+1. **Create.** Any bettor can create a syndicate. They become its admin. Settings: name, sport, **type** (H2H, Unit or Survivor, see [Game modes](#6-game-modes)), symbol and colour, public or private (public syndicates can be found and joined by anyone; private ones only with the code), optional password, optional max runners, **start units** (the buy-in) and a `config` (e.g. `max_active_edges`).
 2. **Join.** Others join with the syndicate's join code (and password, if set). Joining fails if the syndicate is full.
-3. **Start.** The admin starts the syndicate. Each active runner pays the start units from their wallet into the syndicate. If any runner's wallet is short, the start is refused and the API lists who is short. Before the start, a runner's balance shows their wallet.
+3. **Start.** The admin starts the syndicate. Each active runner pays the start units from their wallet into the syndicate. If any runner's wallet is short, the start is refused and the API lists who is short. Before the start, a runner's balance shows their wallet. Starting also writes the syndicate's **rounds** to `odd.round` (see below).
 4. **Play.** Runners place picks on games in the syndicate's sport. Balances are ranked in the syndicate standings.
 
 ## 3. Picks
@@ -134,9 +134,47 @@ The full catalogue is in [`enhancement.csv`](../dbt/seeds/odd/enhancement.csv). 
 
 > **How Juice is applied today:** the app computes `price_enhanced` / `unit_enhanced` when the pick is placed and sends them with it. Edges that depend on a result or on the round ending need server-side settlement, which isn't built yet (see `enhancement.md`). How an Edge's cost is paid is not enforced by the API yet.
 
-## 6. Winning
+## 6. Game modes
 
-The runner with the highest balance at the end of the season wins the syndicate.
+### Rounds
+
+A syndicate's season is split into **rounds** of one week each, **Wednesday to Tuesday**, so every NFL week (Thursday to Monday) sits inside a single round. When the syndicate starts, every round is written to `odd.round`:
+
+- Round 1 starts on the next Wednesday on or after the start date (that same day if it's a Wednesday).
+- Rounds keep going while their start date is on or before the regular-season end (`ball.season.reg_end_dt`) of the league's current season. A syndicate started after that gets no rounds.
+- Each row carries the syndicate, its type, the league, the round number and dates, and the runner (and their bettor).
+
+### H2H (head-to-head)
+
+Like fantasy football. The whole schedule is set when the syndicate starts: each round, every runner is paired with one opponent (a round robin, repeated once everyone has played everyone). The runner who gains more units in the round wins the matchup. Standings are a win/loss record.
+
+- One `odd.round` row per matchup: `runner_id` is the home runner, `opp_runner_id` the away runner.
+- With an odd number of runners, one runner sits out each round: their row has `is_bye_round = true` and no opponent. The bye rotates so everyone sits once per cycle.
+
+### Unit
+
+Classic bankroll race: the runner with the most units at the end of the season wins.
+
+- One `odd.round` row per runner per round, with no opponent.
+- **Weekly wins:** the runner who gains the most units in a round takes that round, so a weekly-wins record sits beside the balance.
+- *Idea, not built:* if a few runners win most weeks, split the syndicate into divisions, each with its own record.
+
+### Survivor
+
+Each round, the survivor who gains the fewest units is **eliminated**. The last survivor wins.
+
+- One `odd.round` row per runner per round, with no opponent. Eliminated runners keep their rows and keep playing.
+- **Comeback:** if the top eliminated runner in a round gains more than the top survivor, they come back in, and the two lowest survivors drop out that round instead of one.
+
+> **Not built yet:** round results (H2H wins and losses, Unit weekly wins, Survivor eliminations and comebacks) are meant to come from a `mart.round` dbt model. Until it exists, the standings show balance only.
+
+## 7. Winning
+
+| Mode | Winner |
+|---|---|
+| H2H | Best win/loss record at the end of the season |
+| Unit | Highest balance at the end of the season |
+| Survivor | Last runner not eliminated |
 
 ---
 

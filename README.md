@@ -176,6 +176,7 @@ erDiagram
 | `bettor` | A user account (Sign in with Apple `sub`), profile name, symbol and colour |
 | `syndicate` | A league of friends; optional password, max runners, join code |
 | `runner` | A bettor's seat in one syndicate, with its own unit balance |
+| `round` | One row per Wed–Tue week per runner (H2H: per matchup), inserted when the syndicate starts |
 | `bet` | Every price offered, one row per price change, keyed by `bet_hash` |
 | `parlay` / `leg` | A parlay and its legs (each leg points at a `bet_hash`) |
 | `txn_type` | `straight`, `parlay`, `unit` |

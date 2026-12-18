@@ -3,9 +3,9 @@ import SwiftUI
 /// Learn > Unit League. Mirrors `web/main/app/learn/unit-league/page.js`.
 struct ViewLearnUnitLeague: View {
     private let syndicateTypes: [(name: String, body: String)] = [
-        ("Unit", "Classic bankroll race. Everyone starts with the same units, and the standings are sorted by balance. Highest balance at the end of the season wins."),
-        ("H2H", "Head-to-head like fantasy football. Each round you're matched against another runner, and whoever gains more units that round takes the win. Standings are by record."),
-        ("Team", "Runners are grouped into teams, and team totals decide the standings. Good for offices, group chats, or rival friend groups."),
+        ("Unit", "Classic bankroll race. Everyone starts with the same units, and the standings are sorted by balance. Highest balance at the end of the season wins. Whoever gains the most units each week also takes a weekly win."),
+        ("H2H", "Head-to-head like fantasy football. The schedule is set when the syndicate starts: each Wednesday-to-Tuesday round you're matched against another runner, and whoever gains more units that round takes the win. Standings are by record."),
+        ("Survivor", "Each week, the runner who gains the fewest units is eliminated. Eliminated runners keep playing: if the best of them beats the top survivor in a week, they're back in and two survivors drop instead. Last one standing wins."),
     ]
 
     private let rarities: [[String]] = [

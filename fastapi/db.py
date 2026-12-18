@@ -10,7 +10,7 @@ elif DATABASE_URL.startswith("postgresql://"):
 
 engine = create_engine(
     DATABASE_URL,
-    connect_args={"sslmode": "require"},
+    connect_args={"sslmode": os.getenv("DB_SSLMODE", "require")},  # local Postgres has no SSL
     pool_size=5,
     max_overflow=2,
     pool_timeout=30,

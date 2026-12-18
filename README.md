@@ -68,7 +68,7 @@ flowchart LR
 | Database | PostgreSQL on [Neon](https://neon.tech) (Postgres 18 locally) | [`db/`](db/) | DDL for schemas, tables, views and functions; CSV seeds; DBML diagrams |
 | Ingestion / orchestration | [Kestra](https://kestra.io) | [`kestra/`](kestra/) | Python/API pulls land in `etl.stg_*`, then load into `etl.all_*` / `src` |
 | Transformation | [dbt](https://www.getdbt.com) + `dbt_utils` | [`dbt/`](dbt/) ([README](dbt/README.md)) | Builds `ball`, `odd` and `mart`; bet grading macro; enhancement seeds |
-| API | FastAPI (Docker) | [`fastapi/neon/`](fastapi/neon/) | Public `GET /mart/*` reads; authenticated `/odd/*` writes |
+| API | FastAPI (Docker) | [`fastapi/`](fastapi/) | Public `GET /mart/*` reads; authenticated `/odd/*` writes |
 | iOS app | SwiftUI | [`ios/`](ios/) | Sign in with Apple, session token in Keychain |
 | Website | Next.js | [`web/main/`](web/main/) | Marketing, Learn pages, legal, account deletion |
 | Admin | Next.js | [`web/admin/`](web/admin/) | API explorer over the OpenAPI spec |
@@ -96,7 +96,7 @@ Flow names follow `{namespace}.{sport}_{source}_{type}`. Times are UTC cron.
 
 ### API
 
-Overview in [`fastapi/README.md`](fastapi/README.md); full endpoint tables in [`fastapi/neon/README.md`](fastapi/neon/README.md). In short:
+Setup and full endpoint tables in [`fastapi/README.md`](fastapi/README.md). In short:
 
 - **Auth:** the app sends its Apple `identityToken` to `POST /odd/bettor`; the API verifies it and returns a 90-day HS256 session token. Every write needs `Authorization: Bearer <token>`. Reads are public.
 - **Reads (`/mart/*`):** league, team, season, week, game, sched, game_oddbest, game_oddall, team_odds_recent, team_season, syndicate, runner, bettor, txn.
@@ -208,8 +208,8 @@ docker compose -f docker/kestra-compose.yaml up -d
 # 3. Build dbt models
 cd dbt && dbt deps && dbt build
 
-# 4. API (Neon) — needs fastapi/neon/.env, see its README
-cd fastapi/neon && docker compose up --build
+# 4. API (Neon) — needs fastapi/.env, see its README
+cd fastapi && docker compose up --build
 ```
 
 Then see [`dbt/README.md`](dbt/README.md) for models and how Kestra runs them, [`ios/README.md`](ios/README.md) for the app and [`web/README.md`](web/README.md) for the sites.
@@ -220,7 +220,7 @@ Then see [`dbt/README.md`](dbt/README.md) for models and how Kestra runs them, [
 db/        Postgres DDL, seeds, DBML diagrams
 dbt/       dbt project (ball, odd, mart models; seeds; macros)
 docker/    Local Postgres + Kestra compose files, secrets helper
-fastapi/   API: neon/ (production) and local/ (local Postgres)
+fastapi/   API (Neon); local/ runs it against local Postgres; tests/
 ios/       SwiftUI iOS app
 kestra/    Kestra flow definitions
 scripts/   DB apply/seed scripts and historical schedule seeders

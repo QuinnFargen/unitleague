@@ -13,9 +13,12 @@ Table odd.bettor {
   bettor_id bigint [pk, increment]
   insert_ts timestamp [not null, default: `now()`]
   last_login_ts timestamp [not null, default: `now()`]
-  apple_sub varchar(100) [unique, not null]
+  apple_sub varchar(100) [unique]
   apple_email varchar(300)
   apple_name varchar(100)
+  google_sub varchar(100) [unique]
+  google_email varchar(300)
+  google_name varchar(100)
   profile_name varchar(100)
   symbol varchar(100)
   color varchar(100)

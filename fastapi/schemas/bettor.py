@@ -9,6 +9,10 @@ class BettorCreate(BaseModel):
     apple_email: Optional[str] = None
     apple_name: Optional[str] = None
 
+class BettorGoogleCreate(BaseModel):
+    # Google Identity Services ID token (JWT); the bettor's google_sub comes from it.
+    id_token: str
+
 class BettorProfile(BaseModel):
     profile_name: Optional[str] = None
     symbol: Optional[str] = None

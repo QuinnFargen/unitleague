@@ -4,9 +4,10 @@ from fastapi import APIRouter, HTTPException
 from sqlalchemy import text
 
 import apple
-from auth import CurrentBettor, issue_session_token, require_configured, require_self, verify_apple_identity_token
+from auth import (CurrentBettor, issue_session_token, require_configured, require_self,
+                  verify_apple_identity_token, verify_google_id_token)
 from db import engine
-from schemas.bettor import BettorCreate, BettorDelete, BettorProfile
+from schemas.bettor import BettorCreate, BettorDelete, BettorGoogleCreate, BettorProfile
 
 log = logging.getLogger(__name__)
 
@@ -33,9 +34,31 @@ def create_bettor(bettor: BettorCreate):
                 last_login_ts = now()
         RETURNING *, (xmax = 0) AS is_new
     """
+    return _upsert_bettor(q, params)
+
+
+# Sign in with Google (website). Same as create_bettor, keyed on the verified Google `sub`.
+@router.post("/odd/bettor/google")
+def create_google_bettor(bettor: BettorGoogleCreate):
+    require_configured()
+    claims = verify_google_id_token(bettor.id_token)
+    params = {"google_sub": claims["sub"], "google_email": claims.get("email"), "google_name": claims.get("name")}
+    q = """
+        INSERT INTO odd.bettor (google_sub, google_email, google_name)
+        VALUES (:google_sub, :google_email, :google_name)
+        ON CONFLICT (google_sub) DO UPDATE
+            SET google_email = COALESCE(EXCLUDED.google_email, odd.bettor.google_email),
+                google_name  = COALESCE(EXCLUDED.google_name,  odd.bettor.google_name),
+                last_login_ts = now()
+        RETURNING *, (xmax = 0) AS is_new
+    """
+    return _upsert_bettor(q, params)
+
+
+def _upsert_bettor(q: str, params: dict) -> dict:
+    """Run an upsert RETURNING *, is_new; grant a new bettor their initial units; attach a session token."""
     with engine.begin() as conn:
-        result = conn.execute(text(q), params)
-        row = result.fetchone()
+        row = conn.execute(text(q), params).fetchone()
         mapping = dict(row._mapping)
         if mapping.pop("is_new"):
             conn.execute(text("""

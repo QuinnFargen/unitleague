@@ -133,9 +133,6 @@ struct SheetSyndicateCreate: View {
                                             }
                                         }
                                     }
-                                    Text("Pick the one league this syndicate plays in.")
-                                        .font(.caption2)
-                                        .foregroundStyle(.secondary)
                                 }
                             }
 
@@ -155,7 +152,7 @@ struct SheetSyndicateCreate: View {
                                 }
                                 .padding(.horizontal, 4)
 
-                                HStack(spacing: 8) {
+                                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
                                     ForEach(SyndicateType.allCases, id: \.self) { type in
                                         capsuleChip(title: type.rawValue, isSelected: syndicateType == type.rawValue) {
                                             syndicateType = (syndicateType == type.rawValue) ? nil : type.rawValue

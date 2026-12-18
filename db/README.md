@@ -1,32 +1,105 @@
-# Database Layout
-## Schema
-### etl
-- This is the location that kestra will land api and python pulled data into the database.
-- stg_ prefixed tables will be the initial tables that don't have PK's or insert dates. These are truncated and loaded with new data each time.
-- all_ prefixed tables will retain new unique data that was just landed into the stg_ tables.
-- If there is a population queried in the kestra job dynamically, there will be a view in this etl schema that might query other schema's to know what data is needed.
+# Database
 
-### src
-- This is the cleaned & extracted data from the etl schema. 
-- dbt will query from this to populate the ball & odd schema.
-- Weather data for historical lat/long regions. Also will have locationally average values for null imputation.
-- If i'm able to publish the data in this format, it allows the usage of this db from this point on without needing the prior etl/kestra setup.
+DDL for the UNIT League Postgres database: Neon in production, or a local Postgres for development (`fastapi/local/`).
 
-### utility
-- Calendar table will be the main static table.
-- Metadata on dynamically populated table sources.
-- Log tables for what ran where and when.
+Apply it with `scripts/apply_db.sh --env <local|neon>` and load the seed CSVs with `scripts/load_seed.sh --env <local|neon>`.
 
-### ball
-- This is the main sports data model that has results and scores.
-- game table is a one row per game and sched will have two rows with one for each team.
-- season has one row per league each year and will have many rows per season in the week table.
-- rank data is the only non-result data flowing into this since it ties to the week data that is in here.
+## Folder layout
 
-### odd
-- This is the store of odds and prediction market data.
-- bet table is the store of all possible bets offered on these platforms.
-- Other tables will be used to track hypothetical bets places in a future unitleague application.
+| Folder | Holds |
+|---|---|
+| [`schemas/`](schemas/) | `CREATE SCHEMA` for each schema |
+| [`tables/`](tables/) | One file per table, grouped by schema |
+| [`views/`](views/) | Views. `etl.v_all_*` and `src.v_*` are the transforms `utility.run_etl_job` uses |
+| [`functions/`](functions/) | `utility.run_etl_job(job_name)` and the schedule seeder |
+| [`seed/`](seed/) | CSV snapshots, one per table (`schema.table.csv`) |
+| [`dbml/`](dbml/) | Diagrams for `ball`, `odd` and `src` (paste into [dbdiagram.io](https://dbdiagram.io)) |
 
-### mart
-- This will be features and trends rolled up from the ball and odd schema.
+## How data flows
+
+```
+external APIs ──Kestra──▶ etl.stg_* ──run_etl_job──▶ etl.all_* ──run_etl_job──▶ src.*
+                                                                                 │
+seed CSVs ──▶ ball.league/team/season/meta, odd.enhancement/txn_type, utility.*  │
+                                                                                 ▼
+iOS app ──FastAPI──▶ odd.bettor/syndicate/runner/txn/…  ──────────dbt──────▶ ball.game/sched/week, odd.bet, mart.*
+```
+
+`utility.job` maps each ETL step: source table, target table, and the view that transforms it.
+
+## Schemas
+
+| Schema | Purpose |
+|---|---|
+| `etl` | Landing zone for Kestra. `stg_*` tables have no keys and are truncated and reloaded each run. `all_*` tables keep every new unique row from `stg_*`. Views here tell Kestra what to fetch next. |
+| `src` | Cleaned data extracted from `etl`; what dbt reads. Self-contained: with `src` published, the rest of the database can be rebuilt without Kestra. |
+| `utility` | Static calendar, ETL job config, logs, and average weather by location (used to fill nulls). |
+| `ball` | Sports results. `game` is one row per game; `sched` is two (one per team). `season` is one row per league per year, split into many `week` rows. Rankings are the only non-result data here. |
+| `odd` | Sportsbook and prediction-market prices (`bet`) plus everything the app writes: bettors, syndicates, runners, picks, parlays and Juice. |
+| `mart` | Rolled-up features and trends from `ball` and `odd`, built by dbt. The API's `GET /mart/*` reads these. |
+
+## Tables
+
+**Source** says what fills the table:
+
+- **Seed**: static CSVs in [`seed/`](seed/) or [`dbt/seeds/`](../dbt/seeds/), loaded once and edited by hand
+- **src**: the Kestra pipeline, pulling from external APIs (ESPN, The Odds API, Kalshi, OpenWeather)
+- **dbt**: built by a dbt model in [`dbt/models/`](../dbt/models/)
+- **API**: written by FastAPI when someone uses the app
+
+| Schema | Table | Source | Filled by |
+|---|---|---|---|
+| `etl` | `stg_base_espn_schedule` | src | Kestra `base_espn_sched_backfill` |
+| `etl` | `stg_basket_espn_schedule` | src | Kestra `basket_espn_sched_backfill` |
+| `etl` | `stg_foot_espn_schedule` | src | Kestra `foot_espn_sched_backfill` |
+| `etl` | `stg_puck_espn_schedule` | src | Kestra `puck_espn_sched_backfill` |
+| `etl` | `stg_espn_schedule_future` | src | Kestra `espn_sched_future` |
+| `etl` | `stg_foot_espn_weeks` | src | Kestra `foot_espn_weeks` |
+| `etl` | `stg_foot_espn_box_defensive` | src | No flow yet |
+| `etl` | `stg_foot_espn_box_offensive` | src | No flow yet |
+| `etl` | `stg_foot_espn_box_special` | src | No flow yet |
+| `etl` | `stg_foot_espn_game_team_summary` | src | No flow yet |
+| `etl` | `stg_kalshi_market` | src | Kestra `kalshi_markets` |
+| `etl` | `stg_the_odds_api` | src | Kestra `all_odds_api_daily` |
+| `etl` | `stg_open_weather` | src | Kestra `all_openweather_api_daily` |
+| `etl` | `all_foot_espn_weeks` | src | `run_etl_job` from `stg_foot_espn_weeks` |
+| `etl` | `all_kalshi_market` | src | `run_etl_job` from `stg_kalshi_market` |
+| `etl` | `all_kalshi_game` | src | `run_etl_job` from `all_kalshi_market` |
+| `etl` | `all_the_odds_api` | src | `run_etl_job` from `stg_the_odds_api` |
+| `etl` | `all_the_odds_api_bet` | src | `run_etl_job` from `all_the_odds_api` |
+| `etl` | `all_open_weather` | src | `run_etl_job` from `stg_open_weather` |
+| `src` | `espn_schedule` | src | `run_etl_job` from every `stg_*_espn_schedule` |
+| `src` | `espn_week` | src | `run_etl_job` from `all_foot_espn_weeks` |
+| `src` | `kalshi_game` | src | `run_etl_job` from `all_kalshi_game` |
+| `src` | `the_odds_api` | src | `run_etl_job` from `all_the_odds_api_bet` |
+| `src` | `weather_forecast` | src | `run_etl_job` from `all_open_weather` |
+| `src` | `foot_espn_box_defensive` | Seed | `seed/` CSV until a flow exists |
+| `src` | `foot_espn_box_offensive` | Seed | `seed/` CSV until a flow exists |
+| `src` | `foot_espn_box_special` | Seed | `seed/` CSV until a flow exists |
+| `src` | `foot_espn_game_team_summary` | Seed | `seed/` CSV until a flow exists |
+| `src` | `weather_game` | — | Nothing fills it yet |
+| `utility` | `calendar` | Seed | Generated by its own DDL |
+| `utility` | `job` | Seed | `seed/utility.job.csv` |
+| `utility` | `job_log` | — | Nothing writes it yet |
+| `utility` | `weather` | Seed | `seed/utility.weather.csv` |
+| `ball` | `league` | Seed | `dbt/seeds/ball/` |
+| `ball` | `team` | Seed | `dbt/seeds/ball/` |
+| `ball` | `season` | Seed | `dbt/seeds/ball/` |
+| `ball` | `meta` | Seed | `dbt/seeds/ball/` |
+| `ball` | `game` | dbt | `ball_game` (incremental) |
+| `ball` | `sched` | dbt | `ball_sched` |
+| `ball` | `week` | dbt | `ball_week` |
+| `odd` | `bet` | dbt | `odd_bet` (SCD2 over `src.the_odds_api` + `src.kalshi_game`) |
+| `odd` | `enhancement` | Seed | `dbt/seeds/odd/` (the Juice catalogue) |
+| `odd` | `txn_type` | Seed | `dbt/seeds/odd/` |
+| `odd` | `bettor` | API | Sign in with Apple, profile edits, account deletion |
+| `odd` | `syndicate` | API | Create, edit, start |
+| `odd` | `runner` | API | Join, profile, order |
+| `odd` | `round` | API | Syndicate start (H2H / Survivor pairings) |
+| `odd` | `txn` | API | Picks, Juice purchases, cancels |
+| `odd` | `parlay` | API | Parlay picks |
+| `odd` | `leg` | API | Parlay legs |
+| `odd` | `enhanced` | API | Owned Juice |
+| `mart` | all tables | dbt | `dbt/models/mart/` (`league`, `team`, `game`, `txn`, `runner`, …) |
+
+`seed/` also holds snapshots of `odd.bettor`, `odd.runner` and `odd.syndicate` as test data for a local database. In production, only the API writes those tables.

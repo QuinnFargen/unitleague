@@ -481,3 +481,18 @@ main.learn-layout {
   .learn-nav ul { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
   .learn-nav ul a { white-space: nowrap; }
 }
+
+/* App pages: buttons outside the header, sign-in, wide tables. */
+main .btn { text-decoration: none; cursor: pointer; border: 1px solid transparent; font-family: inherit; }
+main .btn-primary { color: #fff; background: var(--accent); }
+main .btn-outline { color: var(--fg); background: none; border-color: var(--border); }
+main .btn:hover { filter: brightness(1.1); border-color: var(--muted); }
+main .btn:disabled { opacity: 0.5; cursor: default; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px; }
+.sign-in-buttons { display: grid; gap: 12px; justify-items: start; margin: 24px 0; }
+.btn-apple { color: #fff; background: #000; width: 280px; padding: 10px 14px; font-size: 15px; }
+@media (prefers-color-scheme: dark) { .btn-apple { color: #000; background: #fff; } }
+.table-scroll { overflow-x: auto; }
+.section-filter a[aria-current="page"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+main a:not(.btn) { color: var(--accent); }
+main h3 .badge { margin-left: 6px; vertical-align: middle; }

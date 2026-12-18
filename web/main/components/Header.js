@@ -10,12 +10,11 @@ const NAV = [
   { href: "/syndicate", label: "Syndicate" },
   { href: "/research", label: "Research" },
   { href: "/juice", label: "Juice" },
-  { href: "/profile", label: "Profile" },
   { href: "/learn", label: "Learn", children: LEARN_SECTIONS },
   { href: "/download", label: "Download" },
 ];
 
-export default function Header() {
+export default function Header({ userName }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -82,8 +81,11 @@ export default function Header() {
           </nav>
 
           <div className="auth-links">
-            <Link href="/sign-in" className="btn btn-ghost" onClick={close}>Sign in</Link>
-            <Link href="/sign-up" className="btn btn-primary" onClick={close}>Sign up</Link>
+            {userName ? (
+              <Link href="/profile" className="btn btn-ghost" aria-label={`Profile: ${userName}`} onClick={close}>{userName}</Link>
+            ) : (
+              <Link href="/sign-in" className="btn btn-primary" onClick={close}>Sign in</Link>
+            )}
           </div>
         </div>
       </div>

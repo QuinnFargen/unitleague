@@ -1,7 +1,6 @@
-import ComingSoon from "@/components/ComingSoon";
+import { redirect } from "next/navigation";
 
-export const metadata = { title: "Sign up" };
-
+// Signing in creates the account on first use, so there's no separate sign-up.
 export default function Page() {
-  return <ComingSoon title="Sign up" />;
+  redirect("/sign-in");
 }

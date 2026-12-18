@@ -12,6 +12,8 @@ Env vars:
                       `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
                       Rotating it signs every user out.
     APPLE_CLIENT_ID   Bundle id the identity token must be issued for (default Quinn.unitleagueios).
+    APPLE_WEB_CLIENT_ID  Optional. Apple Services ID the website signs in with; also accepted as audience.
+    GOOGLE_CLIENT_ID  OAuth web client id Google ID tokens must be issued for (website sign-in).
 """
 
 import os
@@ -32,7 +34,11 @@ DEFAULT_BUNDLE_ID = "com.unitleague.app"
 SESSION_ISSUER = "unitleague-api"
 SESSION_TTL_SECONDS = 90 * 24 * 3600  # refreshed on every app launch via /odd/bettor/signin
 
+GOOGLE_ISSUERS = ["accounts.google.com", "https://accounts.google.com"]
+GOOGLE_JWKS_URL = "https://www.googleapis.com/oauth2/v3/certs"
+
 _jwks_client = jwt.PyJWKClient(APPLE_JWKS_URL, cache_keys=True, lifespan=24 * 3600)
+_google_jwks_client = jwt.PyJWKClient(GOOGLE_JWKS_URL, cache_keys=True, lifespan=24 * 3600)
 _bearer = HTTPBearer(auto_error=False)
 
 
@@ -61,7 +67,8 @@ def verify_apple_identity_token(identity_token: str) -> dict:
             identity_token,
             signing_key.key,
             algorithms=["RS256"],
-            audience=os.getenv("APPLE_CLIENT_ID", DEFAULT_BUNDLE_ID),
+            # The app signs in with the bundle id, the website with a Services ID.
+            audience=[a for a in (os.getenv("APPLE_CLIENT_ID", DEFAULT_BUNDLE_ID), os.getenv("APPLE_WEB_CLIENT_ID")) if a],
             issuer=APPLE_ISSUER,
             options={"require": ["sub", "iss", "aud", "exp"]},
         )
@@ -69,6 +76,30 @@ def verify_apple_identity_token(identity_token: str) -> dict:
         raise HTTPException(status_code=503, detail=f"Could not fetch Apple signing keys: {e}") from e
     except jwt.InvalidTokenError as e:
         raise _unauthorized(f"Invalid Apple identity token: {e}") from e
+
+
+def verify_google_id_token(id_token: str) -> dict:
+    """Return the verified claims of a Google Identity Services ID token, or raise 401."""
+    client_id = os.getenv("GOOGLE_CLIENT_ID")
+    if not client_id:
+        raise HTTPException(status_code=503, detail="Google sign-in is not configured")
+    try:
+        signing_key = _google_jwks_client.get_signing_key_from_jwt(id_token)
+        claims = jwt.decode(
+            id_token,
+            signing_key.key,
+            algorithms=["RS256"],
+            audience=client_id,
+            options={"require": ["sub", "iss", "aud", "exp"]},
+        )
+    except jwt.PyJWKClientError as e:
+        raise HTTPException(status_code=503, detail=f"Could not fetch Google signing keys: {e}") from e
+    except jwt.InvalidTokenError as e:
+        raise _unauthorized(f"Invalid Google ID token: {e}") from e
+    # Google uses two issuer spellings, which PyJWT's issuer check can't take as a list on older versions.
+    if claims["iss"] not in GOOGLE_ISSUERS:
+        raise _unauthorized("Invalid Google ID token: bad issuer")
+    return claims
 
 
 def issue_session_token(bettor_id: int) -> str:

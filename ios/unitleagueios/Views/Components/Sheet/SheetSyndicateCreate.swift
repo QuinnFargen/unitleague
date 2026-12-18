@@ -28,6 +28,8 @@ struct SheetSyndicateCreate: View {
     @State private var isLoadingLeagues = false
     @State private var errorMessage: String?
     @State private var showingSymbolPicker = false
+    @State private var showingTypeInfo = false
+    @State private var showingPublicInfo = false
 
     private var isValid: Bool {
         !name.trimmingCharacters(in: .whitespaces).isEmpty && selectedLeagueId != nil
@@ -138,10 +140,20 @@ struct SheetSyndicateCreate: View {
                             }
 
                             VStack(alignment: .leading, spacing: 8) {
-                                Text("Syndicate Type")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                    .padding(.horizontal, 4)
+                                HStack(spacing: 4) {
+                                    Text("Syndicate Type")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                    infoButton(isPresented: $showingTypeInfo, label: "About syndicate types") {
+                                        ForEach(SyndicateType.allCases, id: \.self) { type in
+                                            VStack(alignment: .leading, spacing: 2) {
+                                                Text(type.rawValue).font(.subheadline.weight(.semibold))
+                                                Text(type.summary).font(.subheadline)
+                                            }
+                                        }
+                                    }
+                                }
+                                .padding(.horizontal, 4)
 
                                 HStack(spacing: 8) {
                                     ForEach(SyndicateType.allCases, id: \.self) { type in
@@ -152,7 +164,15 @@ struct SheetSyndicateCreate: View {
                                 }
                             }
 
-                            Toggle("Public", isOn: $isPublic)
+                            Toggle(isOn: $isPublic) {
+                                HStack(spacing: 4) {
+                                    Text("Public")
+                                    infoButton(isPresented: $showingPublicInfo, label: "About public syndicates") {
+                                        Text("Public syndicates show up in search, so anyone can find and join them. Private ones can only be joined with the code (and the password, if set).")
+                                            .font(.subheadline)
+                                    }
+                                }
+                            }
                                 .tint(theme.accent)
                                 .padding(.horizontal, 4)
 
@@ -231,6 +251,26 @@ struct SheetSyndicateCreate: View {
                 leagues = (try? await LeagueService().fetchLeagues()) ?? []
                 isLoadingLeagues = false
             }
+        }
+    }
+
+    private func infoButton<Content: View>(isPresented: Binding<Bool>, label: String, @ViewBuilder content: () -> Content) -> some View {
+        let body = content()
+        return Button {
+            isPresented.wrappedValue = true
+        } label: {
+            Image(systemName: "info.circle")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        .popover(isPresented: isPresented) {
+            VStack(alignment: .leading, spacing: 12) { body }
+                .padding()
+                .frame(idealWidth: 300)
+                .fixedSize(horizontal: false, vertical: true)
+                .presentationCompactAdaptation(.popover)
         }
     }
 

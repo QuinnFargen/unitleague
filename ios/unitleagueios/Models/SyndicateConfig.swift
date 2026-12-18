@@ -3,7 +3,15 @@ import Foundation
 enum SyndicateType: String, CaseIterable {
     case h2h = "H2H"
     case unit = "Unit"
-    case team = "Team"
+    case survivor = "Survivor"
+
+    var summary: String {
+        switch self {
+        case .h2h: return "Play one opponent each Wednesday–Tuesday week. The schedule is set when the syndicate starts, and whoever gains more units that week wins. Best record wins the season."
+        case .unit: return "Bankroll race. Most units at the end of the season wins. Whoever gains the most units each week also takes a weekly win."
+        case .survivor: return "Each week the survivor who gains the fewest units is eliminated. Eliminated runners keep playing and can win their way back in. Last one standing wins."
+        }
+    }
 }
 
 struct SyndicateConfig: Codable, Equatable {

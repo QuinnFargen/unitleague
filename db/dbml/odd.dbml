@@ -57,6 +57,21 @@ Table odd.runner {
   sort_order int [note: "Position in the bettor's Syndicate tab; NULL = hidden"]
 }
 
+Table odd.round {
+  round_id bigint [pk, increment]
+  syndicate_id bigint [not null]
+  syndicate_type text [note: "'H2H' | 'Unit' | 'Survivor', copied from odd.syndicate"]
+  league_id smallint [note: 'ball.league.league_id']
+  round_num smallint [not null]
+  start_dt date [not null, note: 'Wednesday']
+  end_dt date [not null, note: 'Following Tuesday']
+  runner_id bigint [not null, note: 'H2H: home runner']
+  bettor_id bigint [not null, note: 'Bettor of runner_id']
+  opp_runner_id bigint [note: 'H2H away runner; NULL for a bye or Unit/Survivor']
+  is_bye_round boolean [not null, default: false]
+  insert_ts timestamp [not null, default: `now()`]
+}
+
 Table odd.bet {
   bet_id bigint [pk, increment]
   bet_hash varchar(32) [not null, note: "md5(bookmaker || game_id || coalesce(team_id, 'total') || bet_type)"]
@@ -176,6 +191,11 @@ Ref: odd.syndicate.created_by_bettor_id > odd.bettor.bettor_id
 
 Ref: odd.runner.bettor_id > odd.bettor.bettor_id
 Ref: odd.runner.syndicate_id > odd.syndicate.syndicate_id
+
+Ref: odd.round.syndicate_id > odd.syndicate.syndicate_id
+Ref: odd.round.runner_id > odd.runner.runner_id
+Ref: odd.round.opp_runner_id > odd.runner.runner_id
+Ref: odd.round.bettor_id > odd.bettor.bettor_id
 
 Ref: odd.leg.parlay_id > odd.parlay.parlay_id
 Ref: odd.leg.bet_hash > odd.bet.bet_hash  // bet_hash is not unique in odd.bet (one row per price change)

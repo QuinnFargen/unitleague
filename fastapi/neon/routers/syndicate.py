@@ -1,10 +1,12 @@
 import json
+from datetime import date
 
 from fastapi import APIRouter, HTTPException
 from sqlalchemy import text
 
 from auth import CurrentBettor, require_self
 from db import engine
+from rounds import round_robin, weeks
 from schemas.syndicate import (
     SyndicateCreate,
     RunnerCreate,
@@ -21,6 +23,13 @@ SEASON_YR_SQL = """
     (SELECT se.yr FROM mart.league l
      JOIN ball.season se ON se.season_id = l.current_season_id
      WHERE l.league_id = :league_id)
+"""
+
+# Regular-season end for a league, via mart.league.current_season_id.
+SEASON_END_SQL = """
+    SELECT se.reg_end_dt FROM mart.league l
+    JOIN ball.season se ON se.season_id = l.current_season_id
+    WHERE l.league_id = :league_id
 """
 
 # New syndicates land at the bottom of the bettor's Syndicate tab.
@@ -111,7 +120,7 @@ def start_syndicate(syndicate_id: int, body: SyndicateStart, current: CurrentBet
             raise HTTPException(status_code=403, detail="Only an active admin can start the syndicate")
 
         syndicate = conn.execute(text("""
-            SELECT syndicate_id, start_units, is_started FROM odd.syndicate
+            SELECT syndicate_id, start_units, is_started, syndicate_type, league_id FROM odd.syndicate
             WHERE syndicate_id = :syndicate_id
         """), {"syndicate_id": syndicate_id}).fetchone()
 
@@ -168,11 +177,37 @@ def start_syndicate(syndicate_id: int, body: SyndicateStart, current: CurrentBet
 
             txn_pairs.append({"debit": dict(debit._mapping), "credit": dict(credit._mapping)})
 
+        season_end = conn.execute(text(SEASON_END_SQL), {"league_id": syndicate.league_id}).scalar()
+        round_weeks = weeks(date.today(), season_end) if season_end else []
+        bettor_of = {r.runner_id: r.bettor_id for r in runners}
+        if syndicate.syndicate_type == "H2H":
+            schedule = round_robin([r.runner_id for r in runners], len(round_weeks))
+        else:  # Unit / Survivor: every runner each week, no opponent
+            schedule = [[(r.runner_id, None) for r in runners]] * len(round_weeks)
+        round_rows = [
+            {
+                "syndicate_id": syndicate_id, "syndicate_type": syndicate.syndicate_type,
+                "league_id": syndicate.league_id, "round_num": num,
+                "start_dt": start_dt, "end_dt": end_dt,
+                "runner_id": home, "bettor_id": bettor_of[home], "opp_runner_id": away,
+                "is_bye_round": syndicate.syndicate_type == "H2H" and away is None,
+            }
+            for num, ((start_dt, end_dt), pairs) in enumerate(zip(round_weeks, schedule), start=1)
+            for home, away in pairs
+        ]
+        if round_rows:
+            conn.execute(text("""
+                INSERT INTO odd.round (syndicate_id, syndicate_type, league_id, round_num, start_dt, end_dt,
+                                       runner_id, bettor_id, opp_runner_id, is_bye_round)
+                VALUES (:syndicate_id, :syndicate_type, :league_id, :round_num, :start_dt, :end_dt,
+                        :runner_id, :bettor_id, :opp_runner_id, :is_bye_round)
+            """), round_rows)
+
         syndicate_row = conn.execute(text("""
             SELECT * FROM odd.syndicate WHERE syndicate_id = :syndicate_id
         """), {"syndicate_id": syndicate_id}).fetchone()
 
-    return {"syndicate": dict(syndicate_row._mapping), "txns": txn_pairs}
+    return {"syndicate": dict(syndicate_row._mapping), "txns": txn_pairs, "rounds": len(round_rows)}
 
 @router.patch("/odd/syndicate/{syndicate_id}")
 def update_syndicate(syndicate_id: int, body: SyndicateUpdate, current: CurrentBettor):

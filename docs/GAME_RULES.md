@@ -1,0 +1,143 @@
+# How UNIT League works
+
+UNIT League is a fantasy league where the roster is your betting record. Everyone plays with **units (Ⓝ)**, a play-money currency that can't be bought or cashed out. Whoever has the most units at the end of the season wins.
+
+This page describes the rules as the code implements them today. Where the code and the intended design differ, there's a note.
+
+---
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| **Unit (Ⓝ)** | The play-money currency. |
+| **Bettor** | A user account (Sign in with Apple). |
+| **Wallet** | A bettor's units outside any syndicate (stored as `syndicate_id = 0`). |
+| **Syndicate** | A league of friends, tied to one sport (NFL, NBA, NHL, MLB, CFB or CBB) and season. |
+| **Runner** | A bettor's seat in one syndicate, with its own balance. The same bettor can run in several syndicates. |
+| **Pick** | One bet: a straight bet or a parlay. |
+| **Price** | Decimal odds. A 2 Ⓝ pick at 2.46 returns 4.92 Ⓝ. |
+| **Implied** | The probability the price implies: `1 / price` (2.46 → 41%). |
+| **Juice** | Enhancements that improve a runner's prices, stakes or payouts. |
+
+## 1. Getting units
+
+- A new bettor gets **100 Ⓝ** in their wallet.
+- Every unit movement is a row in `odd.txn`. Grants and buy-ins are `unit` transactions (type 3).
+
+## 2. Syndicates
+
+1. **Create.** Any bettor can create a syndicate. They become its admin. Settings: name, sport, symbol and colour, public or private, optional password, optional max runners, **start units** (the buy-in) and a `config` (e.g. `max_active_edges`).
+2. **Join.** Others join with the syndicate's join code (and password, if set). Joining fails if the syndicate is full.
+3. **Start.** The admin starts the syndicate. Each active runner pays the start units from their wallet into the syndicate. If any runner's wallet is short, the start is refused and the API lists who is short. Before the start, a runner's balance shows their wallet.
+4. **Play.** Runners place picks on games in the syndicate's sport. Balances are ranked in the syndicate standings.
+
+## 3. Picks
+
+### Bet types
+
+| Type | Wins when |
+|---|---|
+| **ML** (moneyline) | Your team wins. |
+| **SPR** (spread) | Your team's score + the spread beats the opponent's score. |
+| **OVER** | Combined score is above the total. |
+| **UNDER** | Combined score is below the total. |
+
+Prices come from The Odds API and Kalshi. The Picks screen shows the best current price per market across bookmakers.
+
+### Straight bets
+
+Pick a market, choose the units to risk, and submit. The confirm sheet shows units risked, price, return (`units × price`) and implied probability.
+
+### Parlays
+
+Combine legs into one pick. The parlay price is the **product of the leg prices**.
+
+- Any leg loses → the parlay loses.
+- Any leg still ungraded → the parlay is pending.
+- All legs win → the parlay wins.
+
+### Grading
+
+Picks are graded after the game's final score lands (the daily ESPN backfills, then dbt).
+
+> **Pushes count as losses.** If the score lands exactly on the spread or total, the pick is graded as a loss. A refund-on-push rule isn't built yet.
+
+### Canceling
+
+A runner can cancel their own pick. Canceled picks don't count toward the balance.
+
+## 4. Balance
+
+A runner's balance is the sum of their transactions in the syndicate:
+
+| Transaction | Effect on balance |
+|---|---|
+| Unit grant / buy-in | `+ units` (negative for a buy-in out of the wallet) |
+| Pick, pending or lost | `− units` |
+| Pick, won | `+ units × price` |
+
+Two balances are tracked: **balance** (raw prices and stakes) and **balance_enhanced** (with Juice applied, using `price_enhanced` and `unit_enhanced`).
+
+> **Check this:** as written, a winning pick adds `units × price` without also taking off the stake, so the net gain on a win is the full return rather than `units × (price − 1)`. See [`mart_runner.sql`](../dbt/models/mart/mart_runner.sql).
+
+## 5. Juice (enhancements)
+
+Each day dbt deals every active runner a set of Juice **options**. A runner picks from their options to own an enhancement in that syndicate. Owned enhancements apply to future picks.
+
+There are three kinds of Juice:
+
+### CLV cards
+
+Closing Line Value cards, one per bet type: **ML**, **SPR** and **O/U**. A CLV card applies to straight bets of its bet type. All three are offered every day. Cards can stack in levels; the multiplier scales with the level.
+
+### Team cards
+
+Each Team card is dealt with one random attribute value, and applies to picks on teams that match it:
+
+| Card | Matches teams by |
+|---|---|
+| Color | Primary colour |
+| Region | Geographic region |
+| Mascot | Mascot animal or nickname |
+| Conference | Conference |
+
+### Edges
+
+Edges are rule-based perks with a rarity. Up to **3 random Edges** are offered each day. If the syndicate sets `max_active_edges`, a runner at the limit must sell an Edge to take a new one.
+
+| Rarity | Cost |
+|---|---|
+| Rook | 1 |
+| Star | 2 |
+| MVP | 3 |
+| HOF | 5 |
+
+Edges live today:
+
+| Edge | Rarity | Effect |
+|---|---|---|
+| Large Stake | Rook | +1 unit on a pick of 3+ units |
+| Whale | Rook | ×1.5 payout on any single pick staking 50+ units |
+| Parlay Prophet | Rook | +0.20 to the combined parlay odds per leg |
+| Line Shopper | Star | +0.10 odds on every pick |
+| Off the Board | Star | +0.15 odds on your first pick each round |
+| The Grinder | Star | +2 units on each winning pick |
+| Hometown Hero | Star | Pin a team; its picks get +0.20 odds |
+| Steam Chaser | MVP | Favourites (odds under 2.00) get +0.30 odds |
+| Longshot Larry | MVP | Underdogs (odds 2.00+) get +0.75 odds |
+| Sharp Money | MVP | Each winning underdog grants a CLV card |
+| Rake Back | MVP | +2 units each time you place a pick |
+| Vig Cutter | HOF | Losing picks refund 20% of the stake |
+
+The full catalogue is in [`enhancement.csv`](../dbt/seeds/odd/enhancement.csv). Edge ideas not yet built, and what each needs, are in [`enhancement.md`](../dbt/seeds/odd/enhancement.md).
+
+> **How Juice is applied today:** the app computes `price_enhanced` / `unit_enhanced` when the pick is placed and sends them with it. Edges that depend on a result or on the round ending need server-side settlement, which isn't built yet (see `enhancement.md`). How an Edge's cost is paid is not enforced by the API yet.
+
+## 6. Winning
+
+The runner with the highest balance at the end of the season wins the syndicate.
+
+---
+
+Play money only. No deposits, no withdrawals, no prizes. See [Responsible play](https://unitleague.com/responsible-play).

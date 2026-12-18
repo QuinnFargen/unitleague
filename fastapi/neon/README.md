@@ -42,16 +42,7 @@ API available at `http://localhost:8000`.
 
 ## Endpoints
 
-### Read (GET)
-
-| Method | Path | Query Params | Description |
-|--------|------|-------------|-------------|
-| GET | `/mart/league` | — | All leagues with season status (`preseason`, `regular season`, `playoffs`, `offseason`) |
-| GET | `/mart/team` | `league_id`, `team_id` | Teams, optionally filtered by league or team |
-| GET | `/mart/game` | `game_dt`, `league_id` | Games with scores, winner, margin, and total |
-| GET | `/mart/sched` | `team_id`, `league_id`, `yr` | Team schedule with scores, margin, and total |
-| GET | `/mart/game_oddbest` | `game_id`, `game_dt`, `league_id` | Best active odds per game (ML, spread, over/under) with post-game win flags |
-| GET | `/mart/runner` | `syndicate_id` | Runners (syndicate members) with profile info and balance |
+Interactive docs: `/docs` (Swagger) and `/openapi.json`, which the admin site's API explorer reads.
 
 ### Auth
 
@@ -59,14 +50,62 @@ The app sends the `identityToken` from Sign in with Apple to `POST /odd/bettor`.
 
 Write routes resolve the caller from the token (`auth.CurrentBettor`). A `bettor_id` in the path or body must match it (403 otherwise), txns and runners can only be changed by their owner, and syndicate edits need an active admin. A missing, invalid, or expired token, or one for a deleted bettor, gets 401. GET routes stay public.
 
-### Write (POST / PATCH) — all except `POST /odd/bettor` need a bearer token
+### Read (GET): `routers/mart.py`, `routers/txn.py`, `routers/enhancement.py`
+
+All query params are optional filters.
+
+| Path | Query params | Returns |
+|---|---|---|
+| `/mart/league` | — | Leagues with season status (`preseason`, `regular season`, `playoffs`, `offseason`) |
+| `/mart/league_game_dates` | `league_id` | Dates that have games |
+| `/mart/season` | `league_id`, `active` | Seasons |
+| `/mart/week` | `season_id`, `league_id` | Weeks |
+| `/mart/team` | `league_id`, `team_id`, `conf`, `color`, `region`, `category`, `mascot` | Teams |
+| `/mart/team_season` | `league_id`, `team_id`, `yr`, `conf`, `color`, `region`, `category` | Team season records |
+| `/mart/team_odds_recent` | `league_id`, `team_id`, `yr`, `conf`, `color`, `region`, `category` | Recent results against the line |
+| `/mart/game` | `game_dt`, `league_id` | Games with scores, winner, margin, total |
+| `/mart/sched` | `team_id`, `league_id`, `yr`, `opp_conf`, `opp_color`, `opp_region`, `opp_mascot`, `limit` | A team's schedule |
+| `/mart/game_oddbest` | `game_id`, `game_dt`, `league_id` | Best active price per game (ML, SPR, O/U) with post-game win flags |
+| `/mart/game_oddall` | `game_id` | Every bookmaker's price for a game |
+| `/mart/bettor` | `bettor_id` | Bettor summary |
+| `/mart/bettor_league` | `bettor_id` | Bettor results by league |
+| `/mart/syndicate` | `syndicate_id`, `bettor_id` | Syndicates. Never returns the password; the join code only for public syndicates or to an active member (optional bearer token) |
+| `/mart/syndicate/public` | `bettor_id`, `league_id` | Public syndicates to browse |
+| `/mart/runner` | `syndicate_id`, `bettor_id`, `competition` (default true) | Runners with balances. With `bettor_id` and `competition`, every runner in that bettor's syndicates |
+| `/mart/txn` | `bettor_id`, `syndicate_id`, `game_id` | Graded transactions |
+| `/mart/txn/bets` | `bettor_id`, `syndicate_id` | Bet history |
+| `/odd/txn` | `bettor_id`, `syndicate_id`, `game_id` | Open (today or later, not canceled) transactions |
+| `/odd/enhancement` | `enhancement_type`, `active` (default true) | The Juice catalogue |
+| `/odd/enhance_options` | `syndicate_id`, `bettor_id` | Juice options currently offered |
+| `/odd/enhanced` | `bettor_id`, `syndicate_id` | Owned enhancements |
+| `/odd/enhanced/runner/{runner_id}` | `enhancement_type` | A runner's active enhancements |
+
+### Write: all except `POST /odd/bettor` need a bearer token
 
 | Method | Path | Body | Description |
-|--------|------|------|-------------|
-| POST | `/odd/bettor` | `identity_token`, `apple_email?`, `apple_name?` | Sign in with Apple: create or update the bettor for the verified `sub`; returns the bettor plus `session_token` |
-| POST | `/odd/bettor/signin` | — | Update last login timestamp; returns the bettor plus a refreshed `session_token` |
-| PATCH | `/odd/bettor/{bettor_id}/profile` | `profile_name?`, `symbol?`, `color?` | Update bettor display profile |
-| DELETE | `/odd/bettor/{bettor_id}` | `authorization_code?` | Delete the bettor and all their txns, parlays, runners, and edges; revoke their Apple token (code is a fresh Sign in with Apple `authorizationCode`, and its `sub` must match). Syndicates they admin pass to the longest-standing remaining member, or are deleted if no one else is active |
-| POST | `/odd/syndicate` | `bettor_id`, `name`, `description?`, `is_public?`, `password?`, `max_runner?` | Create a syndicate; creator is added as admin runner |
-| POST | `/odd/syndicate/join/{code}` | `bettor_id`, `password?` | Join a syndicate as a member; validates password and max capacity |
-| PATCH | `/odd/syndicate/{syndicate_id}` | `name?`, `symbol?`, `color?` | Update syndicate display fields |
+|---|---|---|---|
+| POST | `/odd/bettor` | `identity_token`, `apple_email?`, `apple_name?` | Sign in with Apple: create or update the bettor for the verified `sub` (a new bettor gets 100 units); returns the bettor plus `session_token` |
+| POST | `/odd/bettor/signin` | — | Update last login; returns the bettor plus a refreshed `session_token` |
+| PATCH | `/odd/bettor/{bettor_id}/profile` | `profile_name?`, `symbol?`, `color?` | Update the bettor's display profile |
+| DELETE | `/odd/bettor/{bettor_id}` | `authorization_code?` | Delete the bettor and all their txns, parlays, runners and enhancements; revoke their Apple token (code is a fresh Sign in with Apple `authorizationCode`, and its `sub` must match). Syndicates they admin pass to the longest-standing remaining member, or are deleted if no one else is active |
+| POST | `/odd/syndicate` | `bettor_id`, `name`, `league_id`, `description?`, `is_public?`, `password?`, `max_runner?`, `start_units?`, `config?`, `syndicate_type?`, `symbol?`, `color?` | Create a syndicate; the creator is added as admin runner |
+| POST | `/odd/syndicate/join/{code}` | `bettor_id`, `password?` | Join by code; checks password and capacity |
+| PATCH | `/odd/syndicate/{syndicate_id}` | `name?`, `description?`, `symbol?`, `color?`, `config?`, `max_runner?`, `start_units?` | Update a syndicate (admin only) |
+| PATCH | `/odd/syndicate/{syndicate_id}/start` | `bettor_id` | Start the syndicate (admin only): moves `start_units` from each runner's wallet into the syndicate; 402 with the short runners if any can't cover it |
+| PUT | `/odd/runner/order` | `bettor_id`, `syndicate_ids` | Set the order of the bettor's syndicate tabs; omitted ones are hidden |
+| PATCH | `/odd/runner/{runner_id}` | `profile_name?`, `symbol?`, `color?` | Update a runner's profile in one syndicate |
+| POST | `/odd/txn` | `bettor_id`, `syndicate_id`, `bet_hash`, `unit`, `price`, `game_dt?`, `unit_enhanced?`, `price_enhanced?` | Place a straight bet |
+| POST | `/odd/parlay` | `bettor_id`, `syndicate_id`, `unit`, `legs[]` (`bet_hash`, `price`, `price_enhanced?`), `game_dt?`, `unit_enhanced?` | Place a parlay; price = product of leg prices |
+| PATCH | `/odd/txn/{txn_id}/cancel` | — | Cancel your own pick |
+| POST | `/odd/enhanced` | `bettor_id`, `syndicate_id`, `runner_id`, `enhancement_id`, `option_hash`, `team_id?`, `level?`, `sell_enhanced_id?` | Take a Juice option. At the syndicate's `max_active_edges`, a new Edge needs `sell_enhanced_id` |
+
+## Layout
+
+| File | Purpose |
+|---|---|
+| `main.py` | App and router registration |
+| `db.py` | SQLAlchemy engine from `DATABASE_URL` |
+| `auth.py` | Session tokens, `CurrentBettor` / `ViewerBettor` dependencies |
+| `apple.py` | Apple identity-token verification and token revocation |
+| `routers/` | `mart`, `bettor`, `syndicate`, `txn`, `enhancement` |
+| `schemas/` | Pydantic request bodies |

@@ -4,16 +4,24 @@ class BettorService {
     /// Signs in with the `identityToken` from Sign in with Apple. The API verifies it with Apple,
     /// creates or loads the bettor for its `sub`, and returns a session token, stored in the Keychain.
     func createBettor(identityToken: String, appleEmail: String?, appleName: String?) async throws -> Bettor {
-        guard let url = URL(string: "\(APIClient.baseURL)/odd/bettor") else {
+        var body: [String: Any] = ["identity_token": identityToken]
+        if let email = appleEmail { body["apple_email"] = email }
+        if let name = appleName   { body["apple_name"] = name }
+        return try await postSignIn(path: "/odd/bettor", body: body)
+    }
+
+    /// Signs in with a Google ID token. A separate bettor from any Apple sign-in, keyed on Google's `sub`.
+    func createGoogleBettor(idToken: String) async throws -> Bettor {
+        try await postSignIn(path: "/odd/bettor/google", body: ["id_token": idToken])
+    }
+
+    private func postSignIn(path: String, body: [String: Any]) async throws -> Bettor {
+        guard let url = URL(string: "\(APIClient.baseURL)\(path)") else {
             throw URLError(.badURL)
         }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-
-        var body: [String: Any] = ["identity_token": identityToken]
-        if let email = appleEmail { body["apple_email"] = email }
-        if let name = appleName   { body["apple_name"] = name }
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
 
         let (data, response) = try await URLSession.shared.data(for: request)

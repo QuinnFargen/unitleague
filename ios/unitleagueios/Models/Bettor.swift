@@ -2,9 +2,11 @@ import Foundation
 
 struct Bettor: Codable {
     let bettorId: Int
-    let appleSub: String
+    /// Nil for Google bettors; Apple and Google sign-ins are separate bettors.
+    let appleSub: String?
     let appleEmail: String?
     let appleName: String?
+    let googleName: String?
     let profileName: String?
     let symbol: String?
     let color: String?
@@ -17,6 +19,7 @@ struct Bettor: Codable {
         case appleSub = "apple_sub"
         case appleEmail = "apple_email"
         case appleName = "apple_name"
+        case googleName = "google_name"
         case profileName = "profile_name"
         case symbol
         case color

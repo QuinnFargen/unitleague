@@ -85,16 +85,8 @@ struct TabProfileView: View {
                                 appleName: name.isEmpty ? nil : name
                             )
                             appleSub = credential.user
-                            bettorId = bettor.bettorId
-                            if let pn = bettor.profileName, !pn.isEmpty { customUserName = pn }
-                            if let sym = bettor.symbol, !sym.isEmpty    { profileSymbol = sym }
-                            if let col = bettor.color,
-                               let accent = AccentOption(rawValue: col)  { theme.accentOption = accent }
-                            if !customUserName.isEmpty                   { profileSaved = true }
-                            // Set last: a non-empty name switches this tab to the signed-in profile, so it
-                            // only happens once the API has issued a session. Apple only sends the name on the
-                            // first authorization; after that use the one the API kept.
-                            appleUserName = [name, bettor.appleName ?? ""].first { !$0.isEmpty } ?? "Player"
+                            // Apple only sends the name on the first authorization; after that use the one the API kept.
+                            applySignIn(bettor, name: [name, bettor.appleName ?? ""].first { !$0.isEmpty } ?? "Player")
                         } catch {
                             authError = "Account setup failed: \(error.localizedDescription)"
                         }
@@ -111,6 +103,20 @@ struct TabProfileView: View {
             .frame(maxWidth: 280)
             .cornerRadius(8)
 
+            if GoogleSignIn.clientID != nil {
+                Button {
+                    Task { await signInWithGoogle() }
+                } label: {
+                    Text("Sign in with Google")
+                        .font(.system(size: 19, weight: .medium))
+                        .foregroundStyle(.black)
+                        .frame(maxWidth: 280, minHeight: 50)
+                        .background(.white)
+                        .cornerRadius(8)
+                }
+                .padding(.top, -28)  // sit close under the Apple button inside the spaced VStack
+            }
+
             if let msg = authError {
                 Text(msg)
                     .font(.footnote)
@@ -125,6 +131,33 @@ struct TabProfileView: View {
             .font(.caption)
             .foregroundStyle(.secondary)
         }
+    }
+
+    /// Google sign-ins are separate bettors from Apple ones (appleSub stays empty).
+    private func signInWithGoogle() async {
+        authError = nil
+        do {
+            let idToken = try await GoogleSignIn().idToken()
+            let bettor = try await BettorService().createGoogleBettor(idToken: idToken)
+            appleSub = ""  // so account deletion never asks Apple to re-authorize a Google bettor
+            applySignIn(bettor, name: bettor.googleName ?? "Player")
+        } catch let error as ASWebAuthenticationSessionError where error.code == .canceledLogin {
+            return
+        } catch {
+            authError = "Google sign in failed: \(error.localizedDescription)"
+        }
+    }
+
+    private func applySignIn(_ bettor: Bettor, name: String) {
+        bettorId = bettor.bettorId
+        if let pn = bettor.profileName, !pn.isEmpty { customUserName = pn }
+        if let sym = bettor.symbol, !sym.isEmpty    { profileSymbol = sym }
+        if let col = bettor.color,
+           let accent = AccentOption(rawValue: col)  { theme.accentOption = accent }
+        if !customUserName.isEmpty                   { profileSaved = true }
+        // Set last: a non-empty name switches this tab to the signed-in profile, so it
+        // only happens once the API has issued a session.
+        appleUserName = name
     }
 
     private var savedProfileView: some View {

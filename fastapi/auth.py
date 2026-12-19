@@ -14,6 +14,7 @@ Env vars:
     APPLE_CLIENT_ID   Bundle id the identity token must be issued for (default Quinn.unitleagueios).
     APPLE_WEB_CLIENT_ID  Optional. Apple Services ID the website signs in with; also accepted as audience.
     GOOGLE_CLIENT_ID  OAuth web client id Google ID tokens must be issued for (website sign-in).
+    GOOGLE_IOS_CLIENT_ID  Optional. OAuth iOS client id the app signs in with; also accepted as audience.
 """
 
 import os
@@ -80,8 +81,9 @@ def verify_apple_identity_token(identity_token: str) -> dict:
 
 def verify_google_id_token(id_token: str) -> dict:
     """Return the verified claims of a Google Identity Services ID token, or raise 401."""
-    client_id = os.getenv("GOOGLE_CLIENT_ID")
-    if not client_id:
+    # The website signs in with the web client, the app with the iOS client.
+    client_ids = [c for c in (os.getenv("GOOGLE_CLIENT_ID"), os.getenv("GOOGLE_IOS_CLIENT_ID")) if c]
+    if not client_ids:
         raise HTTPException(status_code=503, detail="Google sign-in is not configured")
     try:
         signing_key = _google_jwks_client.get_signing_key_from_jwt(id_token)
@@ -89,7 +91,7 @@ def verify_google_id_token(id_token: str) -> dict:
             id_token,
             signing_key.key,
             algorithms=["RS256"],
-            audience=client_id,
+            audience=client_ids,
             options={"require": ["sub", "iss", "aud", "exp"]},
         )
     except jwt.PyJWKClientError as e:

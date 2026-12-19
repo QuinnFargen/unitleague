@@ -38,6 +38,11 @@ def test_rejected_token(bad):
     assert e.value.status_code == 401
 
 
+def test_ios_client_accepted(monkeypatch):
+    monkeypatch.setenv("GOOGLE_IOS_CLIENT_ID", "ios-client")
+    assert auth.verify_google_id_token(_token(aud="ios-client"))["sub"] == "g-123"
+
+
 def test_not_configured(monkeypatch):
     monkeypatch.delenv("GOOGLE_CLIENT_ID")
     with pytest.raises(HTTPException) as e:

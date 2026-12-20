@@ -25,36 +25,36 @@ W, K, GR = "#ffffff", "#111111", "#9aa3b5"  # white, black, facemask grey
 NFL = {  # vintage
     21101: (W, "#00338d", "#c60c30", None, None),            # Bills
     21102: (W, "#c9ced6", "#008e97", None, None),            # Dolphins
-    21103: ("#b0b7bc", "#c60c30", None, None, None),         # Patriots
+    21103: ("#b0b7bc", "#c60c30", "#002244", None, None),         # Patriots
     21104: ("#125740", W, None, "JETS", W),                  # Jets
     21201: ("#241773", K, None, None, None),                 # Ravens
     21202: ("#fb4f14", K, K, None, None),                    # Bengals
-    21203: ("#ff3c00", W, "#311d00", None, None),            # Browns
+    21203: ("#ff3c00", W, None, None, None),            # Browns
     21204: (K, "#333333", "#ffb612", None, None),            # Steelers
     21301: ("#03202f", "#a71930", None, None, None),         # Texans
     21302: (W, "#a2aaad", "#002c5f", None, None),            # Colts
-    21303: (K, "#333333", None, None, None),                 # Jaguars
+    21303: (K, "#333333", "#006778", None, None),                 # Jaguars
     21304: (W, "#4b92db", "#c8102e", "T", "#4b92db"),        # Titans
     21401: ("#002244", "#0b3a75", None, None, None),         # Broncos
     21402: ("#e31837", W, None, "KC", W),                    # Chiefs
     21403: ("#a5acaf", K, K, None, None),                    # Raiders
-    21404: (W, "#ffc20e", None, None, None),                 # Chargers
+    21404: (W, "#ffc20e", "#0080c6", None, None),                 # Chargers
     22501: ("#869397", GR, "#041e42", None, None),           # Cowboys
     22502: ("#0b2265", GR, None, "NY", W),                   # Giants
-    22503: ("#004c54", K, None, None, None),                 # Eagles
+    22503: ("#004c54", K, W, None, None),                 # Eagles
     22504: ("#5a1414", "#ffb612", None, "W", "#ffb612"),     # Commanders
     22601: ("#0b162a", GR, "#c83803", "C", "#c83803"),       # Bears
     22602: ("#b0b7bc", "#0076b6", "#0076b6", None, None),    # Lions
     22603: ("#ffb612", "#203731", "#203731", "G", "#203731"),# Packers
-    22604: ("#4f2683", K, None, None, None),                 # Vikings
+    22604: ("#4f2683", K, W, None, None),                 # Vikings
     22701: (K, GR, "#a71930", None, None),                   # Falcons
     22702: ("#a5acaf", K, "#0085ca", None, None),            # Panthers
     22703: ("#d3bc8d", K, None, None, None),                 # Saints
-    22704: ("#34302b", K, None, None, None),                 # Buccaneers
-    22801: (W, "#c9ced6", None, None, None),                 # Cardinals
+    22704: ("#34302b", K, "#d50a0a", None, None),                 # Buccaneers
+    22801: (W, "#c9ced6", "#97233f", None, None),                 # Cardinals
     22802: ("#003594", "#0b47c1", "#ffa300", None, None),    # Rams
     22803: ("#b3995d", GR, "#aa0000", "SF", "#aa0000"),      # 49ers
-    22804: ("#002244", "#0b3a75", None, None, None),         # Seahawks
+    22804: ("#002244", "#0b3a75", W, None, None),         # Seahawks
 }
 
 FBS = {  # modern
@@ -91,7 +91,7 @@ FBS = {  # modern
     50217: (K, "#333333", None, "WF", "#9e7e38"),            # Wake Forest
     50301: ("#e84a27", "#13294b", None, "I", "#13294b"),      # Illinois
     50302: ("#990000", W, W, "IU", W),                       # Indiana
-    50303: (K, "#333333", None, None, None),                 # Iowa
+    50303: (K, "#333333", "#ffcd00", None, None),            # Iowa: gold stripe
     50304: (K, "#444444", "#ffd520", None, None),            # Maryland
     50305: ("#7a0019", "#5b0013", None, "M", "#ffcc33"),      # Minnesota
     50306: ("#18453b", W, None, None, None),                 # Michigan State
@@ -112,7 +112,7 @@ FBS = {  # modern
     50403: ("#154734", "#003015", None, "BU", "#ffb81c"),     # Baylor
     50404: (W, "#002e5d", None, "Y", "#002e5d"),             # BYU
     50405: (K, "#333333", None, "C", "#e00122"),             # Cincinnati
-    50406: (K, "#333333", None, None, None),                 # Colorado
+    50406: (K, W, None, None, None),                         # Colorado: white facemask
     50407: ("#c8102e", K, None, None, None),                 # Iowa State
     50408: ("#c9c9c9", "#888888", None, None, None),         # Kansas State
     50409: ("#0051ba", "#00337a", None, None, None),         # Kansas
@@ -168,7 +168,7 @@ FBS = {  # modern
     51004: ("#fa4616", "#0021a5", None, None, None),         # Florida
     51005: ("#0033a0", W, None, "UK", W),                    # Kentucky
     51006: ("#fdd023", "#461d7c", "#461d7c", "LSU", "#461d7c"),  # LSU
-    51007: (K, "#333333", None, None, None),                 # Missouri
+    51007: (K, "#333333", "#f1b82d", None, None),            # Missouri: gold stripe
     51008: ("#5d1725", W, None, None, None),                 # Mississippi State
     51009: ("#841617", W, None, "OU", W),                    # Oklahoma
     51010: ("#14213d", "#ce1126", None, None, None),         # Ole Miss
@@ -177,17 +177,17 @@ FBS = {  # modern
     51013: (W, "#bf5700", None, None, None),                 # Texas
     51014: ("#500000", W, None, "ATM", W),                   # Texas A&M
     51015: ("#ba0c2f", GR, K, "G", K),                       # Georgia
-    51016: (K, "#333333", None, None, None),                 # Vanderbilt
+    51016: ("#cfae70", K, W, "V", W),                        # Vanderbilt: gold, white V and stripe
     51101: (K, "#333333", None, "A", "#ffcc00"),             # Appalachian State
     51102: (W, "#cc092f", None, None, None),                 # Arkansas State
-    51103: (K, "#333333", None, None, None),                 # Coastal Carolina
+    51103: ("#006f71", K, None, None, None),                 # Coastal Carolina: teal
     51104: ("#011e41", W, None, "GS", W),                    # Georgia Southern
     51105: ("#0039a6", "#00257a", None, None, None),         # Georgia State
     51106: (W, "#450084", None, "JMU", "#450084"),           # James Madison
     51107: ("#ce181e", K, None, None, None),                 # Louisiana
     51108: (W, K, None, "M", "#00b140"),                     # Marshall
     51109: ("#7c9fd0", "#003057", None, "ODU", "#003057"),   # Old Dominion
-    51110: (K, "#333333", None, None, None),                 # Southern Miss
+    51110: (K, "#333333", "#ffab00", None, None),            # Southern Miss: gold stripe
     51111: ("#e5e5e5", "#8a2432", None, "T", "#8a2432"),      # Troy
     51112: ("#b9a26c", "#501214", None, None, None),         # Texas State
     51113: (W, "#800029", None, "ULM", "#800029"),           # Louisiana-Monroe

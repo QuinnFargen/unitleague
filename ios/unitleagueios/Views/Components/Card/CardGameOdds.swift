@@ -69,6 +69,8 @@ struct CardGameOdds: View {
             ViewSchedLoader(teamId: teamId, leagueId: odd.leagueId)
         } label: {
             HStack(spacing: 4) {
+                TeamIcon(teamId: teamId)
+                    .frame(width: 18, height: 18)
                 Text(abbr)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(highlighted ? theme.accent : theme.primaryText(colorScheme))

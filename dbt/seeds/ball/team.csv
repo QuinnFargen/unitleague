@@ -258,135 +258,136 @@ team_id,league_id,abbr,team_concat,name,loc,conf,div,lat,lon,weather,town,st,mas
 51112,5,TXST,CFB_TXST,Texas State,"San Marcos, TX",FBS,SUNB,29.8913,-97.9253,1,San Marcos,TX,Bobcats,Red,South,Cat,51112_texas_state.svg
 51113,5,ULM,CFB_ULM,Louisiana-Monroe,"Monroe, LA",FBS,SUNB,32.5311,-92.0664,1,Monroe,LA,Warhawks,Red,South,Bird,51113_louisiana_monroe.svg
 51114,5,USA,CFB_USA,South Alabama,"Mobile, AL",FBS,SUNB,30.6742,-88.0756,1,Mobile,AL,Jaguars,Blue,South,Cat,51114_south_alabama.svg
-59001,5,IDHO,CFB_IDHO,Idaho,"Moscow, ID",FCS,BIG SKY,46.726,-117.017,1,Moscow,ID,Vandals,Yellow,West,Imaginary,
-59002,5,PRST,CFB_PRST,Portland State,"Portland, OR",FCS,BIG SKY,45.555,-122.907,1,Portland,OR,Vikings,Green,West,Person,
-59003,5,SAC,CFB_SAC,Sacramento State,"Sacramento, CA",FCS,BIG SKY,38.556,-121.423,1,Sacramento,CA,Hornets,Green,West,Animal,
-59004,5,UCD,CFB_UCD,UC Davis,"Davis, CA",FCS,BIG SKY,38.537,-121.763,1,Davis,CA,Aggies,Blue,West,Person,
-59005,5,EWA,CFB_EWA,Eastern Washington,"Cheney, WA",FCS,BIG SKY,47.493,-117.587,1,Cheney,WA,Eagles,Red,West,Bird,
-59006,5,MTST,CFB_MTST,Montana State,"Bozeman, MT",FCS,BIG SKY,45.659,-111.05,1,Bozeman,MT,Bobcats,Blue,West,Cat,
-59007,5,WEB,CFB_WEB,Weber State,"Ogden, UT",FCS,BIG SKY,41.192,-111.94,1,Ogden,UT,Wildcats,Red,West,Cat,
-59008,5,CP,CFB_CP,Cal Poly,"San Luis Obispo, CA",FCS,BIG SKY,35.298,-120.665,1,San Luis Obispo,CA,Mustangs,Green,West,Animal,
-59009,5,MT,CFB_MT,Montana,"Missoula, MT",FCS,BIG SKY,46.864,-113.982,1,Missoula,MT,Grizzlies,Red,West,Animal,
-59010,5,IDST,CFB_IDST,Idaho State,"Pocatello, ID",FCS,BIG SKY,42.87,-112.428,1,Pocatello,ID,Bengals,Orange,West,Cat,
-59011,5,NAU,CFB_NAU,Northern Arizona,"Flagstaff, AZ",FCS,BIG SKY,35.181,-111.653,1,Flagstaff,AZ,Lumberjacks,Blue,West,Person,
-59012,5,UNCO,CFB_UNCO,Northern Colorado,"Greeley, CO",FCS,BIG SKY,40.403,-104.705,1,Greeley,CO,Bears,Blue,West,Animal,
-59013,5,GWEB,CFB_GWEB,Gardner-Webb,"Boiling Springs, NC",FCS,OVC,35.246,-81.674,1,Boiling Springs,NC,Runnin’ Bulldogs,Red,East,Dog,
-59014,5,LIN,CFB_LIN,Lindenwood,"Saint Charles, MO",FCS,OVC,38.795,-90.52,1,Saint Charles,MO,Lions,Black,South,Cat,
-59015,5,WIU,CFB_WIU,Western Illinois,"Macomb, IL",FCS,OVC,40.468,-90.684,1,Macomb,IL,Leathernecks,Purple,Midwest,Dog,
-59016,5,CHSO,CFB_CHSO,Charleston Southern,"North Charleston, SC",FCS,OVC,32.981,-80.066,1,North Charleston,SC,Buccaneers,Blue,South,Person,
-59017,5,UTM,CFB_UTM,Tennessee-Martin,"Martin, TN",FCS,OVC,36.345,-88.862,1,Martin,TN,Skyhawks,Blue,South,Bird,
-59018,5,SEMO,CFB_SEMO,Southeast Missouri,"Cape Girardeau, MO",FCS,OVC,37.303,-89.523,1,Cape Girardeau,MO,Redhawks,Red,South,Color,
-59019,5,EIL,CFB_EIL,Eastern Illinois,"Charleston, IL",FCS,OVC,39.48,-88.181,1,Charleston,IL,Panthers,Blue,Midwest,Cat,
-59020,5,TNTC,CFB_TNTC,Tennessee Tech,"Cookeville, TN",FCS,OVC,36.178,-85.506,1,Cookeville,TN,Golden Eagles,Purple,South,Color,
-59021,5,TNST,CFB_TNST,Tennessee State,"Nashville, TN",FCS,OVC,36.166,-86.771,1,Nashville,TN,Tigers,Blue,South,Cat,
-59022,5,TOW,CFB_TOW,Towson,"Towson, MD",FCS,CAA,39.389,-76.616,1,Towson,MD,Tigers,Black,East,Cat,
-59023,5,W&M,CFB_W&M,William & Mary,"Williamsburg, VA",FCS,CAA,37.273,-76.714,1,Williamsburg,VA,Tribe,Green,East,Imaginary,
-59024,5,VILL,CFB_VILL,Villanova,"Villanova, PA",FCS,CAA,40.034,-75.337,1,Villanova,PA,Wildcats,Blue,East,Cat,
-59025,5,BRY,CFB_BRY,Bryant,"Smithfield, RI",FCS,CAA,41.924,-71.539,1,Smithfield,RI,Bulldogs,Black,East,Dog,
-59026,5,ALB,CFB_ALB,Albany,"Albany, NY",FCS,CAA,42.681,-73.827,1,Albany,NY,Great Danes,Purple,East,Dog,
-59027,5,ME,CFB_ME,Maine,"Orono, ME",FCS,CAA,44.905,-68.672,1,Orono,ME,Black Bears,Blue,East,Color,
-59028,5,CAM,CFB_CAM,Campbell,"Buies Creek, NC",FCS,CAA,35.405,-78.742,1,Buies Creek,NC,Fighting Camels,Orange,East,Animal,
-59029,5,STBK,CFB_STBK,Stony Brook,"Stony Brook, NY",FCS,CAA,40.919,-73.124,1,Stony Brook,NY,Seawolves,Red,East,Dog,
-59030,5,URI,CFB_URI,Rhode Island,"Kingston, RI",FCS,CAA,41.488,-71.535,1,Kingston,RI,Rams,Blue,East,Animal,
-59031,5,ELON,CFB_ELON,Elon,"Elon, NC",FCS,CAA,36.11,-79.508,1,Elon,NC,Phoenix,Red,East,Imaginary,
-59032,5,NCAT,CFB_NCAT,North Carolina A&T,"Greensboro, NC",FCS,CAA,36.081,-79.77,1,Greensboro,NC,Aggies,Blue,East,Person,
-59033,5,HAMP,CFB_HAMP,Hampton,"Hampton, VA",FCS,CAA,37.02,-76.333,1,Hampton,VA,Pirates,Blue,East,Person,
-59034,5,UNH,CFB_UNH,New Hampshire,"Durham, NH",FCS,CAA,43.139,-70.939,1,Durham,NH,Wildcats,Blue,East,Cat,
-59035,5,MON,CFB_MON,Monmouth,"West Long Branch, NJ",FCS,CAA,40.279,-74.009,1,West Long Branch,NJ,Hawks,Blue,East,Bird,
+59001,5,IDHO,CFB_IDHO,Idaho,"Moscow, ID",FCS,BIG SKY,46.726,-117.017,1,Moscow,ID,Vandals,Yellow,West,Imaginary,59001_idaho.svg
+59002,5,PRST,CFB_PRST,Portland State,"Portland, OR",FCS,BIG SKY,45.555,-122.907,1,Portland,OR,Vikings,Green,West,Person,59002_portland_state.svg
+59003,5,SAC,CFB_SAC,Sacramento State,"Sacramento, CA",FCS,BIG SKY,38.556,-121.423,1,Sacramento,CA,Hornets,Green,West,Animal,59003_sacramento_state.svg
+59004,5,UCD,CFB_UCD,UC Davis,"Davis, CA",FCS,BIG SKY,38.537,-121.763,1,Davis,CA,Aggies,Blue,West,Person,59004_uc_davis.svg
+59005,5,EWA,CFB_EWA,Eastern Washington,"Cheney, WA",FCS,BIG SKY,47.493,-117.587,1,Cheney,WA,Eagles,Red,West,Bird,59005_eastern_washington.svg
+59006,5,MTST,CFB_MTST,Montana State,"Bozeman, MT",FCS,BIG SKY,45.659,-111.05,1,Bozeman,MT,Bobcats,Blue,West,Cat,59006_montana_state.svg
+59007,5,WEB,CFB_WEB,Weber State,"Ogden, UT",FCS,BIG SKY,41.192,-111.94,1,Ogden,UT,Wildcats,Red,West,Cat,59007_weber_state.svg
+59008,5,CP,CFB_CP,Cal Poly,"San Luis Obispo, CA",FCS,BIG SKY,35.298,-120.665,1,San Luis Obispo,CA,Mustangs,Green,West,Animal,59008_cal_poly.svg
+59009,5,MT,CFB_MT,Montana,"Missoula, MT",FCS,BIG SKY,46.864,-113.982,1,Missoula,MT,Grizzlies,Red,West,Animal,59009_montana.svg
+59010,5,IDST,CFB_IDST,Idaho State,"Pocatello, ID",FCS,BIG SKY,42.87,-112.428,1,Pocatello,ID,Bengals,Orange,West,Cat,59010_idaho_state.svg
+59011,5,NAU,CFB_NAU,Northern Arizona,"Flagstaff, AZ",FCS,BIG SKY,35.181,-111.653,1,Flagstaff,AZ,Lumberjacks,Blue,West,Person,59011_northern_arizona.svg
+59012,5,UNCO,CFB_UNCO,Northern Colorado,"Greeley, CO",FCS,BIG SKY,40.403,-104.705,1,Greeley,CO,Bears,Blue,West,Animal,59012_northern_colorado.svg
+59013,5,GWEB,CFB_GWEB,Gardner-Webb,"Boiling Springs, NC",FCS,OVC,35.246,-81.674,1,Boiling Springs,NC,Runnin’ Bulldogs,Red,East,Dog,59013_gardner_webb.svg
+59014,5,LIN,CFB_LIN,Lindenwood,"Saint Charles, MO",FCS,OVC,38.795,-90.52,1,Saint Charles,MO,Lions,Black,South,Cat,59014_lindenwood.svg
+59015,5,WIU,CFB_WIU,Western Illinois,"Macomb, IL",FCS,OVC,40.468,-90.684,1,Macomb,IL,Leathernecks,Purple,Midwest,Dog,59015_western_illinois.svg
+59016,5,CHSO,CFB_CHSO,Charleston Southern,"North Charleston, SC",FCS,OVC,32.981,-80.066,1,North Charleston,SC,Buccaneers,Blue,South,Person,59016_charleston_southern.svg
+59017,5,UTM,CFB_UTM,Tennessee-Martin,"Martin, TN",FCS,OVC,36.345,-88.862,1,Martin,TN,Skyhawks,Blue,South,Bird,59017_tennessee_martin.svg
+59018,5,SEMO,CFB_SEMO,Southeast Missouri,"Cape Girardeau, MO",FCS,OVC,37.303,-89.523,1,Cape Girardeau,MO,Redhawks,Red,South,Color,59018_southeast_missouri.svg
+59019,5,EIL,CFB_EIL,Eastern Illinois,"Charleston, IL",FCS,OVC,39.48,-88.181,1,Charleston,IL,Panthers,Blue,Midwest,Cat,59019_eastern_illinois.svg
+59020,5,TNTC,CFB_TNTC,Tennessee Tech,"Cookeville, TN",FCS,OVC,36.178,-85.506,1,Cookeville,TN,Golden Eagles,Purple,South,Color,59020_tennessee_tech.svg
+59021,5,TNST,CFB_TNST,Tennessee State,"Nashville, TN",FCS,OVC,36.166,-86.771,1,Nashville,TN,Tigers,Blue,South,Cat,59021_tennessee_state.svg
+59022,5,TOW,CFB_TOW,Towson,"Towson, MD",FCS,CAA,39.389,-76.616,1,Towson,MD,Tigers,Black,East,Cat,59022_towson.svg
+59023,5,W&M,CFB_W&M,William & Mary,"Williamsburg, VA",FCS,CAA,37.273,-76.714,1,Williamsburg,VA,Tribe,Green,East,Imaginary,59023_william_mary.svg
+59024,5,VILL,CFB_VILL,Villanova,"Villanova, PA",FCS,CAA,40.034,-75.337,1,Villanova,PA,Wildcats,Blue,East,Cat,59024_villanova.svg
+59025,5,BRY,CFB_BRY,Bryant,"Smithfield, RI",FCS,CAA,41.924,-71.539,1,Smithfield,RI,Bulldogs,Black,East,Dog,59025_bryant.svg
+59026,5,ALB,CFB_ALB,Albany,"Albany, NY",FCS,CAA,42.681,-73.827,1,Albany,NY,Great Danes,Purple,East,Dog,59026_albany.svg
+59027,5,ME,CFB_ME,Maine,"Orono, ME",FCS,CAA,44.905,-68.672,1,Orono,ME,Black Bears,Blue,East,Color,59027_maine.svg
+59028,5,CAM,CFB_CAM,Campbell,"Buies Creek, NC",FCS,CAA,35.405,-78.742,1,Buies Creek,NC,Fighting Camels,Orange,East,Animal,59028_campbell.svg
+59029,5,STBK,CFB_STBK,Stony Brook,"Stony Brook, NY",FCS,CAA,40.919,-73.124,1,Stony Brook,NY,Seawolves,Red,East,Dog,59029_stony_brook.svg
+59030,5,URI,CFB_URI,Rhode Island,"Kingston, RI",FCS,CAA,41.488,-71.535,1,Kingston,RI,Rams,Blue,East,Animal,59030_rhode_island.svg
+59031,5,ELON,CFB_ELON,Elon,"Elon, NC",FCS,CAA,36.11,-79.508,1,Elon,NC,Phoenix,Red,East,Imaginary,59031_elon.svg
+59032,5,NCAT,CFB_NCAT,North Carolina A&T,"Greensboro, NC",FCS,CAA,36.081,-79.77,1,Greensboro,NC,Aggies,Blue,East,Person,59032_north_carolina_a_t.svg
+59033,5,HAMP,CFB_HAMP,Hampton,"Hampton, VA",FCS,CAA,37.02,-76.333,1,Hampton,VA,Pirates,Blue,East,Person,59033_hampton.svg
+59034,5,UNH,CFB_UNH,New Hampshire,"Durham, NH",FCS,CAA,43.139,-70.939,1,Durham,NH,Wildcats,Blue,East,Cat,59034_new_hampshire.svg
+59035,5,MON,CFB_MON,Monmouth,"West Long Branch, NJ",FCS,CAA,40.279,-74.009,1,West Long Branch,NJ,Hawks,Blue,East,Bird,59035_monmouth.svg
 59036,5,DE,CFB_DE,Delaware,"Newark, DE",FBS,CUSA,39.662,-75.749,1,Newark,DE,Fightin’ Blue Hens,Blue,East,Color,59036_delaware.svg
 59037,5,MOST,CFB_MOST,Missouri State,"Springfield, MO",FBS,CUSA,37.198,-93.28,1,Springfield,MO,Bears,Red,South,Animal,59037_missouri_state.svg
-59038,5,SHU,CFB_SHU,Sacred Heart,"Fairfield, CT",FCS,IND,41.221,-73.242,1,Fairfield,CT,Pioneers,Red,East,Person,
-59039,5,MRMK,CFB_MRMK,Merrimack,"North Andover, MA",FCS,IND,42.684,-71.113,1,North Andover,MA,Warriors,Blue,East,Person,
-59040,5,BRWN,CFB_BRWN,Brown,"Providence, RI",FCS,IVY,41.842,-71.394,1,Providence,RI,Bears,Brown,East,Animal,
-59041,5,HARV,CFB_HARV,Harvard,"Boston, MA",FCS,IVY,42.367,-71.127,1,Boston,MA,Crimson,Red,East,Color,
-59042,5,DART,CFB_DART,Dartmouth,"Hanover, NH",FCS,IVY,43.701,-72.284,1,Hanover,NH,Big Green,Green,East,Color,
-59043,5,CORN,CFB_CORN,Cornell,"Ithaca, NY",FCS,IVY,42.444,-76.479,1,Ithaca,NY,Big Red,Red,East,Color,
-59044,5,COLU,CFB_COLU,Columbia,"Manhattan, NY",FCS,IVY,40.873,-73.916,1,Manhattan,NY,Lions,Blue,East,Cat,
-59045,5,PRIN,CFB_PRIN,Princeton,"Princeton, NJ",FCS,IVY,40.346,-74.65,1,Princeton,NJ,Tigers,Black,East,Cat,
-59046,5,YALE,CFB_YALE,Yale,"New Haven, CT",FCS,IVY,41.313,-72.961,1,New Haven,CT,Bulldogs,Blue,East,Dog,
-59047,5,PENN,CFB_PENN,Penn,"Philadelphia, PA",FCS,IVY,39.95,-75.19,1,Philadelphia,PA,Quakers,Red,East,Person,
-59048,5,HOW,CFB_HOW,Howard,"Washington, DC",FCS,MEAC,38.925,-77.021,1,Washington,DC,Bison,Blue,East,Animal,
-59049,5,NCC,CFB_NCC,North Carolina Central,"Durham, NC",FCS,MEAC,35.974,-78.897,1,Durham,NC,Eagles,Red,East,Bird,
-59050,5,NORF,CFB_NORF,Norfolk State,"Norfolk, VA",FCS,MEAC,36.847,-76.26,1,Norfolk,VA,Spartans,Green,East,Person,
-59051,5,MORG,CFB_MORG,Morgan State,"Baltimore, MD",FCS,MEAC,39.344,-76.583,1,Baltimore,MD,Bears,Blue,East,Animal,
-59052,5,SCST,CFB_SCST,South Carolina State,"Orangeburg, SC",FCS,MEAC,33.499,-80.845,1,Orangeburg,SC,Bulldogs,Red,South,Dog,
-59053,5,DSU,CFB_DSU,Delaware State,"Dover, DE",FCS,MEAC,39.189,-75.543,1,Dover,DE,Hornets,Blue,East,Animal,
-59054,5,INST,CFB_INST,Indiana State,"Terre Haute, IN",FCS,MVFC,39.475,-87.367,1,Terre Haute,IN,Sycamores,Blue,Midwest,Imaginary,
-59055,5,ILST,CFB_ILST,Illinois State,"Normal, IL",FCS,MVFC,40.513,-88.997,1,Normal,IL,Redbirds,Red,Midwest,Color,
-59056,5,MUR,CFB_MUR,Murray State,"Murray, KY",FCS,MVFC,36.622,-88.318,1,Murray,KY,Racers,Yellow,South,Imaginary,
-59057,5,UND,CFB_UND,North Dakota,"Grand Forks, ND",FCS,MVFC,47.911,-97.091,1,Grand Forks,ND,Fighting Hawks,Green,Midwest,Bird,
-59058,5,NDSU,CFB_NDSU,North Dakota State,"Fargo, ND",FCS,MVFC,46.903,-96.8,1,Fargo,ND,Bison,Green,Midwest,Animal,
-59059,5,UNI,CFB_UNI,Northern Iowa,"Cedar Falls, IA",FCS,MVFC,42.516,-92.467,1,Cedar Falls,IA,Panthers,Purple,Midwest,Cat,
-59060,5,SDAK,CFB_SDAK,South Dakota,"Vermillion, SD",FCS,MVFC,42.791,-96.928,1,Vermillion,SD,Coyotes,Red,Midwest,Dog,
-59061,5,SDST,CFB_SDST,South Dakota State,"Brookings, SD",FCS,MVFC,44.321,-96.78,1,Brookings,SD,Jackrabbits,Blue,Midwest,Animal,
-59062,5,SIU,CFB_SIU,Southern Illinois,"Carbondale, IL",FCS,MVFC,37.709,-89.216,1,Carbondale,IL,Salukis,Red,Midwest,Dog,
-59063,5,YSU,CFB_YSU,Youngstown State,"Youngstown, OH",FCS,MVFC,41.109,-80.65,1,Youngstown,OH,Penguins,Red,Midwest,Bird,
-59064,5,RMU,CFB_RMU,Robert Morris,"Moon Township, PA",FCS,NEC,40.521,-80.216,1,Moon Township,PA,Colonials,Blue,East,Person,
-59065,5,DUQ,CFB_DUQ,Duquesne,"Pittsburgh, PA",FCS,NEC,40.436,-79.99,1,Pittsburgh,PA,Dukes,Red,East,Person,
-59067,5,WAG,CFB_WAG,Wagner,"Staten Island, NY",FCS,NEC,40.615,-74.091,1,Staten Island,NY,Seahawks,Green,East,Bird,
-59068,5,CCST,CFB_CCST,Central Connecticut State,"New Britain, CT",FCS,NEC,41.695,-72.762,1,New Britain,CT,Blue Devils,Blue,East,Color,
-59069,5,STO,CFB_STO,Stonehill,"North Easton, MA",FCS,NEC,42.067,-71.104,1,North Easton,MA,Skyhawks,Blue,East,Bird,
-59070,5,MERC,CFB_MERC,Mercyhurst,"Erie, PA",FCS,NEC,42.129,-80.085,1,Erie,PA,Lakers,Green,East,Imaginary,
-59071,5,NH,CFB_NH,New Haven,"West Haven, CT",FCS,NEC,41.271,-72.947,1,West Haven,CT,Chargers,Blue,East,Imaginary,
-59072,5,SFPA,CFB_SFPA,Saint Francis PA,"Loretto, PA",FCS,NEC,40.506,-78.637,1,Loretto,PA,Red Flash,Red,East,Color,
-59073,5,BUCK,CFB_BUCK,Bucknell,"Lewisburg, PA",FCS,PATRIOT,40.952,-76.885,1,Lewisburg,PA,Bison,Blue,East,Animal,
-59074,5,HC,CFB_HC,Holy Cross,"Worcester, MA",FCS,PATRIOT,42.24,-71.811,1,Worcester,MA,Crusaders,Purple,East,Person,
-59075,5,GTWN,CFB_GTWN,Georgetown,"Washington, DC",FCS,PATRIOT,38.908,-77.075,1,Washington,DC,Hoyas,Blue,East,Imaginary,
-59076,5,FOR,CFB_FOR,Fordham,"Bronx, NY",FCS,PATRIOT,40.847,-73.879,1,Bronx,NY,Rams,Red,East,Animal,
-59077,5,RICH,CFB_RICH,Richmond,"Richmond, VA",FCS,PATRIOT,37.581,-77.537,1,Richmond,VA,Spiders,Blue,East,Animal,
-59078,5,COLG,CFB_COLG,Colgate,"Hamilton, NY",FCS,PATRIOT,42.817,-75.545,1,Hamilton,NY,Raiders,Red,East,Person,
-59079,5,LAF,CFB_LAF,Lafayette,"Easton, PA",FCS,PATRIOT,40.701,-75.211,1,Easton,PA,Leopards,Red,East,Cat,
-59080,5,LEH,CFB_LEH,Lehigh,"Bethlehem, PA",FCS,PATRIOT,40.589,-75.355,1,Bethlehem,PA,Mountain Hawks,Red,East,Bird,
-59081,5,MORE,CFB_MORE,Morehead State,"Morehead, KY",FCS,PIONEER,38.192,-83.425,1,Morehead,KY,Eagles,Blue,South,Bird,
-59082,5,BUT,CFB_BUT,Butler,"Indianapolis, IN",FCS,PIONEER,39.844,-86.166,1,Indianapolis,IN,Bulldogs,Blue,Midwest,Dog,
-59083,5,VAL,CFB_VAL,Valparaiso,"Valparaiso, IN",FCS,PIONEER,41.466,-87.048,1,Valparaiso,IN,Beacons,Brown,Midwest,Imaginary,
-59084,5,DRAK,CFB_DRAK,Drake,"Des Moines, IA",FCS,PIONEER,41.605,-93.655,1,Des Moines,IA,Bulldogs,Blue,Midwest,Dog,
-59085,5,DAY,CFB_DAY,Dayton,"Dayton, OH",FCS,PIONEER,39.737,-84.198,1,Dayton,OH,Flyers,Red,Midwest,Imaginary,
-59086,5,USD,CFB_USD,San Diego,"San Diego, CA",FCS,PIONEER,32.773,-117.184,1,San Diego,CA,Toreros,Blue,West,Person,
-59087,5,DAV,CFB_DAV,Davidson,"Davidson, NC",FCS,PIONEER,35.5,-80.843,1,Davidson,NC,Wildcats,Red,East,Cat,
-59088,5,PRES,CFB_PRES,Presbyterian,"Clinton, SC",FCS,PIONEER,34.462,-81.861,1,Clinton,SC,Blue Hose,Blue,South,Color,
-59089,5,MRST,CFB_MRST,Marist,"Poughkeepsie, NY",FCS,PIONEER,41.719,-73.933,1,Poughkeepsie,NY,Red Foxes,Red,East,Color,
-59090,5,STET,CFB_STET,Stetson,"DeLand, FL",FCS,PIONEER,29.021,-81.299,1,DeLand,FL,Hatters,Green,South,Imaginary,
-59091,5,STMN,CFB_STMN,St Thomas (MN),"Saint Paul, MN",FCS,PIONEER,44.95,-93.093,1,Saint Paul,MN,Tommies,Purple,Midwest,Imaginary,
-59092,5,CIT,CFB_CIT,The Citadel,"Charleston, SC",FCS,SOUTHERN,32.794,-79.956,1,Charleston,SC,Bulldogs,Blue,South,Dog,
-59093,5,FUR,CFB_FUR,Furman,"Greenville, SC",FCS,SOUTHERN,34.92,-82.437,1,Greenville,SC,Paladins,Purple,South,Person,
-59094,5,ETSU,CFB_ETSU,ETSU,"Johnson City, TN",FCS,SOUTHERN,36.299,-82.374,1,Johnson City,TN,Buccaneers,Blue,South,Person,
-59095,5,MER,CFB_MER,Mercer,"Macon, GA",FCS,SOUTHERN,32.826,-83.652,1,Macon,GA,Bears,Orange,South,Animal,
-59096,5,VMI,CFB_VMI,VMI,"Lexington, VA",FCS,SOUTHERN,37.789,-79.435,1,Lexington,VA,Keydets,Red,East,Person,
-59097,5,WOF,CFB_WOF,Wofford,"Spartanburg, SC",FCS,SOUTHERN,34.962,-81.933,1,Spartanburg,SC,Terriers,Black,South,Dog,
-59098,5,SAM,CFB_SAM,Samford,"Homewood, AL",FCS,SOUTHERN,33.463,-86.795,1,Homewood,AL,Bulldogs,Blue,South,Dog,
-59099,5,CHAT,CFB_CHAT,Chattanooga,"Chattanooga, TN",FCS,SOUTHERN,35.036,-85.316,1,Chattanooga,TN,Mocs,Blue,South,Bird,
-59100,5,WCU,CFB_WCU,Western Carolina,"Cullowhee, NC",FCS,SOUTHERN,35.305,-83.182,1,Cullowhee,NC,Catamounts,Purple,East,Cat,
-59101,5,UIW,CFB_UIW,Incarnate Word,"San Antonio, TX",FCS,SOUTHLAND,29.467,-98.47,1,San Antonio,TX,Cardinals,Red,South,Bird,
-59102,5,SFA,CFB_SFA,Stephen F. Austin,"Nacogdoches, TX",FCS,SOUTHLAND,31.626,-94.644,1,Nacogdoches,TX,Lumberjacks,Purple,South,Person,
-59103,5,NICH,CFB_NICH,Nicholls State,"Thibodaux, LA",FCS,SOUTHLAND,29.787,-90.805,1,Thibodaux,LA,Colonels,Red,South,Person,
-59104,5,SELA,CFB_SELA,Southeastern Louisiana,"Hammond, LA",FCS,SOUTHLAND,30.511,-90.469,1,Hammond,LA,Lions,Green,South,Cat,
-59105,5,MCN,CFB_MCN,McNeese State,"Lake Charles, LA",FCS,SOUTHLAND,30.18,-93.218,1,Lake Charles,LA,Cowboys,Blue,South,Person,
-59106,5,NWST,CFB_NWST,Northwestern State,"Natchitoches, LA",FCS,SOUTHLAND,31.747,-93.096,1,Natchitoches,LA,Demons,Purple,South,Imaginary,
-59107,5,LAM,CFB_LAM,Lamar,"Beaumont, TX",FCS,SOUTHLAND,30.043,-94.07,1,Beaumont,TX,Cardinals,Red,South,Bird,
-59108,5,HCU,CFB_HCU,Houston Christian,"Houston, TX",FCS,SOUTHLAND,29.695,-95.517,1,Houston,TX,Huskies,Blue,South,Dog,
-59110,5,ETAM,CFB_ETAM,East Texas A&M,"Commerce, TX",FCS,SOUTHLAND,33.244,-95.901,1,Commerce,TX,Lions,Blue,South,Cat,
-59111,5,FLAM,CFB_FLAM,Florida A&M,"Tallahassee, FL",FCS,SWAC,30.426,-84.292,1,Tallahassee,FL,Rattlers,Orange,South,Animal,
-59112,5,PV,CFB_PV,Prairie View A&M,"Prairie View, TX",FCS,SWAC,30.094,-95.996,1,Prairie View,TX,Panthers,Purple,South,Cat,
-59113,5,GRAM,CFB_GRAM,Grambling State,"Grambling, LA",FCS,SWAC,32.526,-92.715,1,Grambling,LA,Tigers,Black,South,Cat,
-59114,5,AAMU,CFB_AAMU,Alabama A&M,"Huntsville, AL",FCS,SWAC,34.784,-86.578,1,Huntsville,AL,Bulldogs,Red,South,Dog,
-59115,5,JACK,CFB_JACK,Jackson State,"Jackson, MS",FCS,SWAC,32.33,-90.18,1,Jackson,MS,Tigers,Blue,South,Cat,
-59116,5,SOU,CFB_SOU,Southern,"Baton Rouge, LA",FCS,SWAC,30.522,-91.19,1,Baton Rouge,LA,Jaguars,Blue,South,Cat,
-59117,5,ALCN,CFB_ALCN,Alcorn State,"Lorman, MS",FCS,SWAC,31.874,-91.135,1,Lorman,MS,Braves,Purple,South,Person,
-59118,5,TXSO,CFB_TXSO,Texas Southern,"Houston, TX",FCS,SWAC,29.752,-95.352,1,Houston,TX,Tigers,Red,South,Cat,
-59119,5,BCU,CFB_BCU,Bethune,"Daytona Beach, FL",FCS,SWAC,29.173,-81.118,1,Daytona Beach,FL,Wildcats,Red,South,Cat,
-59120,5,UAPB,CFB_UAPB,Arkansas-Pine Bluff,"Pine Bluff, AR",FCS,SWAC,34.253,-92.021,1,Pine Bluff,AR,Golden Lions,Yellow,South,Color,
-59121,5,MSVS,CFB_MSVS,Mississippi Valley State,"Itta Bena, MS",FCS,SWAC,33.512,-90.34,1,Itta Bena,MS,Delta Devils,Green,South,Imaginary,
-59122,5,ALST,CFB_ALST,Alabama State,"Montgomery, AL",FCS,SWAC,32.364,-86.29,1,Montgomery,AL,Hornets,Black,South,Animal,
-59123,5,CARK,CFB_CARK,Central Arkansas,"Conway, AR",FCS,UAC,35.08,-92.46,1,Conway,AR,Bears,Purple,South,Animal,
-59124,5,TAR,CFB_TAR,Tarleton State,"Stephenville, TX",FCS,UAC,32.219,-98.213,1,Stephenville,TX,Texans,Purple,South,Imaginary,
-59125,5,EKY,CFB_EKY,Eastern Kentucky,"Richmond, KY",FCS,UAC,37.734,-84.297,1,Richmond,KY,Colonels,Red,South,Person,
-59126,5,SUU,CFB_SUU,Southern Utah,"Cedar City, UT",FCS,UAC,37.676,-113.077,1,Cedar City,UT,Thunderbirds,Red,West,Bird,
-59127,5,ACU,CFB_ACU,Abilene Chrstian,"Abilene, TX",FCS,UAC,32.472,-99.71,1,Abilene,TX,Wildcats,Purple,South,Cat,
-59128,5,UNA,CFB_UNA,North Alabama,"Florence, AL",FCS,UAC,34.811,-87.671,1,Florence,AL,Lions,Purple,South,Cat,
-59129,5,AP,CFB_AP,Austin Peay,"Clarksville, TN",FCS,UAC,36.536,-87.353,1,Clarksville,TN,Govenors,Red,South,Person,
-59130,5,WGA,CFB_WGA,West Georgia,"Carrollton, GA",FCS,UAC,33.58,-85.077,1,Carrollton,GA,Wolves,Blue,South,Dog,
-59131,5,UTU,CFB_UTU,Utah Tech,"Saint George, UT",FCS,UAC,37.11,-113.567,1,Saint George,UT,Trailblazers,Red,West,Imaginary,
+59038,5,SHU,CFB_SHU,Sacred Heart,"Fairfield, CT",FCS,IND,41.221,-73.242,1,Fairfield,CT,Pioneers,Red,East,Person,59038_sacred_heart.svg
+59039,5,MRMK,CFB_MRMK,Merrimack,"North Andover, MA",FCS,IND,42.684,-71.113,1,North Andover,MA,Warriors,Blue,East,Person,59039_merrimack.svg
+59040,5,BRWN,CFB_BRWN,Brown,"Providence, RI",FCS,IVY,41.842,-71.394,1,Providence,RI,Bears,Brown,East,Animal,59040_brown.svg
+59041,5,HARV,CFB_HARV,Harvard,"Boston, MA",FCS,IVY,42.367,-71.127,1,Boston,MA,Crimson,Red,East,Color,59041_harvard.svg
+59042,5,DART,CFB_DART,Dartmouth,"Hanover, NH",FCS,IVY,43.701,-72.284,1,Hanover,NH,Big Green,Green,East,Color,59042_dartmouth.svg
+59043,5,CORN,CFB_CORN,Cornell,"Ithaca, NY",FCS,IVY,42.444,-76.479,1,Ithaca,NY,Big Red,Red,East,Color,59043_cornell.svg
+59044,5,COLU,CFB_COLU,Columbia,"Manhattan, NY",FCS,IVY,40.873,-73.916,1,Manhattan,NY,Lions,Blue,East,Cat,59044_columbia.svg
+59045,5,PRIN,CFB_PRIN,Princeton,"Princeton, NJ",FCS,IVY,40.346,-74.65,1,Princeton,NJ,Tigers,Black,East,Cat,59045_princeton.svg
+59046,5,YALE,CFB_YALE,Yale,"New Haven, CT",FCS,IVY,41.313,-72.961,1,New Haven,CT,Bulldogs,Blue,East,Dog,59046_yale.svg
+59047,5,PENN,CFB_PENN,Penn,"Philadelphia, PA",FCS,IVY,39.95,-75.19,1,Philadelphia,PA,Quakers,Red,East,Person,59047_penn.svg
+59048,5,HOW,CFB_HOW,Howard,"Washington, DC",FCS,MEAC,38.925,-77.021,1,Washington,DC,Bison,Blue,East,Animal,59048_howard.svg
+59049,5,NCC,CFB_NCC,North Carolina Central,"Durham, NC",FCS,MEAC,35.974,-78.897,1,Durham,NC,Eagles,Red,East,Bird,59049_north_carolina_central.svg
+59050,5,NORF,CFB_NORF,Norfolk State,"Norfolk, VA",FCS,MEAC,36.847,-76.26,1,Norfolk,VA,Spartans,Green,East,Person,59050_norfolk_state.svg
+59051,5,MORG,CFB_MORG,Morgan State,"Baltimore, MD",FCS,MEAC,39.344,-76.583,1,Baltimore,MD,Bears,Blue,East,Animal,59051_morgan_state.svg
+59052,5,SCST,CFB_SCST,South Carolina State,"Orangeburg, SC",FCS,MEAC,33.499,-80.845,1,Orangeburg,SC,Bulldogs,Red,South,Dog,59052_south_carolina_state.svg
+59053,5,DSU,CFB_DSU,Delaware State,"Dover, DE",FCS,MEAC,39.189,-75.543,1,Dover,DE,Hornets,Blue,East,Animal,59053_delaware_state.svg
+59054,5,INST,CFB_INST,Indiana State,"Terre Haute, IN",FCS,MVFC,39.475,-87.367,1,Terre Haute,IN,Sycamores,Blue,Midwest,Imaginary,59054_indiana_state.svg
+59055,5,ILST,CFB_ILST,Illinois State,"Normal, IL",FCS,MVFC,40.513,-88.997,1,Normal,IL,Redbirds,Red,Midwest,Color,59055_illinois_state.svg
+59056,5,MUR,CFB_MUR,Murray State,"Murray, KY",FCS,MVFC,36.622,-88.318,1,Murray,KY,Racers,Yellow,South,Imaginary,59056_murray_state.svg
+59057,5,UND,CFB_UND,North Dakota,"Grand Forks, ND",FCS,MVFC,47.911,-97.091,1,Grand Forks,ND,Fighting Hawks,Green,Midwest,Bird,59057_north_dakota.svg
+59058,5,NDSU,CFB_NDSU,North Dakota State,"Fargo, ND",FCS,MVFC,46.903,-96.8,1,Fargo,ND,Bison,Green,Midwest,Animal,59058_north_dakota_state.svg
+59059,5,UNI,CFB_UNI,Northern Iowa,"Cedar Falls, IA",FCS,MVFC,42.516,-92.467,1,Cedar Falls,IA,Panthers,Purple,Midwest,Cat,59059_northern_iowa.svg
+59060,5,SDAK,CFB_SDAK,South Dakota,"Vermillion, SD",FCS,MVFC,42.791,-96.928,1,Vermillion,SD,Coyotes,Red,Midwest,Dog,59060_south_dakota.svg
+59061,5,SDST,CFB_SDST,South Dakota State,"Brookings, SD",FCS,MVFC,44.321,-96.78,1,Brookings,SD,Jackrabbits,Blue,Midwest,Animal,59061_south_dakota_state.svg
+59062,5,SIU,CFB_SIU,Southern Illinois,"Carbondale, IL",FCS,MVFC,37.709,-89.216,1,Carbondale,IL,Salukis,Red,Midwest,Dog,59062_southern_illinois.svg
+59063,5,YSU,CFB_YSU,Youngstown State,"Youngstown, OH",FCS,MVFC,41.109,-80.65,1,Youngstown,OH,Penguins,Red,Midwest,Bird,59063_youngstown_state.svg
+59064,5,RMU,CFB_RMU,Robert Morris,"Moon Township, PA",FCS,NEC,40.521,-80.216,1,Moon Township,PA,Colonials,Blue,East,Person,59064_robert_morris.svg
+59065,5,DUQ,CFB_DUQ,Duquesne,"Pittsburgh, PA",FCS,NEC,40.436,-79.99,1,Pittsburgh,PA,Dukes,Red,East,Person,59065_duquesne.svg
+59066,5,LIU,CFB_LIU,Long Island,"Brookville, NY",FCS,NEC,40.816,-73.595,1,Brookville,NY,Sharks,Blue,East,Animal,59066_long_island.svg
+59067,5,WAG,CFB_WAG,Wagner,"Staten Island, NY",FCS,NEC,40.615,-74.091,1,Staten Island,NY,Seahawks,Green,East,Bird,59067_wagner.svg
+59068,5,CCST,CFB_CCST,Central Connecticut State,"New Britain, CT",FCS,NEC,41.695,-72.762,1,New Britain,CT,Blue Devils,Blue,East,Color,59068_central_connecticut_state.svg
+59069,5,STO,CFB_STO,Stonehill,"North Easton, MA",FCS,NEC,42.067,-71.104,1,North Easton,MA,Skyhawks,Blue,East,Bird,59069_stonehill.svg
+59070,5,MERC,CFB_MERC,Mercyhurst,"Erie, PA",FCS,NEC,42.129,-80.085,1,Erie,PA,Lakers,Green,East,Imaginary,59070_mercyhurst.svg
+59071,5,NH,CFB_NH,New Haven,"West Haven, CT",FCS,NEC,41.271,-72.947,1,West Haven,CT,Chargers,Blue,East,Imaginary,59071_new_haven.svg
+59072,5,SFPA,CFB_SFPA,Saint Francis PA,"Loretto, PA",FCS,NEC,40.506,-78.637,1,Loretto,PA,Red Flash,Red,East,Color,59072_saint_francis_pa.svg
+59073,5,BUCK,CFB_BUCK,Bucknell,"Lewisburg, PA",FCS,PATRIOT,40.952,-76.885,1,Lewisburg,PA,Bison,Blue,East,Animal,59073_bucknell.svg
+59074,5,HC,CFB_HC,Holy Cross,"Worcester, MA",FCS,PATRIOT,42.24,-71.811,1,Worcester,MA,Crusaders,Purple,East,Person,59074_holy_cross.svg
+59075,5,GTWN,CFB_GTWN,Georgetown,"Washington, DC",FCS,PATRIOT,38.908,-77.075,1,Washington,DC,Hoyas,Blue,East,Imaginary,59075_georgetown.svg
+59076,5,FOR,CFB_FOR,Fordham,"Bronx, NY",FCS,PATRIOT,40.847,-73.879,1,Bronx,NY,Rams,Red,East,Animal,59076_fordham.svg
+59077,5,RICH,CFB_RICH,Richmond,"Richmond, VA",FCS,PATRIOT,37.581,-77.537,1,Richmond,VA,Spiders,Blue,East,Animal,59077_richmond.svg
+59078,5,COLG,CFB_COLG,Colgate,"Hamilton, NY",FCS,PATRIOT,42.817,-75.545,1,Hamilton,NY,Raiders,Red,East,Person,59078_colgate.svg
+59079,5,LAF,CFB_LAF,Lafayette,"Easton, PA",FCS,PATRIOT,40.701,-75.211,1,Easton,PA,Leopards,Red,East,Cat,59079_lafayette.svg
+59080,5,LEH,CFB_LEH,Lehigh,"Bethlehem, PA",FCS,PATRIOT,40.589,-75.355,1,Bethlehem,PA,Mountain Hawks,Red,East,Bird,59080_lehigh.svg
+59081,5,MORE,CFB_MORE,Morehead State,"Morehead, KY",FCS,PIONEER,38.192,-83.425,1,Morehead,KY,Eagles,Blue,South,Bird,59081_morehead_state.svg
+59082,5,BUT,CFB_BUT,Butler,"Indianapolis, IN",FCS,PIONEER,39.844,-86.166,1,Indianapolis,IN,Bulldogs,Blue,Midwest,Dog,59082_butler.svg
+59083,5,VAL,CFB_VAL,Valparaiso,"Valparaiso, IN",FCS,PIONEER,41.466,-87.048,1,Valparaiso,IN,Beacons,Brown,Midwest,Imaginary,59083_valparaiso.svg
+59084,5,DRAK,CFB_DRAK,Drake,"Des Moines, IA",FCS,PIONEER,41.605,-93.655,1,Des Moines,IA,Bulldogs,Blue,Midwest,Dog,59084_drake.svg
+59085,5,DAY,CFB_DAY,Dayton,"Dayton, OH",FCS,PIONEER,39.737,-84.198,1,Dayton,OH,Flyers,Red,Midwest,Imaginary,59085_dayton.svg
+59086,5,USD,CFB_USD,San Diego,"San Diego, CA",FCS,PIONEER,32.773,-117.184,1,San Diego,CA,Toreros,Blue,West,Person,59086_san_diego.svg
+59087,5,DAV,CFB_DAV,Davidson,"Davidson, NC",FCS,PIONEER,35.5,-80.843,1,Davidson,NC,Wildcats,Red,East,Cat,59087_davidson.svg
+59088,5,PRES,CFB_PRES,Presbyterian,"Clinton, SC",FCS,PIONEER,34.462,-81.861,1,Clinton,SC,Blue Hose,Blue,South,Color,59088_presbyterian.svg
+59089,5,MRST,CFB_MRST,Marist,"Poughkeepsie, NY",FCS,PIONEER,41.719,-73.933,1,Poughkeepsie,NY,Red Foxes,Red,East,Color,59089_marist.svg
+59090,5,STET,CFB_STET,Stetson,"DeLand, FL",FCS,PIONEER,29.021,-81.299,1,DeLand,FL,Hatters,Green,South,Imaginary,59090_stetson.svg
+59091,5,STMN,CFB_STMN,St Thomas (MN),"Saint Paul, MN",FCS,PIONEER,44.95,-93.093,1,Saint Paul,MN,Tommies,Purple,Midwest,Imaginary,59091_st_thomas_mn.svg
+59092,5,CIT,CFB_CIT,The Citadel,"Charleston, SC",FCS,SOUTHERN,32.794,-79.956,1,Charleston,SC,Bulldogs,Blue,South,Dog,59092_the_citadel.svg
+59093,5,FUR,CFB_FUR,Furman,"Greenville, SC",FCS,SOUTHERN,34.92,-82.437,1,Greenville,SC,Paladins,Purple,South,Person,59093_furman.svg
+59094,5,ETSU,CFB_ETSU,ETSU,"Johnson City, TN",FCS,SOUTHERN,36.299,-82.374,1,Johnson City,TN,Buccaneers,Blue,South,Person,59094_etsu.svg
+59095,5,MER,CFB_MER,Mercer,"Macon, GA",FCS,SOUTHERN,32.826,-83.652,1,Macon,GA,Bears,Orange,South,Animal,59095_mercer.svg
+59096,5,VMI,CFB_VMI,VMI,"Lexington, VA",FCS,SOUTHERN,37.789,-79.435,1,Lexington,VA,Keydets,Red,East,Person,59096_vmi.svg
+59097,5,WOF,CFB_WOF,Wofford,"Spartanburg, SC",FCS,SOUTHERN,34.962,-81.933,1,Spartanburg,SC,Terriers,Black,South,Dog,59097_wofford.svg
+59098,5,SAM,CFB_SAM,Samford,"Homewood, AL",FCS,SOUTHERN,33.463,-86.795,1,Homewood,AL,Bulldogs,Blue,South,Dog,59098_samford.svg
+59099,5,CHAT,CFB_CHAT,Chattanooga,"Chattanooga, TN",FCS,SOUTHERN,35.036,-85.316,1,Chattanooga,TN,Mocs,Blue,South,Bird,59099_chattanooga.svg
+59100,5,WCU,CFB_WCU,Western Carolina,"Cullowhee, NC",FCS,SOUTHERN,35.305,-83.182,1,Cullowhee,NC,Catamounts,Purple,East,Cat,59100_western_carolina.svg
+59101,5,UIW,CFB_UIW,Incarnate Word,"San Antonio, TX",FCS,SOUTHLAND,29.467,-98.47,1,San Antonio,TX,Cardinals,Red,South,Bird,59101_incarnate_word.svg
+59102,5,SFA,CFB_SFA,Stephen F. Austin,"Nacogdoches, TX",FCS,SOUTHLAND,31.626,-94.644,1,Nacogdoches,TX,Lumberjacks,Purple,South,Person,59102_stephen_f_austin.svg
+59103,5,NICH,CFB_NICH,Nicholls State,"Thibodaux, LA",FCS,SOUTHLAND,29.787,-90.805,1,Thibodaux,LA,Colonels,Red,South,Person,59103_nicholls_state.svg
+59104,5,SELA,CFB_SELA,Southeastern Louisiana,"Hammond, LA",FCS,SOUTHLAND,30.511,-90.469,1,Hammond,LA,Lions,Green,South,Cat,59104_southeastern_louisiana.svg
+59105,5,MCN,CFB_MCN,McNeese State,"Lake Charles, LA",FCS,SOUTHLAND,30.18,-93.218,1,Lake Charles,LA,Cowboys,Blue,South,Person,59105_mcneese_state.svg
+59106,5,NWST,CFB_NWST,Northwestern State,"Natchitoches, LA",FCS,SOUTHLAND,31.747,-93.096,1,Natchitoches,LA,Demons,Purple,South,Imaginary,59106_northwestern_state.svg
+59107,5,LAM,CFB_LAM,Lamar,"Beaumont, TX",FCS,SOUTHLAND,30.043,-94.07,1,Beaumont,TX,Cardinals,Red,South,Bird,59107_lamar.svg
+59108,5,HCU,CFB_HCU,Houston Christian,"Houston, TX",FCS,SOUTHLAND,29.695,-95.517,1,Houston,TX,Huskies,Blue,South,Dog,59108_houston_christian.svg
+59110,5,ETAM,CFB_ETAM,East Texas A&M,"Commerce, TX",FCS,SOUTHLAND,33.244,-95.901,1,Commerce,TX,Lions,Blue,South,Cat,59110_east_texas_a_m.svg
+59111,5,FLAM,CFB_FLAM,Florida A&M,"Tallahassee, FL",FCS,SWAC,30.426,-84.292,1,Tallahassee,FL,Rattlers,Orange,South,Animal,59111_florida_a_m.svg
+59112,5,PV,CFB_PV,Prairie View A&M,"Prairie View, TX",FCS,SWAC,30.094,-95.996,1,Prairie View,TX,Panthers,Purple,South,Cat,59112_prairie_view_a_m.svg
+59113,5,GRAM,CFB_GRAM,Grambling State,"Grambling, LA",FCS,SWAC,32.526,-92.715,1,Grambling,LA,Tigers,Black,South,Cat,59113_grambling_state.svg
+59114,5,AAMU,CFB_AAMU,Alabama A&M,"Huntsville, AL",FCS,SWAC,34.784,-86.578,1,Huntsville,AL,Bulldogs,Red,South,Dog,59114_alabama_a_m.svg
+59115,5,JACK,CFB_JACK,Jackson State,"Jackson, MS",FCS,SWAC,32.33,-90.18,1,Jackson,MS,Tigers,Blue,South,Cat,59115_jackson_state.svg
+59116,5,SOU,CFB_SOU,Southern,"Baton Rouge, LA",FCS,SWAC,30.522,-91.19,1,Baton Rouge,LA,Jaguars,Blue,South,Cat,59116_southern.svg
+59117,5,ALCN,CFB_ALCN,Alcorn State,"Lorman, MS",FCS,SWAC,31.874,-91.135,1,Lorman,MS,Braves,Purple,South,Person,59117_alcorn_state.svg
+59118,5,TXSO,CFB_TXSO,Texas Southern,"Houston, TX",FCS,SWAC,29.752,-95.352,1,Houston,TX,Tigers,Red,South,Cat,59118_texas_southern.svg
+59119,5,BCU,CFB_BCU,Bethune,"Daytona Beach, FL",FCS,SWAC,29.173,-81.118,1,Daytona Beach,FL,Wildcats,Red,South,Cat,59119_bethune.svg
+59120,5,UAPB,CFB_UAPB,Arkansas-Pine Bluff,"Pine Bluff, AR",FCS,SWAC,34.253,-92.021,1,Pine Bluff,AR,Golden Lions,Yellow,South,Color,59120_arkansas_pine_bluff.svg
+59121,5,MSVS,CFB_MSVS,Mississippi Valley State,"Itta Bena, MS",FCS,SWAC,33.512,-90.34,1,Itta Bena,MS,Delta Devils,Green,South,Imaginary,59121_mississippi_valley_state.svg
+59122,5,ALST,CFB_ALST,Alabama State,"Montgomery, AL",FCS,SWAC,32.364,-86.29,1,Montgomery,AL,Hornets,Black,South,Animal,59122_alabama_state.svg
+59123,5,CARK,CFB_CARK,Central Arkansas,"Conway, AR",FCS,UAC,35.08,-92.46,1,Conway,AR,Bears,Purple,South,Animal,59123_central_arkansas.svg
+59124,5,TAR,CFB_TAR,Tarleton State,"Stephenville, TX",FCS,UAC,32.219,-98.213,1,Stephenville,TX,Texans,Purple,South,Imaginary,59124_tarleton_state.svg
+59125,5,EKY,CFB_EKY,Eastern Kentucky,"Richmond, KY",FCS,UAC,37.734,-84.297,1,Richmond,KY,Colonels,Red,South,Person,59125_eastern_kentucky.svg
+59126,5,SUU,CFB_SUU,Southern Utah,"Cedar City, UT",FCS,UAC,37.676,-113.077,1,Cedar City,UT,Thunderbirds,Red,West,Bird,59126_southern_utah.svg
+59127,5,ACU,CFB_ACU,Abilene Chrstian,"Abilene, TX",FCS,UAC,32.472,-99.71,1,Abilene,TX,Wildcats,Purple,South,Cat,59127_abilene_chrstian.svg
+59128,5,UNA,CFB_UNA,North Alabama,"Florence, AL",FCS,UAC,34.811,-87.671,1,Florence,AL,Lions,Purple,South,Cat,59128_north_alabama.svg
+59129,5,AP,CFB_AP,Austin Peay,"Clarksville, TN",FCS,UAC,36.536,-87.353,1,Clarksville,TN,Govenors,Red,South,Person,59129_austin_peay.svg
+59130,5,WGA,CFB_WGA,West Georgia,"Carrollton, GA",FCS,UAC,33.58,-85.077,1,Carrollton,GA,Wolves,Blue,South,Dog,59130_west_georgia.svg
+59131,5,UTU,CFB_UTU,Utah Tech,"Saint George, UT",FCS,UAC,37.11,-113.567,1,Saint George,UT,Trailblazers,Red,West,Imaginary,59131_utah_tech.svg
 60000,6,TBD,CBB_TBD,Unknown School,,,,,,0,,,,,,,
 60101,6,DAV,CBB_DAV,Davidson,"Davidson, NC",A10,,35.499,-80.8419,0,Davidson,NC,Wildcats,Red,East,Cat,60101_davidson.svg
 60102,6,DAY,CBB_DAY,Dayton,"Dayton, OH",A10,,39.7396,-84.1782,0,Dayton,OH,Flyers,Red,Midwest,Imaginary,60102_dayton.svg

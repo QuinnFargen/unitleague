@@ -1,128 +1,128 @@
 team_id,league_id,abbr,team_concat,name,loc,conf,div,lat,lon,weather,town,st,mascot,color,region,category,svg
-11101,1,BOS,NBA_BOS,Boston Celtics,"Boston, MA",East,Atlantic,42.3663,-71.0622,0,Boston,MA,Celtics,Green,East,Imaginary,11101_boston_celtics.svg
-11102,1,BYN,NBA_BYN,Brooklyn Nets,"New York, NY",East,Atlantic,40.6827,-73.9747,0,Brooklyn,NY,Nets,Black,East,Imaginary,11102_brooklyn_nets.svg
-11103,1,NYK,NBA_NYK,New York Knicks,"New York, NY",East,Atlantic,40.7506,-73.9936,0,New York,NY,Knicks,Orange,East,Imaginary,11103_new_york_knicks.svg
-11104,1,PHI,NBA_PHI,Philadelphia 76ers,"Philadelphia, PA",East,Atlantic,39.9011,-75.1719,0,Philadelphia,PA,76ers,Blue,East,Person,11104_philadelphia_76ers.svg
-11105,1,TOR,NBA_TOR,Toronto Raptors,"Toronto, ON",East,Atlantic,43.6433,-79.3792,0,Toronto,ON,Raptors,Red,East,Bird,11105_toronto_raptors.svg
-11201,1,CHI,NBA_CHI,Chicago Bulls,"Chicago, IL",East,Central,41.8806,-87.6742,0,Chicago,IL,Bulls,Red,Midwest,Animal,11201_chicago_bulls.svg
-11202,1,CLE,NBA_CLE,Cleveland Cavaliers,"Cleveland, OH",East,Central,41.4964,-81.6881,0,Cleveland,OH,Cavaliers,Blue,Midwest,Person,11202_cleveland_cavaliers.svg
-11203,1,DET,NBA_DET,Detroit Pistons,"Detroit, MI",East,Central,42.3411,-83.055,0,Detroit,MI,Pistons,Blue,Midwest,Imaginary,11203_detroit_pistons.svg
-11204,1,IND,NBA_IND,Indiana Pacers,"Indianapolis, IN",East,Central,39.7639,-86.1556,0,Indiana,IN,Pacers,Yellow,Midwest,Imaginary,11204_indiana_pacers.svg
-11205,1,MIL,NBA_MIL,Milwaukee Bucks,"Milwaukee, WI",East,Central,43.0436,-87.9169,0,Milwaukee,WI,Bucks,Green,Midwest,Animal,11205_milwaukee_bucks.svg
-11301,1,ATL,NBA_ATL,Atlanta Hawks,"Atlanta, GA",East,Southeast,33.7572,-84.3964,0,Atlanta,GA,Hawks,Red,South,Bird,11301_atlanta_hawks.svg
-11302,1,CHA,NBA_CHA,Charlotte Hornets,"Charlotte, NC",East,Southeast,35.225,-80.8392,0,Brooklyn,NY,Nets,Black,East,Imaginary,11302_charlotte_hornets.svg
-11303,1,MIA,NBA_MIA,Miami Heat,"Miami, FL",East,Southeast,25.7814,-80.1881,0,Miami,FL,Heat,Red,South,Imaginary,11303_miami_heat.svg
-11304,1,ORL,NBA_ORL,Orlando Magic,"Orlando, FL",East,Southeast,28.5392,-81.3836,0,Orlando,FL,Magic,Blue,South,Imaginary,11304_orlando_magic.svg
-11305,1,WAS,NBA_WAS,Washington Wizards,"Washington, DC",East,Southeast,38.8981,-77.0208,0,Washington,DC,Wizards,Red,East,Person,11305_washington_wizards.svg
-12401,1,DEN,NBA_DEN,Denver Nuggets,"Denver, CO",West,Northwest,39.7486,-105.007,0,Denver,CO,Nuggets,Blue,West,Imaginary,12401_denver_nuggets.svg
-12402,1,MIN,NBA_MIN,Minnesota Timberwolves,"Minneapolis, MN",West,Northwest,44.9794,-93.2761,0,Minnesota,MN,Timberwolves,Blue,Midwest,Dog,12402_minnesota_timberwolves.svg
-12403,1,OKC,NBA_OKC,Oklahoma City Thunder,"Oklahoma City, OK",West,Northwest,35.4633,-97.515,0,Oklahoma,OK,Thunder,Blue,South,Imaginary,12403_oklahoma_city_thunder.svg
-12404,1,POR,NBA_POR,Portland Trail Blazers,"Portland, OR",West,Northwest,45.5317,-122.667,0,Portland,OR,Trail Blazers,Red,West,Imaginary,12404_portland_trail_blazers.svg
-12405,1,UTA,NBA_UTA,Utah Jazz,"Salt Lake City, UT",West,Northwest,40.7683,-111.901,0,Salt Lake City,UT,Jazz,Yellow,West,Imaginary,12405_utah_jazz.svg
-12501,1,GSW,NBA_GSW,Golden State Warriors,"San Francisco, CA",West,Pacific,37.7681,-122.387,0,Golden,CA,Warriors,Yellow,West,Person,12501_golden_state_warriors.svg
-12502,1,LAC,NBA_LAC,Los Angeles Clippers,"Inglewood, CA",West,Pacific,33.9451,-118.343,0,Inglewood,CA,Clippers,Blue,West,Imaginary,12502_los_angeles_clippers.svg
-12503,1,LAL,NBA_LAL,Los Angeles Lakers,"Los Angeles, CA",West,Pacific,34.0431,-118.267,0,Los Angeles,CA,Lakers,Yellow,West,Imaginary,12503_los_angeles_lakers.svg
-12504,1,PHX,NBA_PHX,Phoenix Suns,"Phoenix, AZ",West,Pacific,33.4458,-112.071,0,Phoenix,AZ,Suns,Black,West,Imaginary,12504_phoenix_suns.svg
-12505,1,SAC,NBA_SAC,Sacramento Kings,"Sacramento, CA",West,Pacific,38.6492,-121.518,0,Sacramento,CA,Kings,Black,West,Person,12505_sacramento_kings.svg
-12601,1,DAL,NBA_DAL,Dallas Mavericks,"Dallas, TX",West,Southwest,32.7906,-96.8103,0,Dallas,TX,Mavericks,Blue,South,Person,12601_dallas_mavericks.svg
-12602,1,HOU,NBA_HOU,Houston Rockets,"Houston, TX",West,Southwest,29.7508,-95.3622,0,Houston,TX,Rockets,Red,South,Imaginary,12602_houston_rockets.svg
-12603,1,MEM,NBA_MEM,Memphis Grizzlies,"Memphis, TN",West,Southwest,35.1383,-90.0506,0,Memphis,TN,Grizzlies,Blue,South,Animal,12603_memphis_grizzlies.svg
-12604,1,NOP,NBA_NOP,New Orleans Pelicans,"New Orleans, LA",West,Southwest,29.9489,-90.0819,0,New Orleans,LA,Pelicans,Blue,South,Bird,12604_new_orleans_pelicans.svg
-12605,1,SAN,NBA_SAN,San Antonio Spurs,"San Antonio, TX",West,Southwest,29.4269,-98.4375,0,San Antonio,TX,Spurs,Black,South,Imaginary,12605_san_antonio_spurs.svg
-21101,2,BUF,NFL_BUF,Buffalo Bills,"Orchard Park, NY",AFC,East,42.774,-78.787,1,Orchard Park,NY,Bills,Blue,East,Animal,21101_buffalo_bills.svg
-21102,2,MIA,NFL_MIA,Miami Dolphins,"Miami, FL",AFC,East,25.958,-80.2393,1,Miami,FL,Dolphins,Blue,South,Animal,21102_miami_dolphins.svg
-21103,2,NE,NFL_NE,New England Patriots,"Foxborough, MA",AFC,East,42.091,-71.264,1,Foxborough,MA,Patriots,Blue,East,Person,21103_new_england_patriots.svg
-21104,2,NYJ,NFL_NYJ,New York Jets,"East Rutherford, NJ",AFC,East,40.4849,-74.4277,1,East Rutherford,NJ,Jets,Green,East,Imaginary,21104_new_york_jets.svg
-21201,2,BAL,NFL_BAL,Baltimore Ravens,"Baltimore, MD",AFC,North,39.164,-76.3722,1,Baltimore,MD,Ravens,Purple,East,Bird,21201_baltimore_ravens.svg
-21202,2,CIN,NFL_CIN,Cincinnati Bengals,"Cincinnati, OH",AFC,North,39.095,-84.516,1,Cincinnati,OH,Bengals,Orange,Midwest,Cat,21202_cincinnati_bengals.svg
-21203,2,CLE,NFL_CLE,Cleveland Browns,"Cleveland, OH",AFC,North,41.3022,-81.4158,1,Cleveland,OH,Browns,Brown,Midwest,Color,21203_cleveland_browns.svg
-21204,2,PIT,NFL_PIT,Pittsburgh Steelers,"Pittsburgh, PA",AFC,North,40.2648,-80.057,1,Pittsburgh,PA,Steelers,Black,East,Imaginary,21204_pittsburgh_steelers.svg
-21301,2,HOU,NFL_HOU,Houston Texans,"Houston, TX",AFC,South,9.415,-95.2439,0,Houston,TX,Texans,Red,South,Imaginary,21301_houston_texans.svg
-21302,2,IND,NFL_IND,Indianapolis Colts,"Indianapolis, IN",AFC,South,39.4536,-86.9497,0,Indianapolis,IN,Colts,Blue,Midwest,Animal,21302_indianapolis_colts.svg
-21303,2,JAX,NFL_JAX,Jacksonville Jaguars,"Jacksonville, FL",AFC,South,30.1926,-81.3815,1,Jacksonville,FL,Jaguars,Black,South,Cat,21303_jacksonville_jaguars.svg
-21304,2,TEN,NFL_TEN,Tennessee Titans,"Nashville, TN",AFC,South,36.959,-86.4617,1,Nashville,TN,Titans,Blue,South,Imaginary,21304_tennessee_titans.svg
-21401,2,DEN,NFL_DEN,Denver Broncos,"Denver, CO",AFC,West,39.4438,-105.112,1,Denver,CO,Broncos,Blue,West,Animal,21401_denver_broncos.svg
-21402,2,KC,NFL_KC,Kansas City Chiefs,"Kansas City, MO",AFC,West,39.256,-94.292,1,Kansas City,MO,Chiefs,Red,Midwest,Person,21402_kansas_city_chiefs.svg
-21403,2,LV,NFL_LV,Las Vegas Raiders,"Paradise, NV",AFC,West,36.0526,-115.112,0,Las Vegas,NV,Raiders,Black,West,Person,21403_las_vegas_raiders.svg
-21404,2,LAC,NFL_LAC,Los Angeles Chargers,"Inglewood, CA",AFC,West,33.953,-118.339,1,Inglewood,CA,Chargers,Blue,West,Imaginary,21404_los_angeles_chargers.svg
-22501,2,DAL,NFL_DAL,Dallas Cowboys,"Arlington, TX",NFC,East,32.4452,-97.534,0,Arlington,TX,Cowboys,Blue,South,Person,22501_dallas_cowboys.svg
-22502,2,NYG,NFL_NYG,New York Giants,"East Rutherford, NJ",NFC,East,40.4849,-74.4277,1,East Rutherford,NJ,Giants,Blue,East,Imaginary,22502_new_york_giants.svg
-22503,2,PHI,NFL_PHI,Philadelphia Eagles,"Philadelphia, PA",NFC,East,39.543,-75.103,1,Philadelphia,PA,Eagles,Green,East,Bird,22503_philadelphia_eagles.svg
-22504,2,WAS,NFL_WAS,Washington Commanders,"Landover, MD",NFC,East,38.5428,-76.5152,1,Landover,MD,Commanders,Red,East,Person,22504_washington_commanders.svg
-22601,2,CHI,NFL_CHI,Chicago Bears,"Chicago, IL",NFC,North,41.8623,-87.6167,1,Chicago,IL,Bears,Blue,Midwest,Animal,22601_chicago_bears.svg
-22602,2,DET,NFL_DET,Detroit Lions,"Detroit, MI",NFC,North,42.2024,-83.244,0,Detroit,MI,Lions,Blue,Midwest,Cat,22602_detroit_lions.svg
-22603,2,GB,NFL_GB,Green Bay Packers,"Green Bay, WI",NFC,North,44.305,-88.344,1,Green Bay,WI,Packers,Green,Midwest,Imaginary,22603_green_bay_packers.svg
-22604,2,MIN,NFL_MIN,Minnesota Vikings,"Minneapolis, MN",NFC,North,44.974,-93.258,0,Minneapolis,MN,Vikings,Purple,Midwest,Person,22604_minnesota_vikings.svg
-22701,2,ATL,NFL_ATL,Atlanta Falcons,"Atlanta, GA",NFC,South,33.452,-84.24,0,Atlanta,GA,Falcons,Red,South,Bird,22701_atlanta_falcons.svg
-22702,2,CAR,NFL_CAR,Carolina Panthers,"Charlotte, NC",NFC,South,35.1333,-80.511,1,Charlotte,NC,Panthers,Blue,East,Cat,22702_carolina_panthers.svg
-22703,2,NO,NFL_NO,New Orleans Saints,"New Orleans, LA",NFC,South,29.573,-90.452,0,New Orleans,LA,Saints,Black,South,Person,22703_new_orleans_saints.svg
-22704,2,TB,NFL_TB,Tampa Bay Buccaneers,"Tampa, FL",NFC,South,27.5833,-82.3012,1,Tampa,FL,Buccaneers,Red,South,Person,22704_tampa_bay_buccaneers.svg
-22801,2,ARI,NFL_ARI,Arizona Cardinals,"Glendale, AZ",NFC,West,33.528,-112.263,0,Glendale,AZ,Cardinals,Red,West,Bird,22801_arizona_cardinals.svg
-22802,2,LAR,NFL_LAR,Los Angeles Rams,"Inglewood, CA",NFC,West,33.953,-118.339,0,Inglewood,CA,Rams,Blue,West,Animal,22802_los_angeles_rams.svg
-22803,2,SF,NFL_SF,San Francisco 49ers,"Santa Clara, CA",NFC,West,37.403,-121.97,1,Santa Clara,CA,49ers,Red,West,Person,22803_san_francisco_49ers.svg
-22804,2,SEA,NFL_SEA,Seattle Seahawks,"Seattle, WA",NFC,West,47.5952,-122.332,1,Seattle,WA,Seahawks,Blue,West,Bird,22804_seattle_seahawks.svg
-31101,3,BOS,NHL_BOS,Boston Bruins,"Boston, MA",Eastern,Atlantic,42.3663,-71.0622,0,Boston,MA,Bruins,Yellow,East,Animal,31101_boston_bruins.svg
-31102,3,BUF,NHL_BUF,Buffalo Sabres,"Buffalo, NY",Eastern,Atlantic,42.875,-78.8764,0,Buffalo,NY,Sabres,Blue,East,Imaginary,31102_buffalo_sabres.svg
-31103,3,DET,NHL_DET,Detroit Red Wings,"Detroit, MI",Eastern,Atlantic,42.3411,-83.055,0,Detroit,MI,Red Wings,Red,Midwest,Color,31103_detroit_red_wings.svg
-31104,3,FLA,NHL_FLA,Florida Panthers,"Sunrise, FL",Eastern,Atlantic,26.1583,-80.3256,0,Sunrise,FL,Panthers,Red,South,Cat,31104_florida_panthers.svg
-31105,3,MTL,NHL_MTL,Montreal Canadiens,"Montreal, QC",Eastern,Atlantic,45.4961,-73.5694,0,Montreal,QC,Canadiens,Red,East,Person,31105_montreal_canadiens.svg
-31106,3,OTT,NHL_OTT,Ottawa Senators,"Ottawa, ON",Eastern,Atlantic,45.2969,-75.9268,0,Ottawa,ON,Senators,Red,East,Person,31106_ottawa_senators.svg
-31107,3,TBL,NHL_TBL,Tampa Bay Lightning,"Tampa, FL",Eastern,Atlantic,27.9427,-82.4518,0,Tampa,FL,Lightning,Blue,South,Imaginary,31107_tampa_bay_lightning.svg
-31108,3,TOR,NHL_TOR,Toronto Maple Leafs,"Toronto, ON",Eastern,Atlantic,43.6433,-79.3792,0,Toronto,ON,Maple Leafs,Blue,East,Imaginary,31108_toronto_maple_leafs.svg
-31201,3,CAR,NHL_CAR,Carolina Hurricanes,"Raleigh, NC",Eastern,Metropolitan,35.8033,-78.7219,0,Raleigh,NC,Hurricanes,Red,East,Imaginary,31201_carolina_hurricanes.svg
-31202,3,CBJ,NHL_CBJ,Columbus Blue Jackets,"Columbus, OH",Eastern,Metropolitan,39.9693,-83.0061,0,Columbus,OH,Blue Jackets,Blue,Midwest,Color,31202_columbus_blue_jackets.svg
-31203,3,NJD,NHL_NJD,New Jersey Devils,"Newark, NJ",Eastern,Metropolitan,40.7336,-74.1711,0,Newark,NJ,Devils,Red,East,Imaginary,31203_new_jersey_devils.svg
-31204,3,NYI,NHL_NYI,New York Islanders,"Elmont, NY",Eastern,Metropolitan,40.7121,-73.7272,0,Elmont,NY,Islanders,Blue,East,Imaginary,31204_new_york_islanders.svg
-31205,3,NYR,NHL_NYR,New York Rangers,"New York, NY",Eastern,Metropolitan,40.7506,-73.9936,0,New York,NY,Rangers,Blue,East,Imaginary,31205_new_york_rangers.svg
-31206,3,PHI,NHL_PHI,Philadelphia Flyers,"Philadelphia, PA",Eastern,Metropolitan,39.9011,-75.1719,0,Philadelphia,PA,Flyers,Orange,East,Imaginary,31206_philadelphia_flyers.svg
-31207,3,PIT,NHL_PIT,Pittsburgh Penguins,"Pittsburgh, PA",Eastern,Metropolitan,40.4394,-79.9892,0,Pittsburgh,PA,Penguins,Black,East,Bird,31207_pittsburgh_penguins.svg
-31208,3,WSH,NHL_WSH,Washington Capitals,"Washington, DC",Eastern,Metropolitan,38.8982,-77.0209,0,Washington,DC,Capitals,Red,East,Imaginary,31208_washington_capitals.svg
-32301,3,CHI,NHL_CHI,Chicago Blackhawks,"Chicago, IL",Western,Central,41.8806,-87.6742,0,Chicago,IL,Blackhawks,Red,Midwest,Bird,32301_chicago_blackhawks.svg
-32302,3,COL,NHL_COL,Colorado Avalanche,"Denver, CO",Western,Central,39.7487,-105.008,0,Denver,CO,Avalanche,Red,West,Imaginary,32302_colorado_avalanche.svg
-32303,3,DAL,NHL_DAL,Dallas Stars,"Dallas, TX",Western,Central,32.7906,-96.8103,0,Dallas,TX,Stars,Green,South,Imaginary,32303_dallas_stars.svg
-32304,3,MIN,NHL_MIN,Minnesota Wild,"Saint Paul, MN",Western,Central,44.9447,-93.1011,0,Saint Paul,MN,Wild,Green,Midwest,Imaginary,32304_minnesota_wild.svg
-32305,3,NSH,NHL_NSH,Nashville Predators,"Nashville, TN",Western,Central,36.1592,-86.7786,0,Nashville,TN,Predators,Yellow,South,Imaginary,32305_nashville_predators.svg
-32306,3,STL,NHL_STL,St. Louis Blues,"St. Louis, MO",Western,Central,38.6267,-90.2025,0,St. Louis,MO,Blues,Blue,Midwest,Color,32306_st_louis_blues.svg
-32307,3,UTA,NHL_UTA,Utah Mammoth,"Salt Lake City, UT",Western,Central,40.7684,-111.902,0,Salt Lake City,UT,Mammoth,Blue,West,Animal,32307_utah_mammoth.svg
-32308,3,WPG,NHL_WPG,Winnipeg Jets,"Winnipeg, MB",Western,Central,49.8928,-97.1436,0,Winnipeg,MB,Jets,Blue,Midwest,Imaginary,32308_winnipeg_jets.svg
-32401,3,AHA,NHL_AHA,Anaheim Ducks,"Anaheim, CA",Western,Pacific,33.8078,-117.877,0,Anaheim,CA,Ducks,Black,West,Animal,32401_anaheim_ducks.svg
-32402,3,CGY,NHL_CGY,Calgary Flames,"Calgary, AB",Western,Pacific,51.0374,-114.052,0,Calgary,AB,Flames,Red,West,Imaginary,32402_calgary_flames.svg
-32403,3,EDM,NHL_EDM,Edmonton Oilers,"Edmonton, AB",Western,Pacific,53.5469,-113.498,0,Edmonton,AB,Oilers,Blue,West,Imaginary,32403_edmonton_oilers.svg
-32404,3,LAK,NHL_LAK,Los Angeles Kings,"Los Angeles, CA",Western,Pacific,34.0431,-118.267,0,Los Angeles,CA,Kings,Black,West,Person,32404_los_angeles_kings.svg
-32405,3,SJS,NHL_SJS,San Jose Sharks,"San Jose, CA",Western,Pacific,37.3328,-121.901,0,San Jose,CA,Sharks,Blue,West,Animal,32405_san_jose_sharks.svg
-32406,3,SEA,NHL_SEA,Seattle Kraken,"Seattle, WA",Western,Pacific,47.622,-122.354,0,Seattle,WA,Kraken,Blue,West,Animal,32406_seattle_kraken.svg
-32407,3,VAN,NHL_VAN,Vancouver Canucks,"Vancouver, BC",Western,Pacific,49.2778,-123.109,0,Vancouver,BC,Canucks,Blue,West,Imaginary,32407_vancouver_canucks.svg
-32408,3,VGK,NHL_VGK,Vegas Golden Knights,"Paradise, NV",Western,Pacific,36.1028,-115.178,0,Paradise,NV,Golden Knights,Black,West,Color,32408_vegas_golden_knights.svg
-41101,4,BAL,MLB_BAL,Baltimore Orioles,"Baltimore, MD",AL,East,39.2839,-76.6217,1,Baltimore,MD,Orioles,Orange,East,Bird,41101_baltimore_orioles.svg
-41102,4,BOS,MLB_BOS,Boston Red Sox,"Boston, MA",AL,East,42.3462,-71.0977,1,Boston,MA,Red Sox,Red,East,Color,41102_boston_red_sox.svg
-41103,4,NYY,MLB_NYY,New York Yankees,"New York, NY",AL,East,40.8292,-73.9264,1,New York,NY,Yankees,Blue,East,Person,41103_new_york_yankees.svg
-41104,4,TB,MLB_TB,Tampa Bay Rays,"St. Petersburg, FL",AL,East,27.7683,-82.6533,0,St. Petersburg,FL,Rays,Black,South,Animal,41104_tampa_bay_rays.svg
-41105,4,TOR,MLB_TOR,Toronto Blue Jays,"Toronto, ON",AL,East,43.6414,-79.3892,0,Toronto,ON,Blue Jays,Blue,East,Color,41105_toronto_blue_jays.svg
-41201,4,SOX,MLB_SOX,Chicago White Sox,"Chicago, IL",AL,Central,41.83,-87.6339,1,Chicago,IL,White Sox,Black,Midwest,Color,41201_chicago_white_sox.svg
-41202,4,CLE,MLB_CLE,Cleveland Guardians,"Cleveland, OH",AL,Central,41.4958,-81.6853,1,Cleveland,OH,Guardians,Red,Midwest,Imaginary,41202_cleveland_guardians.svg
-41203,4,DET,MLB_DET,Detroit Tigers,"Detroit, MI",AL,Central,42.3392,-83.0486,1,Detroit,MI,Tigers,Blue,Midwest,Cat,41203_detroit_tigers.svg
-41204,4,KC,MLB_KC,Kansas City Royals,"Kansas City, MO",AL,Central,39.051,-94.48,1,Kansas City,MO,Royals,Blue,Midwest,Color,41204_kansas_city_royals.svg
-41205,4,MIN,MLB_MIN,Minnesota Twins,"Minneapolis, MN",AL,Central,44.9817,-93.2783,1,Minneapolis,MN,Twins,Red,Midwest,Person,41205_minnesota_twins.svg
-41301,4,HOU,MLB_HOU,Houston Astros,"Houston, TX",AL,West,29.7569,-95.3556,0,Houston,TX,Astros,Blue,South,Imaginary,41301_houston_astros.svg
-41302,4,LAA,MLB_LAA,Los Angeles Angels,"Anaheim, CA",AL,West,33.8003,-117.883,1,Anaheim,CA,Angels,Red,West,Person,41302_los_angeles_angels.svg
-41303,4,OAK,MLB_OAK,Oakland Athletics,"Oakland, CA",AL,West,37.7517,-122.201,1,Oakland,CA,Athletics,Yellow,West,Person,41303_oakland_athletics.svg
-41304,4,SEA,MLB_SEA,Seattle Mariners,"Seattle, WA",AL,West,47.591,-122.333,0,Seattle,WA,Mariners,Blue,West,Person,41304_seattle_mariners.svg
-41305,4,TEX,MLB_TEX,Texas Rangers,"Arlington, TX",AL,West,32.7474,-97.0842,0,Arlington,TX,Rangers,Red,South,Imaginary,41305_texas_rangers.svg
-42401,4,ATL,MLB_ATL,Atlanta Braves,"Cumberland, GA",NL,East,33.89,-84.468,1,Cumberland,GA,Braves,Red,South,Person,42401_atlanta_braves.svg
-42402,4,MIA,MLB_MIA,Miami Marlins,"Miami, FL",NL,East,25.7781,-80.2197,0,Miami,FL,Marlins,Black,South,Animal,42402_miami_marlins.svg
-42403,4,NYM,MLB_NYM,New York Mets,"New York, NY",NL,East,40.7569,-73.8458,1,New York,NY,Mets,Blue,East,Imaginary,42403_new_york_mets.svg
-42404,4,PHI,MLB_PHI,Philadelphia Phillies,"Philadelphia, PA",NL,East,39.9058,-75.1664,1,Philadelphia,PA,Phillies,Red,East,Imaginary,42404_philadelphia_phillies.svg
-42405,4,WSH,MLB_WSH,Washington Nationals,"Washington, DC",NL,East,38.8728,-77.0075,1,Washington,DC,Nationals,Red,East,Imaginary,42405_washington_nationals.svg
-42501,4,CHI,MLB_CHI,Chicago Cubs,"Chicago, IL",NL,Central,41.9481,-87.6556,1,Chicago,IL,Cubs,Blue,Midwest,Animal,42501_chicago_cubs.svg
-42502,4,CIN,MLB_CIN,Cincinnati Reds,"Cincinnati, OH",NL,Central,39.0975,-84.5067,1,Cincinnati,OH,Reds,Red,Midwest,Color,42502_cincinnati_reds.svg
-42503,4,MIL,MLB_MIL,Milwaukee Brewers,"Milwaukee, WI",NL,Central,43.0283,-87.9711,0,Milwaukee,WI,Brewers,Yellow,Midwest,Person,42503_milwaukee_brewers.svg
-42504,4,PIT,MLB_PIT,Pittsburgh Pirates,"Pittsburgh, PA",NL,Central,40.4469,-80.0058,1,Pittsburgh,PA,Pirates,Yellow,East,Person,42504_pittsburgh_pirates.svg
-42505,4,STL,MLB_STL,St. Louis Cardinals,"St. Louis, MO",NL,Central,38.6225,-90.1931,1,St. Louis,MO,Cardinals,Red,Midwest,Bird,42505_st_louis_cardinals.svg
-42601,4,ARI,MLB_ARI,Arizona Diamondbacks,"Phoenix, AZ",NL,West,33.4453,-112.067,0,Phoenix,AZ,Diamondbacks,Red,West,Animal,42601_arizona_diamondbacks.svg
-42602,4,COL,MLB_COL,Colorado Rockies,"Denver, CO",NL,West,39.7561,-104.994,1,Denver,CO,Rockies,Black,West,Imaginary,42602_colorado_rockies.svg
-42603,4,LAD,MLB_LAD,Los Angeles Dodgers,"Los Angeles, CA",NL,West,34.0736,-118.24,1,Los Angeles,CA,Dodgers,Blue,West,Animal,42603_los_angeles_dodgers.svg
-42604,4,SD,MLB_SD,San Diego Padres,"San Diego, CA",NL,West,32.7073,-117.157,1,San Diego,CA,Padres,Yellow,West,Person,42604_san_diego_padres.svg
-42605,4,SF,MLB_SF,San Francisco Giants,"San Francisco, CA",NL,West,37.7786,-122.389,1,San Francisco,CA,Giants,Black,West,Imaginary,42605_san_francisco_giants.svg
+11101,1,BOS,NBA_BOS,Boston,"Boston, MA",East,Atlantic,42.3663,-71.0622,0,Boston,MA,Celtics,Green,East,Imaginary,11101_boston_celtics.svg
+11102,1,BYN,NBA_BYN,Brooklyn,"New York, NY",East,Atlantic,40.6827,-73.9747,0,Brooklyn,NY,Nets,Black,East,Imaginary,11102_brooklyn_nets.svg
+11103,1,NYK,NBA_NYK,New York,"New York, NY",East,Atlantic,40.7506,-73.9936,0,New York,NY,Knicks,Orange,East,Imaginary,11103_new_york_knicks.svg
+11104,1,PHI,NBA_PHI,Philadelphia,"Philadelphia, PA",East,Atlantic,39.9011,-75.1719,0,Philadelphia,PA,76ers,Blue,East,Person,11104_philadelphia_76ers.svg
+11105,1,TOR,NBA_TOR,Toronto,"Toronto, ON",East,Atlantic,43.6433,-79.3792,0,Toronto,ON,Raptors,Red,East,Bird,11105_toronto_raptors.svg
+11201,1,CHI,NBA_CHI,Chicago,"Chicago, IL",East,Central,41.8806,-87.6742,0,Chicago,IL,Bulls,Red,Midwest,Animal,11201_chicago_bulls.svg
+11202,1,CLE,NBA_CLE,Cleveland,"Cleveland, OH",East,Central,41.4964,-81.6881,0,Cleveland,OH,Cavaliers,Blue,Midwest,Person,11202_cleveland_cavaliers.svg
+11203,1,DET,NBA_DET,Detroit,"Detroit, MI",East,Central,42.3411,-83.055,0,Detroit,MI,Pistons,Blue,Midwest,Imaginary,11203_detroit_pistons.svg
+11204,1,IND,NBA_IND,Indiana,"Indianapolis, IN",East,Central,39.7639,-86.1556,0,Indiana,IN,Pacers,Yellow,Midwest,Imaginary,11204_indiana_pacers.svg
+11205,1,MIL,NBA_MIL,Milwaukee,"Milwaukee, WI",East,Central,43.0436,-87.9169,0,Milwaukee,WI,Bucks,Green,Midwest,Animal,11205_milwaukee_bucks.svg
+11301,1,ATL,NBA_ATL,Atlanta,"Atlanta, GA",East,Southeast,33.7572,-84.3964,0,Atlanta,GA,Hawks,Red,South,Bird,11301_atlanta_hawks.svg
+11302,1,CHA,NBA_CHA,Charlotte,"Charlotte, NC",East,Southeast,35.225,-80.8392,0,Brooklyn,NY,Nets,Black,East,Imaginary,11302_charlotte_hornets.svg
+11303,1,MIA,NBA_MIA,Miami,"Miami, FL",East,Southeast,25.7814,-80.1881,0,Miami,FL,Heat,Red,South,Imaginary,11303_miami_heat.svg
+11304,1,ORL,NBA_ORL,Orlando,"Orlando, FL",East,Southeast,28.5392,-81.3836,0,Orlando,FL,Magic,Blue,South,Imaginary,11304_orlando_magic.svg
+11305,1,WAS,NBA_WAS,Washington,"Washington, DC",East,Southeast,38.8981,-77.0208,0,Washington,DC,Wizards,Red,East,Person,11305_washington_wizards.svg
+12401,1,DEN,NBA_DEN,Denver,"Denver, CO",West,Northwest,39.7486,-105.007,0,Denver,CO,Nuggets,Blue,West,Imaginary,12401_denver_nuggets.svg
+12402,1,MIN,NBA_MIN,Minnesota,"Minneapolis, MN",West,Northwest,44.9794,-93.2761,0,Minnesota,MN,Timberwolves,Blue,Midwest,Dog,12402_minnesota_timberwolves.svg
+12403,1,OKC,NBA_OKC,Oklahoma City,"Oklahoma City, OK",West,Northwest,35.4633,-97.515,0,Oklahoma,OK,Thunder,Blue,South,Imaginary,12403_oklahoma_city_thunder.svg
+12404,1,POR,NBA_POR,Portland,"Portland, OR",West,Northwest,45.5317,-122.667,0,Portland,OR,Trail Blazers,Red,West,Imaginary,12404_portland_trail_blazers.svg
+12405,1,UTA,NBA_UTA,Utah,"Salt Lake City, UT",West,Northwest,40.7683,-111.901,0,Salt Lake City,UT,Jazz,Yellow,West,Imaginary,12405_utah_jazz.svg
+12501,1,GSW,NBA_GSW,Golden State,"San Francisco, CA",West,Pacific,37.7681,-122.387,0,Golden,CA,Warriors,Yellow,West,Person,12501_golden_state_warriors.svg
+12502,1,LAC,NBA_LAC,Los Angeles,"Inglewood, CA",West,Pacific,33.9451,-118.343,0,Inglewood,CA,Clippers,Blue,West,Imaginary,12502_los_angeles_clippers.svg
+12503,1,LAL,NBA_LAL,Los Angeles,"Los Angeles, CA",West,Pacific,34.0431,-118.267,0,Los Angeles,CA,Lakers,Yellow,West,Imaginary,12503_los_angeles_lakers.svg
+12504,1,PHX,NBA_PHX,Phoenix,"Phoenix, AZ",West,Pacific,33.4458,-112.071,0,Phoenix,AZ,Suns,Black,West,Imaginary,12504_phoenix_suns.svg
+12505,1,SAC,NBA_SAC,Sacramento,"Sacramento, CA",West,Pacific,38.6492,-121.518,0,Sacramento,CA,Kings,Black,West,Person,12505_sacramento_kings.svg
+12601,1,DAL,NBA_DAL,Dallas,"Dallas, TX",West,Southwest,32.7906,-96.8103,0,Dallas,TX,Mavericks,Blue,South,Person,12601_dallas_mavericks.svg
+12602,1,HOU,NBA_HOU,Houston,"Houston, TX",West,Southwest,29.7508,-95.3622,0,Houston,TX,Rockets,Red,South,Imaginary,12602_houston_rockets.svg
+12603,1,MEM,NBA_MEM,Memphis,"Memphis, TN",West,Southwest,35.1383,-90.0506,0,Memphis,TN,Grizzlies,Blue,South,Animal,12603_memphis_grizzlies.svg
+12604,1,NOP,NBA_NOP,New Orleans,"New Orleans, LA",West,Southwest,29.9489,-90.0819,0,New Orleans,LA,Pelicans,Blue,South,Bird,12604_new_orleans_pelicans.svg
+12605,1,SAN,NBA_SAN,San Antonio,"San Antonio, TX",West,Southwest,29.4269,-98.4375,0,San Antonio,TX,Spurs,Black,South,Imaginary,12605_san_antonio_spurs.svg
+21101,2,BUF,NFL_BUF,Buffalo,"Orchard Park, NY",AFC,East,42.774,-78.787,1,Orchard Park,NY,Bills,Blue,East,Animal,21101_buffalo_bills.svg
+21102,2,MIA,NFL_MIA,Miami,"Miami, FL",AFC,East,25.958,-80.2393,1,Miami,FL,Dolphins,Blue,South,Animal,21102_miami_dolphins.svg
+21103,2,NE,NFL_NE,New England,"Foxborough, MA",AFC,East,42.091,-71.264,1,Foxborough,MA,Patriots,Blue,East,Person,21103_new_england_patriots.svg
+21104,2,NYJ,NFL_NYJ,New York,"East Rutherford, NJ",AFC,East,40.4849,-74.4277,1,East Rutherford,NJ,Jets,Green,East,Imaginary,21104_new_york_jets.svg
+21201,2,BAL,NFL_BAL,Baltimore,"Baltimore, MD",AFC,North,39.164,-76.3722,1,Baltimore,MD,Ravens,Purple,East,Bird,21201_baltimore_ravens.svg
+21202,2,CIN,NFL_CIN,Cincinnati,"Cincinnati, OH",AFC,North,39.095,-84.516,1,Cincinnati,OH,Bengals,Orange,Midwest,Cat,21202_cincinnati_bengals.svg
+21203,2,CLE,NFL_CLE,Cleveland,"Cleveland, OH",AFC,North,41.3022,-81.4158,1,Cleveland,OH,Browns,Brown,Midwest,Color,21203_cleveland_browns.svg
+21204,2,PIT,NFL_PIT,Pittsburgh,"Pittsburgh, PA",AFC,North,40.2648,-80.057,1,Pittsburgh,PA,Steelers,Black,East,Imaginary,21204_pittsburgh_steelers.svg
+21301,2,HOU,NFL_HOU,Houston,"Houston, TX",AFC,South,9.415,-95.2439,0,Houston,TX,Texans,Red,South,Imaginary,21301_houston_texans.svg
+21302,2,IND,NFL_IND,Indianapolis,"Indianapolis, IN",AFC,South,39.4536,-86.9497,0,Indianapolis,IN,Colts,Blue,Midwest,Animal,21302_indianapolis_colts.svg
+21303,2,JAX,NFL_JAX,Jacksonville,"Jacksonville, FL",AFC,South,30.1926,-81.3815,1,Jacksonville,FL,Jaguars,Black,South,Cat,21303_jacksonville_jaguars.svg
+21304,2,TEN,NFL_TEN,Tennessee,"Nashville, TN",AFC,South,36.959,-86.4617,1,Nashville,TN,Titans,Blue,South,Imaginary,21304_tennessee_titans.svg
+21401,2,DEN,NFL_DEN,Denver,"Denver, CO",AFC,West,39.4438,-105.112,1,Denver,CO,Broncos,Blue,West,Animal,21401_denver_broncos.svg
+21402,2,KC,NFL_KC,Kansas City,"Kansas City, MO",AFC,West,39.256,-94.292,1,Kansas City,MO,Chiefs,Red,Midwest,Person,21402_kansas_city_chiefs.svg
+21403,2,LV,NFL_LV,Las Vegas,"Paradise, NV",AFC,West,36.0526,-115.112,0,Las Vegas,NV,Raiders,Black,West,Person,21403_las_vegas_raiders.svg
+21404,2,LAC,NFL_LAC,Los Angeles,"Inglewood, CA",AFC,West,33.953,-118.339,1,Inglewood,CA,Chargers,Blue,West,Imaginary,21404_los_angeles_chargers.svg
+22501,2,DAL,NFL_DAL,Dallas,"Arlington, TX",NFC,East,32.4452,-97.534,0,Arlington,TX,Cowboys,Blue,South,Person,22501_dallas_cowboys.svg
+22502,2,NYG,NFL_NYG,New York,"East Rutherford, NJ",NFC,East,40.4849,-74.4277,1,East Rutherford,NJ,Giants,Blue,East,Imaginary,22502_new_york_giants.svg
+22503,2,PHI,NFL_PHI,Philadelphia,"Philadelphia, PA",NFC,East,39.543,-75.103,1,Philadelphia,PA,Eagles,Green,East,Bird,22503_philadelphia_eagles.svg
+22504,2,WAS,NFL_WAS,Washington,"Landover, MD",NFC,East,38.5428,-76.5152,1,Landover,MD,Commanders,Red,East,Person,22504_washington_commanders.svg
+22601,2,CHI,NFL_CHI,Chicago,"Chicago, IL",NFC,North,41.8623,-87.6167,1,Chicago,IL,Bears,Blue,Midwest,Animal,22601_chicago_bears.svg
+22602,2,DET,NFL_DET,Detroit,"Detroit, MI",NFC,North,42.2024,-83.244,0,Detroit,MI,Lions,Blue,Midwest,Cat,22602_detroit_lions.svg
+22603,2,GB,NFL_GB,Green Bay,"Green Bay, WI",NFC,North,44.305,-88.344,1,Green Bay,WI,Packers,Green,Midwest,Imaginary,22603_green_bay_packers.svg
+22604,2,MIN,NFL_MIN,Minnesota,"Minneapolis, MN",NFC,North,44.974,-93.258,0,Minneapolis,MN,Vikings,Purple,Midwest,Person,22604_minnesota_vikings.svg
+22701,2,ATL,NFL_ATL,Atlanta,"Atlanta, GA",NFC,South,33.452,-84.24,0,Atlanta,GA,Falcons,Red,South,Bird,22701_atlanta_falcons.svg
+22702,2,CAR,NFL_CAR,Carolina,"Charlotte, NC",NFC,South,35.1333,-80.511,1,Charlotte,NC,Panthers,Blue,East,Cat,22702_carolina_panthers.svg
+22703,2,NO,NFL_NO,New Orleans,"New Orleans, LA",NFC,South,29.573,-90.452,0,New Orleans,LA,Saints,Black,South,Person,22703_new_orleans_saints.svg
+22704,2,TB,NFL_TB,Tampa Bay,"Tampa, FL",NFC,South,27.5833,-82.3012,1,Tampa,FL,Buccaneers,Red,South,Person,22704_tampa_bay_buccaneers.svg
+22801,2,ARI,NFL_ARI,Arizona,"Glendale, AZ",NFC,West,33.528,-112.263,0,Glendale,AZ,Cardinals,Red,West,Bird,22801_arizona_cardinals.svg
+22802,2,LAR,NFL_LAR,Los Angeles,"Inglewood, CA",NFC,West,33.953,-118.339,0,Inglewood,CA,Rams,Blue,West,Animal,22802_los_angeles_rams.svg
+22803,2,SF,NFL_SF,San Francisco,"Santa Clara, CA",NFC,West,37.403,-121.97,1,Santa Clara,CA,49ers,Red,West,Person,22803_san_francisco_49ers.svg
+22804,2,SEA,NFL_SEA,Seattle,"Seattle, WA",NFC,West,47.5952,-122.332,1,Seattle,WA,Seahawks,Blue,West,Bird,22804_seattle_seahawks.svg
+31101,3,BOS,NHL_BOS,Boston,"Boston, MA",Eastern,Atlantic,42.3663,-71.0622,0,Boston,MA,Bruins,Yellow,East,Animal,31101_boston_bruins.svg
+31102,3,BUF,NHL_BUF,Buffalo,"Buffalo, NY",Eastern,Atlantic,42.875,-78.8764,0,Buffalo,NY,Sabres,Blue,East,Imaginary,31102_buffalo_sabres.svg
+31103,3,DET,NHL_DET,Detroit,"Detroit, MI",Eastern,Atlantic,42.3411,-83.055,0,Detroit,MI,Red Wings,Red,Midwest,Color,31103_detroit_red_wings.svg
+31104,3,FLA,NHL_FLA,Florida,"Sunrise, FL",Eastern,Atlantic,26.1583,-80.3256,0,Sunrise,FL,Panthers,Red,South,Cat,31104_florida_panthers.svg
+31105,3,MTL,NHL_MTL,Montreal,"Montreal, QC",Eastern,Atlantic,45.4961,-73.5694,0,Montreal,QC,Canadiens,Red,East,Person,31105_montreal_canadiens.svg
+31106,3,OTT,NHL_OTT,Ottawa,"Ottawa, ON",Eastern,Atlantic,45.2969,-75.9268,0,Ottawa,ON,Senators,Red,East,Person,31106_ottawa_senators.svg
+31107,3,TBL,NHL_TBL,Tampa Bay,"Tampa, FL",Eastern,Atlantic,27.9427,-82.4518,0,Tampa,FL,Lightning,Blue,South,Imaginary,31107_tampa_bay_lightning.svg
+31108,3,TOR,NHL_TOR,Toronto,"Toronto, ON",Eastern,Atlantic,43.6433,-79.3792,0,Toronto,ON,Maple Leafs,Blue,East,Imaginary,31108_toronto_maple_leafs.svg
+31201,3,CAR,NHL_CAR,Carolina,"Raleigh, NC",Eastern,Metropolitan,35.8033,-78.7219,0,Raleigh,NC,Hurricanes,Red,East,Imaginary,31201_carolina_hurricanes.svg
+31202,3,CBJ,NHL_CBJ,Columbus,"Columbus, OH",Eastern,Metropolitan,39.9693,-83.0061,0,Columbus,OH,Blue Jackets,Blue,Midwest,Color,31202_columbus_blue_jackets.svg
+31203,3,NJD,NHL_NJD,New Jersey,"Newark, NJ",Eastern,Metropolitan,40.7336,-74.1711,0,Newark,NJ,Devils,Red,East,Imaginary,31203_new_jersey_devils.svg
+31204,3,NYI,NHL_NYI,New York,"Elmont, NY",Eastern,Metropolitan,40.7121,-73.7272,0,Elmont,NY,Islanders,Blue,East,Imaginary,31204_new_york_islanders.svg
+31205,3,NYR,NHL_NYR,New York,"New York, NY",Eastern,Metropolitan,40.7506,-73.9936,0,New York,NY,Rangers,Blue,East,Imaginary,31205_new_york_rangers.svg
+31206,3,PHI,NHL_PHI,Philadelphia,"Philadelphia, PA",Eastern,Metropolitan,39.9011,-75.1719,0,Philadelphia,PA,Flyers,Orange,East,Imaginary,31206_philadelphia_flyers.svg
+31207,3,PIT,NHL_PIT,Pittsburgh,"Pittsburgh, PA",Eastern,Metropolitan,40.4394,-79.9892,0,Pittsburgh,PA,Penguins,Black,East,Bird,31207_pittsburgh_penguins.svg
+31208,3,WSH,NHL_WSH,Washington,"Washington, DC",Eastern,Metropolitan,38.8982,-77.0209,0,Washington,DC,Capitals,Red,East,Imaginary,31208_washington_capitals.svg
+32301,3,CHI,NHL_CHI,Chicago,"Chicago, IL",Western,Central,41.8806,-87.6742,0,Chicago,IL,Blackhawks,Red,Midwest,Bird,32301_chicago_blackhawks.svg
+32302,3,COL,NHL_COL,Colorado,"Denver, CO",Western,Central,39.7487,-105.008,0,Denver,CO,Avalanche,Red,West,Imaginary,32302_colorado_avalanche.svg
+32303,3,DAL,NHL_DAL,Dallas,"Dallas, TX",Western,Central,32.7906,-96.8103,0,Dallas,TX,Stars,Green,South,Imaginary,32303_dallas_stars.svg
+32304,3,MIN,NHL_MIN,Minnesota,"Saint Paul, MN",Western,Central,44.9447,-93.1011,0,Saint Paul,MN,Wild,Green,Midwest,Imaginary,32304_minnesota_wild.svg
+32305,3,NSH,NHL_NSH,Nashville,"Nashville, TN",Western,Central,36.1592,-86.7786,0,Nashville,TN,Predators,Yellow,South,Imaginary,32305_nashville_predators.svg
+32306,3,STL,NHL_STL,St. Louis,"St. Louis, MO",Western,Central,38.6267,-90.2025,0,St. Louis,MO,Blues,Blue,Midwest,Color,32306_st_louis_blues.svg
+32307,3,UTA,NHL_UTA,Utah,"Salt Lake City, UT",Western,Central,40.7684,-111.902,0,Salt Lake City,UT,Mammoth,Blue,West,Animal,32307_utah_mammoth.svg
+32308,3,WPG,NHL_WPG,Winnipeg,"Winnipeg, MB",Western,Central,49.8928,-97.1436,0,Winnipeg,MB,Jets,Blue,Midwest,Imaginary,32308_winnipeg_jets.svg
+32401,3,AHA,NHL_AHA,Anaheim,"Anaheim, CA",Western,Pacific,33.8078,-117.877,0,Anaheim,CA,Ducks,Black,West,Animal,32401_anaheim_ducks.svg
+32402,3,CGY,NHL_CGY,Calgary,"Calgary, AB",Western,Pacific,51.0374,-114.052,0,Calgary,AB,Flames,Red,West,Imaginary,32402_calgary_flames.svg
+32403,3,EDM,NHL_EDM,Edmonton,"Edmonton, AB",Western,Pacific,53.5469,-113.498,0,Edmonton,AB,Oilers,Blue,West,Imaginary,32403_edmonton_oilers.svg
+32404,3,LAK,NHL_LAK,Los Angeles,"Los Angeles, CA",Western,Pacific,34.0431,-118.267,0,Los Angeles,CA,Kings,Black,West,Person,32404_los_angeles_kings.svg
+32405,3,SJS,NHL_SJS,San Jose,"San Jose, CA",Western,Pacific,37.3328,-121.901,0,San Jose,CA,Sharks,Blue,West,Animal,32405_san_jose_sharks.svg
+32406,3,SEA,NHL_SEA,Seattle,"Seattle, WA",Western,Pacific,47.622,-122.354,0,Seattle,WA,Kraken,Blue,West,Animal,32406_seattle_kraken.svg
+32407,3,VAN,NHL_VAN,Vancouver,"Vancouver, BC",Western,Pacific,49.2778,-123.109,0,Vancouver,BC,Canucks,Blue,West,Imaginary,32407_vancouver_canucks.svg
+32408,3,VGK,NHL_VGK,Vegas,"Paradise, NV",Western,Pacific,36.1028,-115.178,0,Paradise,NV,Golden Knights,Black,West,Color,32408_vegas_golden_knights.svg
+41101,4,BAL,MLB_BAL,Baltimore,"Baltimore, MD",AL,East,39.2839,-76.6217,1,Baltimore,MD,Orioles,Orange,East,Bird,41101_baltimore_orioles.svg
+41102,4,BOS,MLB_BOS,Boston,"Boston, MA",AL,East,42.3462,-71.0977,1,Boston,MA,Red Sox,Red,East,Color,41102_boston_red_sox.svg
+41103,4,NYY,MLB_NYY,New York,"New York, NY",AL,East,40.8292,-73.9264,1,New York,NY,Yankees,Blue,East,Person,41103_new_york_yankees.svg
+41104,4,TB,MLB_TB,Tampa Bay,"St. Petersburg, FL",AL,East,27.7683,-82.6533,0,St. Petersburg,FL,Rays,Black,South,Animal,41104_tampa_bay_rays.svg
+41105,4,TOR,MLB_TOR,Toronto,"Toronto, ON",AL,East,43.6414,-79.3892,0,Toronto,ON,Blue Jays,Blue,East,Color,41105_toronto_blue_jays.svg
+41201,4,SOX,MLB_SOX,Chicago,"Chicago, IL",AL,Central,41.83,-87.6339,1,Chicago,IL,White Sox,Black,Midwest,Color,41201_chicago_white_sox.svg
+41202,4,CLE,MLB_CLE,Cleveland,"Cleveland, OH",AL,Central,41.4958,-81.6853,1,Cleveland,OH,Guardians,Red,Midwest,Imaginary,41202_cleveland_guardians.svg
+41203,4,DET,MLB_DET,Detroit,"Detroit, MI",AL,Central,42.3392,-83.0486,1,Detroit,MI,Tigers,Blue,Midwest,Cat,41203_detroit_tigers.svg
+41204,4,KC,MLB_KC,Kansas City,"Kansas City, MO",AL,Central,39.051,-94.48,1,Kansas City,MO,Royals,Blue,Midwest,Color,41204_kansas_city_royals.svg
+41205,4,MIN,MLB_MIN,Minnesota,"Minneapolis, MN",AL,Central,44.9817,-93.2783,1,Minneapolis,MN,Twins,Red,Midwest,Person,41205_minnesota_twins.svg
+41301,4,HOU,MLB_HOU,Houston,"Houston, TX",AL,West,29.7569,-95.3556,0,Houston,TX,Astros,Blue,South,Imaginary,41301_houston_astros.svg
+41302,4,LAA,MLB_LAA,Los Angeles,"Anaheim, CA",AL,West,33.8003,-117.883,1,Anaheim,CA,Angels,Red,West,Person,41302_los_angeles_angels.svg
+41303,4,OAK,MLB_OAK,Oakland,"Oakland, CA",AL,West,37.7517,-122.201,1,Oakland,CA,Athletics,Yellow,West,Person,41303_oakland_athletics.svg
+41304,4,SEA,MLB_SEA,Seattle,"Seattle, WA",AL,West,47.591,-122.333,0,Seattle,WA,Mariners,Blue,West,Person,41304_seattle_mariners.svg
+41305,4,TEX,MLB_TEX,Texas,"Arlington, TX",AL,West,32.7474,-97.0842,0,Arlington,TX,Rangers,Red,South,Imaginary,41305_texas_rangers.svg
+42401,4,ATL,MLB_ATL,Atlanta,"Cumberland, GA",NL,East,33.89,-84.468,1,Cumberland,GA,Braves,Red,South,Person,42401_atlanta_braves.svg
+42402,4,MIA,MLB_MIA,Miami,"Miami, FL",NL,East,25.7781,-80.2197,0,Miami,FL,Marlins,Black,South,Animal,42402_miami_marlins.svg
+42403,4,NYM,MLB_NYM,New York,"New York, NY",NL,East,40.7569,-73.8458,1,New York,NY,Mets,Blue,East,Imaginary,42403_new_york_mets.svg
+42404,4,PHI,MLB_PHI,Philadelphia,"Philadelphia, PA",NL,East,39.9058,-75.1664,1,Philadelphia,PA,Phillies,Red,East,Imaginary,42404_philadelphia_phillies.svg
+42405,4,WSH,MLB_WSH,Washington,"Washington, DC",NL,East,38.8728,-77.0075,1,Washington,DC,Nationals,Red,East,Imaginary,42405_washington_nationals.svg
+42501,4,CHI,MLB_CHI,Chicago,"Chicago, IL",NL,Central,41.9481,-87.6556,1,Chicago,IL,Cubs,Blue,Midwest,Animal,42501_chicago_cubs.svg
+42502,4,CIN,MLB_CIN,Cincinnati,"Cincinnati, OH",NL,Central,39.0975,-84.5067,1,Cincinnati,OH,Reds,Red,Midwest,Color,42502_cincinnati_reds.svg
+42503,4,MIL,MLB_MIL,Milwaukee,"Milwaukee, WI",NL,Central,43.0283,-87.9711,0,Milwaukee,WI,Brewers,Yellow,Midwest,Person,42503_milwaukee_brewers.svg
+42504,4,PIT,MLB_PIT,Pittsburgh,"Pittsburgh, PA",NL,Central,40.4469,-80.0058,1,Pittsburgh,PA,Pirates,Yellow,East,Person,42504_pittsburgh_pirates.svg
+42505,4,STL,MLB_STL,St. Louis,"St. Louis, MO",NL,Central,38.6225,-90.1931,1,St. Louis,MO,Cardinals,Red,Midwest,Bird,42505_st_louis_cardinals.svg
+42601,4,ARI,MLB_ARI,Arizona,"Phoenix, AZ",NL,West,33.4453,-112.067,0,Phoenix,AZ,Diamondbacks,Red,West,Animal,42601_arizona_diamondbacks.svg
+42602,4,COL,MLB_COL,Colorado,"Denver, CO",NL,West,39.7561,-104.994,1,Denver,CO,Rockies,Black,West,Imaginary,42602_colorado_rockies.svg
+42603,4,LAD,MLB_LAD,Los Angeles,"Los Angeles, CA",NL,West,34.0736,-118.24,1,Los Angeles,CA,Dodgers,Blue,West,Animal,42603_los_angeles_dodgers.svg
+42604,4,SD,MLB_SD,San Diego,"San Diego, CA",NL,West,32.7073,-117.157,1,San Diego,CA,Padres,Yellow,West,Person,42604_san_diego_padres.svg
+42605,4,SF,MLB_SF,San Francisco,"San Francisco, CA",NL,West,37.7786,-122.389,1,San Francisco,CA,Giants,Black,West,Imaginary,42605_san_francisco_giants.svg
 50000,5,TBD,CFB_TBD,Unknown School,,,,,,1,,,,,,,
 50101,5,ARMY,CFB_ARMY,Army,"West Point, NY",FBS,AAC,41.3871,-73.9641,1,West Point,NY,Black Knights,Black,East,Color,50101_army.svg
 50102,5,CHAR,CFB_CHAR,Charlotte,"Charlotte, NC",FBS,AAC,35.3103,-80.7405,1,Charlotte,NC,49ers,Green,East,Person,50102_charlotte.svg

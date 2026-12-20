@@ -1,4 +1,4 @@
-"""Build flat-colour helmet SVGs for NFL (vintage, faces left) and FBS (modern, faces right).
+"""Build flat-colour helmet SVGs for NFL (vintage, faces left) and FBS/FCS (modern, faces right).
 
 Run from the repo root: python3 icons/build_helmets.py
 Writes icons/helmets/*.svg and fills the `svg` column of dbt/seeds/ball/team.csv.
@@ -108,14 +108,14 @@ FBS = {  # modern
     50317: ("#e8d3a2", "#4b2e83", None, "W", "#4b2e83"),      # Washington
     50318: (W, "#c5050c", None, "W", "#c5050c"),             # Wisconsin
     50401: (W, "#003366", None, "A", "#cc0033"),             # Arizona
-    50402: ("#ffc627", "#8c1d40", None, None, None),         # Arizona State
+    50402: ("#ffc627", "#8c1d40", "#8c1d40", None, None),         # Arizona State
     50403: ("#154734", "#003015", None, "BU", "#ffb81c"),     # Baylor
     50404: (W, "#002e5d", None, "Y", "#002e5d"),             # BYU
     50405: (K, "#333333", None, "C", "#e00122"),             # Cincinnati
-    50406: (K, W, None, None, None),                         # Colorado: white facemask
-    50407: ("#c8102e", K, None, None, None),                 # Iowa State
-    50408: ("#c9c9c9", "#888888", None, None, None),         # Kansas State
-    50409: ("#0051ba", "#00337a", None, None, None),         # Kansas
+    50406: (K, W, "#cfb87c", None, None),                         # Colorado: white facemask
+    50407: ("#c8102e", K, "#f1be48", None, None),                 # Iowa State
+    50408: ("#c9c9c9", "#888888", "#512888", None, None),         # Kansas State
+    50409: ("#0051ba", "#00337a", "#e8000d", None, None),         # Kansas
     50410: (K, "#ff7300", None, None, None),                 # Oklahoma State
     50411: (W, "#4d1979", None, "TCU", "#4d1979"),           # TCU
     50412: (K, "#cc0000", None, "T", "#cc0000"),             # Texas Tech
@@ -174,7 +174,7 @@ FBS = {  # modern
     51010: ("#14213d", "#ce1126", None, None, None),         # Ole Miss
     51011: (W, K, "#73000a", None, None),                    # South Carolina
     51012: (W, "#ff8200", "#ff8200", "T", "#ff8200"),        # Tennessee
-    51013: (W, "#bf5700", None, None, None),                 # Texas
+    51013: (W, "#bf5700", "#bf5700", None, None),                 # Texas
     51014: ("#500000", W, None, "ATM", W),                   # Texas A&M
     51015: ("#ba0c2f", GR, K, "G", K),                       # Georgia
     51016: ("#cfae70", K, W, "V", W),                        # Vanderbilt: gold, white V and stripe
@@ -194,6 +194,137 @@ FBS = {  # modern
     51114: (W, "#bf0d3e", None, None, None),                 # South Alabama
     59036: ("#00539f", "#002f5f", "#ffd200", None, None),    # Delaware
     59037: (W, "#5e0009", None, None, None),                 # Missouri State
+}
+
+FCS = {  # modern
+    59001: ("#f1b300", K, None, "UI", K),                    # Idaho
+    59002: (W, "#154734", None, "PSU", "#154734"),           # Portland State
+    59003: (W, "#043927", None, "S", "#043927"),             # Sacramento State
+    59004: (W, "#022851", None, "A", "#022851"),             # UC Davis
+    59005: ("#d41f2f", GR, None, "EWU", W),                  # Eastern Washington
+    59006: ("#d4c27a", "#003875", None, "M", "#003875"),     # Montana State
+    59007: ("#492365", "#2f1742", None, "W", W),             # Weber State
+    59008: ("#154734", "#0d2e21", None, "CP", W),            # Cal Poly
+    59009: ("#c9c9c9", "#70263c", None, "GRIZ", "#70263c"),  # Montana
+    59010: (W, K, None, "ISU", "#f47920"),                   # Idaho State
+    59011: ("#003466", "#00224a", None, "NAU", "#ffd200"),   # Northern Arizona
+    59012: ("#013c65", "#00284a", None, "UNC", "#f6b000"),   # Northern Colorado
+    59013: (W, "#bf2c37", None, "GW", "#bf2c37"),            # Gardner-Webb
+    59014: (W, K, None, "LU", "#b5a36a"),                    # Lindenwood
+    59015: (W, "#663399", None, "WIU", "#663399"),           # Western Illinois
+    59016: (W, "#a89968", None, "CSU", "#002855"),           # Charleston Southern
+    59017: (W, "#0e2240", None, "UTM", "#0e2240"),           # UT Martin
+    59018: (W, "#c8102e", None, "SEMO", "#c8102e"),          # Southeast Missouri
+    59019: (K, "#333333", None, "EIU", "#004b83"),           # Eastern Illinois
+    59020: (W, "#4f2984", None, "TTU", "#4f2984"),           # Tennessee Tech
+    59021: ("#00539f", "#003a70", None, "TSU", W),           # Tennessee State
+    59022: (K, "#333333", None, "TU", "#ffbb00"),            # Towson
+    59023: ("#115740", "#0b3d2c", None, "WM", "#b9975b"),    # William & Mary
+    59024: ("#00205b", "#13284b", None, "V", W),             # Villanova
+    59025: (K, "#333333", None, "B", "#c5a05a"),             # Bryant
+    59026: (W, "#46166b", None, "UA", "#46166b"),            # Albany
+    59027: ("#003263", "#1b3f8f", None, "UM", W),            # Maine
+    59028: (K, "#333333", None, "C", "#ff7300"),             # Campbell
+    59029: ("#990000", GR, None, "SBU", W),                  # Stony Brook
+    59030: ("#68abe8", "#002147", None, "URI", "#002147"),   # Rhode Island
+    59031: ("#cfb87c", "#73000a", None, "ELON", "#73000a"),  # Elon
+    59032: ("#004684", "#00305b", None, "AT", "#fdb927"),    # North Carolina A&T
+    59033: (W, "#0067ac", None, "H", "#0067ac"),             # Hampton
+    59034: ("#d9dde3", "#041e42", None, "UNH", "#041e42"),   # New Hampshire
+    59035: (W, "#002245", None, "M", "#002245"),             # Monmouth
+    59038: (W, "#ce1141", None, "SHU", "#ce1141"),           # Sacred Heart
+    59039: ("#003768", "#00264a", None, "MC", W),            # Merrimack
+    59040: (W, "#c00404", None, "B", "#4e3629"),             # Brown
+    59041: ("#a51c30", GR, None, "H", W),                    # Harvard
+    59042: (W, "#00693e", "#00693e", None, None),            # Dartmouth
+    59043: ("#b31b1b", GR, None, "C", W),                    # Cornell
+    59044: (W, "#75aadb", None, "C", "#75aadb"),             # Columbia
+    59045: ("#e77500", K, K, None, None),                    # Princeton: black stripe
+    59046: (W, "#00356b", None, "Y", "#00356b"),             # Yale
+    59047: ("#011f5b", "#990000", None, "P", "#990000"),     # Penn
+    59048: ("#d9dde3", "#003a63", None, "HU", "#003a63"),    # Howard
+    59049: ("#862633", GR, None, "NCCU", W),                 # North Carolina Central
+    59050: ("#007a53", "#005a3c", None, "NSU", "#f3d03e"),   # Norfolk State
+    59051: ("#0c2340", "#f47920", None, "M", "#f47920"),     # Morgan State
+    59052: (W, "#841a2b", None, "S", "#841a2b"),             # South Carolina State
+    59053: ("#e03a3e", "#0072ce", None, "DSU", W),           # Delaware State
+    59054: (W, "#00669a", None, "ISU", "#00669a"),           # Indiana State
+    59055: (W, "#ce1126", None, "ISU", "#ce1126"),           # Illinois State
+    59056: ("#002148", "#001530", None, "M", "#ecac00"),     # Murray State
+    59057: ("#009a44", "#006b30", None, "UND", W),           # North Dakota
+    59058: ("#ffc72c", "#0a5640", None, "NDSU", "#0a5640"),  # North Dakota State
+    59059: ("#4b116f", "#320a4b", None, "UNI", "#ffcc00"),   # Northern Iowa
+    59060: (W, "#ad0000", None, "USD", "#ad0000"),           # South Dakota
+    59061: ("#0033a0", "#ffd100", None, "SDSU", "#ffd100"),  # South Dakota State
+    59062: (W, "#720000", None, "SIU", "#720000"),           # Southern Illinois
+    59063: (W, "#c8102e", None, "Y", "#c8102e"),             # Youngstown State
+    59064: (W, "#14234b", None, "RMU", "#a6192e"),           # Robert Morris
+    59065: (W, "#002d62", None, "D", "#002d62"),             # Duquesne
+    59066: (W, "#69b3e7", None, "LIU", "#69b3e7"),           # Long Island
+    59067: (W, "#00483a", None, "W", "#00483a"),             # Wagner
+    59068: (W, "#1b49a2", None, "CC", "#1b49a2"),            # Central Connecticut
+    59069: ("#3b2a82", "#251a52", None, "S", W),             # Stonehill
+    59070: (W, "#00563f", None, "M", "#00563f"),             # Mercyhurst
+    59071: ("#f1c400", "#0033a0", None, "NH", "#0033a0"),    # New Haven
+    59072: (K, "#333333", "#c41230", None, None),            # Saint Francis: red stripe
+    59073: ("#1c3fa8", "#0f2a6b", None, "B", W),             # Bucknell
+    59074: ("#602d89", GR, None, "HC", W),                   # Holy Cross
+    59075: ("#1e3a8a", GR, None, "G", "#c9ced6"),            # Georgetown
+    59076: ("#860038", GR, None, "F", W),                    # Fordham
+    59077: (W, "#000066", None, "UR", "#990000"),            # Richmond
+    59078: ("#821019", GR, None, "GATE", W),                 # Colgate
+    59079: (W, "#6c6f70", None, "L", "#98002e"),             # Lafayette
+    59080: (W, "#653600", None, "L", "#653600"),             # Lehigh
+    59081: (W, "#005eb8", None, "M", "#005eb8"),             # Morehead State
+    59082: (W, "#13294b", None, "B", "#13294b"),             # Butler
+    59083: (W, "#613318", None, "V", "#613318"),             # Valparaiso
+    59084: ("#004477", GR, None, "D", W),                    # Drake
+    59085: ("#ce1141", K, None, "D", W),                     # Dayton
+    59086: ("#003b70", "#002649", None, "SD", W),            # San Diego
+    59087: ("#ac1a2f", K, None, "CATS", W),                  # Davidson
+    59088: (W, "#0060a9", None, "PC", "#0060a9"),            # Presbyterian
+    59089: (W, "#c8102e", None, "M", "#c8102e"),             # Marist
+    59090: (W, "#0a5640", None, "S", "#0a5640"),             # Stetson
+    59091: ("#c9ced6", "#510c76", None, "ST", "#510c76"),    # St Thomas
+    59092: (W, "#3975b7", None, "C", "#3975b7"),             # The Citadel
+    59093: (W, "#582c83", None, "F", "#582c83"),             # Furman
+    59094: ("#041e42", "#0b2c5f", None, "E", "#ffc72c"),     # ETSU
+    59095: (W, K, None, "M", "#f76800"),                     # Mercer
+    59096: (W, "#ae122a", None, "VMI", "#ae122a"),           # VMI
+    59097: ("#d4c48a", K, None, "W", K),                     # Wofford
+    59098: (W, "#002649", None, "S", "#c8102e"),             # Samford
+    59099: (W, "#00386b", None, "C", "#e0aa0f"),             # Chattanooga
+    59100: ("#592c88", "#3c1d5c", None, "WCU", "#c1a875"),   # Western Carolina
+    59101: (W, "#cb333b", None, "UIW", "#cb333b"),           # Incarnate Word
+    59102: ("#5f259f", "#3f1869", None, "SFA", W),           # Stephen F. Austin
+    59103: (W, "#c41230", None, "N", "#c41230"),             # Nicholls
+    59104: (W, "#006341", None, "SLU", "#006341"),           # Southeastern Louisiana
+    59105: ("#ffd100", "#005ba6", None, "M", "#005ba6"),     # McNeese
+    59106: (W, "#492f92", None, "NSU", "#f47920"),           # Northwestern State
+    59107: (K, "#c8102e", None, "LU", "#c8102e"),            # Lamar
+    59108: ("#00539b", "#003a6c", None, "HCU", "#f58025"),   # Houston Christian
+    59110: ("#002e5d", "#001c3a", None, "ET", "#ffc72c"),    # East Texas A&M
+    59111: ("#f47920", "#00843d", None, "FAMU", "#00843d"),  # Florida A&M
+    59112: (W, "#4f2d7f", None, "PV", "#4f2d7f"),            # Prairie View A&M
+    59113: (K, "#333333", None, "G", "#fdb913"),             # Grambling State
+    59114: (W, "#660000", None, "AM", "#660000"),            # Alabama A&M
+    59115: ("#002147", GR, None, "JSU", W),                  # Jackson State
+    59116: (W, "#0091da", None, "SU", "#0091da"),            # Southern
+    59117: ("#d4c48a", "#46166b", None, "A", "#46166b"),     # Alcorn State
+    59118: ("#860038", GR, None, "TSU", "#c9ced6"),          # Texas Southern
+    59119: ("#f2a900", "#7a1e2c", None, "BCU", "#7a1e2c"),   # Bethune-Cookman
+    59120: (K, "#333333", None, "UAPB", "#e5a823"),          # Arkansas-Pine Bluff
+    59121: ("#00703c", W, None, "VE", W),                    # Mississippi Valley State
+    59122: ("#d4c48a", K, None, "ASU", K),                   # Alabama State
+    59123: (W, "#4f2d7f", None, "UCA", "#4f2d7f"),           # Central Arkansas
+    59124: ("#4f2d7f", "#35195a", None, "T", W),             # Tarleton State
+    59125: ("#861f41", GR, None, "EKU", W),                  # Eastern Kentucky
+    59126: (W, "#c8102e", None, "SUU", "#c8102e"),           # Southern Utah
+    59127: (W, "#4f2d7f", None, "ACU", "#4f2d7f"),           # Abilene Christian
+    59128: ("#46166b", "#2d0e45", None, "UNA", "#dba51f"),   # North Alabama
+    59129: ("#c8102e", K, None, "AP", W),                    # Austin Peay
+    59130: ("#d50032", "#0033a1", None, "UWG", W),           # West Georgia
+    59131: ("#ba1c21", "#003058", None, "UT", W),            # Utah Tech
 }
 
 
@@ -228,11 +359,11 @@ def main():
             r.append("")
     i_id, i_league, i_conf, i_name, i_svg = (head.index(c) for c in ("team_id", "league_id", "conf", "name", "svg"))
     OUT.mkdir(parents=True, exist_ok=True)
-    styles = {**{k: ("vintage", v) for k, v in NFL.items()}, **{k: ("modern", v) for k, v in FBS.items()}}
+    styles = {**{k: ("vintage", v) for k, v in NFL.items()}, **{k: ("modern", v) for k, v in {**FBS, **FCS}.items()}}
     seen = set()
     for r in rows[1:]:
         tid = int(r[i_id])
-        is_target = r[i_league] == "2" or (r[i_league] == "5" and r[i_conf] == "FBS")
+        is_target = r[i_league] == "2" or (r[i_league] == "5" and r[i_conf] in ("FBS", "FCS"))
         if not is_target:
             continue
         assert tid in styles, f"no helmet style for {tid} {r[i_name]}"

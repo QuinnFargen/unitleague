@@ -19,22 +19,18 @@ struct CardTeam: View {
             .frame(height: 80)
 
             HStack(alignment: .center, spacing: 14) {
-                Image(systemName: league.sportIcon)
+                TeamIcon(teamId: team.id, fallback: league.sportIcon)
                     .font(.system(size: 28, weight: .semibold))
                     .foregroundStyle(theme.primaryText(colorScheme))
+                    .padding(4)
                     .frame(width: 48, height: 48)
                     .background(theme.cardBackgroundProminent(colorScheme))
                     .clipShape(RoundedRectangle(cornerRadius: 12))
 
                 VStack(alignment: .leading, spacing: 3) {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text(team.abbr)
-                            .font(.title2).bold()
-                            .foregroundStyle(theme.primaryText(colorScheme))
-                        Text(team.name)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
+                    Text(team.abbr)
+                        .font(.title2).bold()
+                        .foregroundStyle(theme.primaryText(colorScheme))
 
                     TeamMetaRow(team: team, level: level)
                 }
@@ -62,7 +58,7 @@ struct TeamMetaRow: View {
     var level: Int? = nil
 
     var body: some View {
-        let confDiv = [team.conf, team.div].compactMap { $0 }.joined(separator: " · ")
+        let details = [team.conf, team.div, team.name].compactMap { $0 }.joined(separator: " · ")
         HStack(spacing: 6) {
             if let level {
                 HStack(spacing: 3) {
@@ -75,19 +71,18 @@ struct TeamMetaRow: View {
                 .padding(.vertical, 2)
                 .background(theme.accent.opacity(0.15))
                 .clipShape(Capsule())
-                if !confDiv.isEmpty { Text("·").foregroundStyle(.tertiary) }
             }
-            if !confDiv.isEmpty {
-                Text(confDiv)
-            }
+            Image(systemName: League.sportIcon(for: team.leagueId))
             if team.region != nil {
-                if !confDiv.isEmpty { Text("·").foregroundStyle(.tertiary) }
                 Image(systemName: team.regionIcon)
             }
             if let mascot = team.mascot {
                 Label(mascot, systemImage: team.categoryIcon)
             }
+            Text("·").foregroundStyle(.tertiary)
+            Text(details)
         }
+        .lineLimit(1)
         .font(.caption)
         .foregroundStyle(.secondary)
     }

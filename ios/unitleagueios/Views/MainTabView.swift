@@ -5,6 +5,7 @@ struct MainTabView: View {
     @Environment(\.colorScheme) private var colorScheme
     @AppStorage("bettorId") private var bettorId: Int = 0
     @AppStorage("appleUserName") private var appleUserName: String = ""
+    @AppStorage("email") private var email: String = ""
     @State private var selectedTab = 2
 
     var body: some View {
@@ -27,7 +28,7 @@ struct MainTabView: View {
                 }
                 .tag(2)
 
-            TabJuiceView()
+            TabJuiceView(onFindSyndicate: { selectedTab = 0 })
                 .tabItem {
                     Label("Juice", systemImage: "bolt.batteryblock.fill")
                 }
@@ -53,7 +54,7 @@ struct MainTabView: View {
         }
         if SessionToken.load() != nil {
             do {
-                try await BettorService().signin()
+                email = try await BettorService().signin().email ?? ""
                 return
             } catch APIError.unauthorized {
                 // Fall through to sign out.

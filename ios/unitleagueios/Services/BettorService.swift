@@ -36,7 +36,8 @@ class BettorService {
 
     /// Records the login and swaps the stored session token for a fresh one.
     /// Throws `APIError.unauthorized` (and drops the token) when the session is no longer valid.
-    func signin() async throws {
+    @discardableResult
+    func signin() async throws -> Bettor {
         guard let url = URL(string: "\(APIClient.baseURL)/odd/bettor/signin") else {
             throw URLError(.badURL)
         }
@@ -45,12 +46,14 @@ class BettorService {
         if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
             throw URLError(.badServerResponse)
         }
-        if let token = try JSONDecoder().decode(Bettor.self, from: data).sessionToken {
+        let bettor = try JSONDecoder().decode(Bettor.self, from: data)
+        if let token = bettor.sessionToken {
             SessionToken.save(token)
         }
+        return bettor
     }
 
-    func updateProfile(bettorId: Int, profileName: String?, symbol: String?, color: String?, appleEmail: String? = nil, favoriteTeamId: Int? = nil) async throws {
+    func updateProfile(bettorId: Int, profileName: String?, symbol: String?, color: String?, email: String? = nil, favoriteTeamId: Int? = nil) async throws {
         guard let url = URL(string: "\(APIClient.baseURL)/odd/bettor/\(bettorId)/profile") else {
             throw URLError(.badURL)
         }
@@ -60,7 +63,7 @@ class BettorService {
         if let name = profileName         { body["profile_name"] = name }
         if let sym = symbol               { body["symbol"] = sym }
         if let col = color                { body["color"] = col }
-        if let email = appleEmail         { body["apple_email"] = email }
+        if let email                      { body["email"] = email }
         if let favoriteTeamId             { body["favorite_team_id"] = favoriteTeamId }
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
 

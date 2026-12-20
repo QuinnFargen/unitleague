@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import AliasChoices, BaseModel, Field
 from typing import Optional
 
 
@@ -17,7 +17,9 @@ class BettorProfile(BaseModel):
     profile_name: Optional[str] = None
     symbol: Optional[str] = None
     color: Optional[str] = None
-    apple_email: Optional[str] = None
+    # Writes the shared email column; apple_/google_email keep what the provider sent.
+    # apple_email is still accepted from older app builds.
+    email: Optional[str] = Field(None, validation_alias=AliasChoices("email", "apple_email"))
     favorite_team_id: Optional[int] = None
 
 class BettorDelete(BaseModel):

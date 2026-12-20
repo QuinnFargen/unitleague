@@ -4,6 +4,8 @@ struct TabJuiceView: View {
     @EnvironmentObject private var theme: AppTheme
     @Environment(\.colorScheme) private var colorScheme
     @AppStorage("bettorId") private var bettorId: Int = 0
+    /// Switches to the Syndicate tab from the empty state.
+    var onFindSyndicate: () -> Void = {}
 
     @State private var myRunners: [Int: Runner] = [:]
 
@@ -67,11 +69,7 @@ struct TabJuiceView: View {
             if isLoadingJuice {
                 ProgressView().frame(maxWidth: .infinity).padding(.top, 20)
             } else if juiceSyndicates.isEmpty {
-                Text("No syndicates found.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 40)
+                emptyState
             } else {
                 HStack(spacing: 8) {
                     Button {
@@ -174,6 +172,67 @@ struct TabJuiceView: View {
                 }
             }
         }
+    }
+
+    // MARK: - Empty state
+
+    private static let juiceSamples: [(type: String, name: String, detail: String)] = [
+        ("clv", "ML / SPR / O/U", "Level up a bet type to boost every bet of that kind."),
+        ("team", "Color, Region, Mascot", "Pick a team that matches a trait; stacking it raises the level."),
+        ("edge", "Line Shopper", "Cards with one effect, like +0.10 odds on every bet."),
+    ]
+
+    private var emptyState: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Join a syndicate to get Juice")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(theme.primaryText(colorScheme))
+                Text("Juice is the set of enhancements that work for you. Each round in a syndicate you're offered a few to add to your runner.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Button(action: onFindSyndicate) {
+                    Label("Find a Syndicate", systemImage: "person.3")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(theme.accent.opacity(0.15))
+                        .foregroundStyle(theme.accent)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(theme.accent.opacity(0.35), lineWidth: 1))
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Three kinds of Juice")
+                    .font(.headline)
+                    .foregroundStyle(theme.primaryText(colorScheme))
+                ForEach(Self.juiceSamples, id: \.type) { sample in
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 8) {
+                            EnhancementTypeBadge(type: sample.type)
+                            Text(sample.name)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(theme.primaryText(colorScheme))
+                        }
+                        Text(sample.detail)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12)
+                    .background(theme.cardBackground(colorScheme))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
+                NavigationLink {
+                    LearnSection.unitLeague.destination
+                } label: {
+                    NavCardRow(icon: LearnSection.unitLeague.icon, title: "Learn more about Juice")
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 16)
     }
 
     // MARK: - Actions

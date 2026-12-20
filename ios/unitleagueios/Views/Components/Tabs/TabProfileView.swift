@@ -11,7 +11,8 @@ struct TabProfileView: View {
     @AppStorage("bettorId")            private var bettorId: Int           = 0
     @AppStorage("selectedSyndicateId") private var syndicateId: Int        = 0
     @AppStorage("appleSub")            private var appleSub: String        = ""
-    @AppStorage("appleEmail")          private var appleEmail: String      = ""
+    @AppStorage("appleEmail")          private var appleEmail: String      = ""  // Apple's, resent on sign-in
+    @AppStorage("email")               private var email: String           = ""  // the bettor's editable one
     @State private var authError: String?
     @State private var showingEditProfile = false
     @State private var stats: BettorStats?
@@ -107,7 +108,11 @@ struct TabProfileView: View {
                 Button {
                     Task { await signInWithGoogle() }
                 } label: {
-                    Text("Sign in with Google")
+                    Label {
+                        Text("Sign in with Google")
+                    } icon: {
+                        Image("GoogleLogo").resizable().frame(width: 18, height: 18)
+                    }
                         .font(.system(size: 19, weight: .medium))
                         .foregroundStyle(.black)
                         .frame(maxWidth: 280, minHeight: 50)
@@ -155,6 +160,7 @@ struct TabProfileView: View {
         if let col = bettor.color,
            let accent = AccentOption(rawValue: col)  { theme.accentOption = accent }
         if !customUserName.isEmpty                   { profileSaved = true }
+        email = bettor.email ?? ""
         // Set last: a non-empty name switches this tab to the signed-in profile, so it
         // only happens once the API has issued a session.
         appleUserName = name

@@ -8,8 +8,13 @@ create table IF NOT EXISTS odd.bettor(
   google_sub          varchar(100) unique,
   google_email        varchar(300),
   google_name         varchar(100),
+  email               varchar(300),  -- the bettor's editable email; starts as the Apple or Google one
   profile_name        varchar(100),
   symbol              varchar(100),
   color               varchar(100),
   favorite_team_id    int references ball.team(team_id)
 );
+
+-- For databases created before the email column existed.
+ALTER TABLE odd.bettor ADD COLUMN IF NOT EXISTS email varchar(300);
+UPDATE odd.bettor SET email = COALESCE(apple_email, google_email) WHERE email IS NULL;

@@ -230,3 +230,5 @@ dbt/.env.neon
 xcuserdata/
 **/xcuserdata/
 *.xcuserstate
+# Local icon viewer written by icons/build_shoes.py
+icons/shoes.html

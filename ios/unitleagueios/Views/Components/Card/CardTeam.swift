@@ -28,9 +28,14 @@ struct CardTeam: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12))
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(team.abbr)
-                        .font(.title2).bold()
-                        .foregroundStyle(theme.primaryText(colorScheme))
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(team.abbr)
+                            .font(.title2).bold()
+                            .foregroundStyle(theme.primaryText(colorScheme))
+                        Text(team.name)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
 
                     TeamMetaRow(team: team, level: level)
                 }
@@ -58,7 +63,7 @@ struct TeamMetaRow: View {
     var level: Int? = nil
 
     var body: some View {
-        let details = [team.conf, team.div, team.name].compactMap { $0 }.joined(separator: " · ")
+        let details = [team.conf, team.div].compactMap { $0 }.joined(separator: " · ")
         HStack(spacing: 6) {
             if let level {
                 HStack(spacing: 3) {

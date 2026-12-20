@@ -37,7 +37,7 @@ Table ball.team {
   color varchar(50)
   region varchar(50)
   category varchar(50)
-  svg varchar(100) [note: 'Helmet icon file in icons/helmets']
+  svg varchar(100) [note: 'Team icon file in icons/helmets (NFL, FBS), icons/caps (MLB) or icons/jerseys (NHL)']
 }
 
 Table ball.season {

@@ -15,5 +15,6 @@ CREATE TABLE IF NOT EXISTS ball.team (
   mascot varchar(50),
   color varchar(50),
   region varchar(50),
-  category varchar(50)
+  category varchar(50),
+  svg varchar(100)		-- helmet icon file in icons/helmets, e.g. 21101_buffalo_bills.svg
 );

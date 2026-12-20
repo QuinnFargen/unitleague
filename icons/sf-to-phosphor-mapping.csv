@@ -1,0 +1,152 @@
+sf_symbol,phosphor_name,variant,match_quality,used_in,notes
+bitcoinsign.bank.building.fill,bank,fill,Missing,TabPicksView; TabSyndicateView,Plain bank would collide with the peseta/euro banks; needs bank + ₿ badge
+carbon.dioxide.cloud.fill,,,Missing,TabSyndicateView,Cloud with CO2 text
+eurozonesign.bank.building.fill,bank,fill,Missing,TabSyndicateView,Plain bank would collide with the peseta/bitcoin banks; needs bank + € badge
+figure.hand.cycling.circle.fill,,,Missing,TabProfileView,No handcycle; wheelchair-motion is already taken by roll.runningpace
+figure.pickleball,,,Missing,MainTabView,Profile tab; no pickleball in Phosphor
+figure.pickleball.circle.fill,,,Missing,CardProfile; CardSyndicate; TabProfileView,No pickleball in Phosphor
+ivfluid.bag,,,Missing,TabSyndicateView,IV fluid bag (fits the Juice/syringe theme)
+lock.square.stack.fill,,,Missing,TabPicksView,Parlay filter; must read as stacked locks and differ from lock.square
+lungs.fill,,,Missing,TabSyndicateView,No lungs in Phosphor
+mustache.fill,,,Missing,TabSyndicateView,No mustache in Phosphor
+person.fill.questionmark,,,Missing,Team,Team category: Imaginary; Phosphor has no user+? glyph
+tortoise.circle.fill,,,Missing,TabProfileView,No turtle/tortoise in Phosphor
+tortoise.fill,,,Missing,TabSyndicateView,No turtle/tortoise in Phosphor
+tsa.circle.fill,,,Missing,TabProfileView,TSA eagle mark; nothing similar in Phosphor
+{n}.calendar,calendar-blank,regular,Missing,SharedToolbar (day stepper prev/next),Built from day number (1-31) in the day stepper; Phosphor has no numbered calendars. Draw the number over calendar-blank or make 31 SVGs
+airplane.circle.fill,airplane,fill,Close,TabProfileView,No circle container
+arrowkeys.fill,keyboard,fill,Close,TabSyndicateView,"Full keyboard, not the arrow-key cluster"
+battery.100percent.circle.fill,battery-full,fill,Close,TabProfileView,No circle container
+bolt.batteryblock.fill,battery-charging,fill,Close,MainTabView; TabPicksView; ViewGameDetail; ViewSyndicate,"Juice tab / Enhanced toggle; Phosphor is a phone-style battery, not a car battery block"
+brain.filled.head.profile,head-circuit,fill,Close,TabSyndicateView,"Head with circuit, not brain"
+briefcase.circle.fill,briefcase,fill,Close,TabProfileView,No circle container
+character.book.closed.fill,book-open-text,fill,Close,LearnComponents,"Learn: Terms; open book with text, no character glyph"
+creditcard.circle.fill,credit-card,fill,Close,TabProfileView,No circle container
+dumbbell.fill,barbell,fill,Close,TabSyndicateView,"Barbell, not dumbbell"
+exclamationmark.tirepressure,tire,regular,Close,TabSyndicateView,Tire without the ! warning
+figure.american.football.circle.fill,football,fill,Close,CardProfile; SheetProfile; TabProfileView,"Ball, not a player figure; no circle"
+figure.and.child.holdinghands,users,fill,Close,ViewRank,"Conference filter; generic group, no adult+child"
+figure.baseball.circle.fill,baseball,fill,Close,TabProfileView,"Ball, not a player figure; no circle"
+figure.basketball.circle.fill,basketball,fill,Close,CardProfile; TabProfileView,"Ball, not a player figure; no circle"
+figure.equestrian.sports.circle.fill,horse,fill,Close,TabProfileView,"Horse only, no rider; no circle"
+figure.fencing.circle.fill,sword,fill,Close,TabProfileView,"Sword only, no fencer; no circle"
+figure.fishing.circle.fill,fish,fill,Close,TabProfileView,"Fish only, no angler; no circle"
+figure.hockey.circle.fill,hockey,fill,Close,TabProfileView,"Stick+puck, not a player figure; no circle"
+figure.roll.runningpace.circle.fill,wheelchair-motion,fill,Close,TabProfileView,Close to wheelchair racing; no circle
+figure.strengthtraining.traditional.circle.fill,barbell,fill,Close,TabProfileView,"Barbell only, no lifter; no circle"
+fork.knife.circle.fill,fork-knife,fill,Close,TabProfileView,No circle container
+fuelpump.circle.fill,gas-pump,fill,Close,TabProfileView,No circle container
+graduationcap.circle.fill,graduation-cap,fill,Close,TabProfileView,No circle container
+hare.circle.fill,rabbit,fill,Close,TabProfileView,No circle container
+hockey.puck,hockey,regular,Close,League,"NHL; stick+puck, not a puck alone"
+hockey.puck.fill,hockey,fill,Close,PreviewMocks,"Stick+puck, not a puck alone"
+line.3.horizontal.decrease.circle,funnel-simple,regular,Close,TabPicksView,Funnel instead of decreasing lines; no circle
+lines.measurement.vertical,ruler,regular,Close,TabPicksView; ViewLeagueSched; ViewRank,Moneyline toggle; ruler instead of measurement lines
+lock.square.fill,lock,fill,Close,TabPicksView,Straight bet filter; no square container
+minus.plus.batteryblock.fill,battery-plus,fill,Close,TabSyndicateView,"Phone battery with +, not a block with +/- terminals"
+nairasign.circle.fill,currency-ngn,bold,Close,CardEnhancement; CardGameOdds; CardPriceUnits; CardProfile; CardSyndicate; CardTeam; CardUnitBreakdown; CardUnits; SharedToolbar; SheetConfirmBet; SheetConfirmParlay; TabPicksView; ViewSyndicate,"Unit currency icon, used everywhere; glyph only, no filled circle. Wrap in a circle or make a custom coin"
+pesetasign.bank.building.fill,bank,fill,Close,MainTabView,Picks tab; Phosphor bank has no currency badge
+pi.square.fill,pi,bold,Close,TabSyndicateView,Pi glyph with no filled square
+pills.fill,pill,fill,Close,TabSyndicateView,"One pill, not two"
+play.rectangle.fill,youtube-logo,fill,Close,ViewLearnResource,"Rounded rect + play, but it is a brand mark; monitor-play is the neutral option"
+power.circle.fill,power,fill,Close,TabProfileView,No circle container
+poweroutlet.type.b.fill,plug,fill,Close,TabSyndicateView,"Plug, not a wall outlet"
+rectangle.stack.fill,cards,fill,Close,TabJuiceView,"Stacked cards, slightly different perspective"
+square.grid.3x2,grid-four,regular,Close,TabPicksView,"2x2 grid, not 3x2"
+theatermasks.fill,mask-happy,fill,Close,ViewRank,"Category filter; one mask, not two"
+tornado.circle.fill,tornado,fill,Close,TabProfileView,No circle container
+trash.circle.fill,trash,fill,Close,TabProfileView,No circle container
+airplane.up.forward,airplane-takeoff,regular,Exact,TabSyndicateView,
+alarm.fill,alarm,fill,Exact,TabSyndicateView,
+american.football,football,regular,Exact,League,NFL
+american.football.fill,football,fill,Exact,League,League 5
+arrow.down.circle.fill,arrow-circle-down,fill,Exact,CardBet; CardGameOddSingle; CardUnits,Under / withdrawal
+arrow.left.and.line.vertical.and.arrow.right,arrows-out-line-horizontal,regular,Exact,TabPicksView; ViewLeagueSched; ViewRank,Spread toggle; check arrow direction matches
+arrow.up.and.line.horizontal.and.arrow.down,arrows-out-line-vertical,regular,Exact,TabPicksView; ViewLeagueSched; ViewRank,Over/Under toggle; check arrow direction matches
+arrow.up.circle.fill,arrow-circle-up,fill,Exact,CardBet; CardGameOddSingle; CardUnits,Over / deposit
+arrow.up.right,arrow-up-right,regular,Exact,ViewLearnResource,External link
+arrowshape.down.fill,arrow-fat-down,fill,Exact,Team,Region: South
+arrowshape.left.fill,arrow-fat-left,fill,Exact,Team,Region: West
+arrowshape.right.fill,arrow-fat-right,fill,Exact,Team,Region: East
+arrowshape.up.fill,arrow-fat-up,fill,Exact,Team,Region: Midwest
+baseball,baseball,regular,Exact,League,MLB
+basketball,basketball,regular,Exact,League; PreviewMocks,NBA
+basketball.fill,basketball,fill,Exact,League,League 6
+bird,bird,regular,Exact,Team,
+bolt.fill,lightning,fill,Exact,CardEnhancement; PreviewMocks; SheetSellEdge; TabSyndicateView,Default enhancement/edge symbol
+book.fill,book,fill,Exact,PreviewMocks,Mock enhancement symbol
+bookmark,bookmark-simple,regular,Exact,TabPicksView,
+bookmark.fill,bookmark-simple,fill,Exact,SheetConfirmBet; SheetConfirmParlay; TabPicksView,
+brain.fill,brain,fill,Exact,TabSyndicateView,
+building.columns.fill,bank,fill,Exact,LearnComponents,Learn: Legal
+calendar,calendar-blank,regular,Exact,CardLeague; TabPicksView,
+cat,cat,regular,Exact,Team,
+chart.line.uptrend.xyaxis,chart-line-up,regular,Exact,PreviewMocks; SheetSyndicateSelector; TabProfileView,
+checkmark,check,regular,Exact,SheetSyndicateSelector,
+checkmark.circle,check-circle,regular,Exact,TabPicksView,
+checkmark.circle.fill,check-circle,fill,Exact,CardSyndicate; SheetConfirmParlay; SheetSyndicateRules; TabPicksView; ViewSyndicate,
+chevron.down,caret-down,regular,Exact,SheetSyndicateRules,
+chevron.left,caret-left,bold,Exact,SharedToolbar,"Toolbar uses .semibold, so bold"
+chevron.right,caret-right,bold,Exact,CardEnhancement; CardSyndicate; CardTeam; LearnComponents; SharedToolbar; SheetEditProfile,"Toolbar uses .semibold, so bold; regular in list rows"
+chevron.up.chevron.down,caret-up-down,regular,Exact,SheetConfirmBet; SheetConfirmParlay,
+circle,circle,regular,Exact,SheetConfirmParlay; SheetSyndicateRules; ViewSyndicate,Unselected radio
+creditcard.fill,credit-card,fill,Exact,TabSyndicateView,
+cross.case.fill,first-aid-kit,fill,Exact,TabSyndicateView,
+crown.fill,crown,fill,Exact,TabSyndicateView,
+dog,dog,regular,Exact,Team,
+dollarsign,currency-dollar,regular,Exact,TabSyndicateView,
+engine.combustion.fill,engine,fill,Exact,TabSyndicateView,
+ev.charger.fill,charging-station,fill,Exact,TabSyndicateView,
+exclamationmark.triangle,warning,regular,Exact,TabPicksView; TabResearchView; ViewLeagueSched; ViewRank; ViewSched; ViewTeamList,Error states
+eye,eye,regular,Exact,TabSyndicateView,
+eye.slash,eye-slash,regular,Exact,TabSyndicateView,
+figure.seated.seatbelt,seatbelt,regular,Exact,TabSyndicateView,
+fire.extinguisher.fill,fire-extinguisher,fill,Exact,TabSyndicateView,
+fuelpump.fill,gas-pump,fill,Exact,TabSyndicateView,
+gamecontroller.fill,game-controller,fill,Exact,TabSyndicateView,
+graduationcap.fill,graduation-cap,fill,Exact,TabSyndicateView,
+hammer.fill,hammer,fill,Exact,TabSyndicateView,
+hare.fill,rabbit,fill,Exact,TabSyndicateView,
+house.fill,house,fill,Exact,CardSyndicate; CardUnitBreakdown; CardUnits; SharedToolbar; SheetAddJuice; SheetConfirmBet; SheetConfirmParlay; SheetSyndicateBalances; TabPicksView; TabSyndicateView,Default syndicate symbol
+info.circle,info,regular,Exact,SheetSyndicateCreate,
+info.circle.fill,info,fill,Exact,LearnComponents,Learn: About
+lifepreserver.fill,lifebuoy,fill,Exact,LearnComponents,Learn: Resources
+lightbulb.fill,lightbulb,fill,Exact,TabSyndicateView,
+list.number,list-numbers,regular,Exact,CardLeague,
+lock.fill,lock,fill,Exact,SheetConfirmBet; SheetConfirmParlay; SheetSyndicateRules; TabSyndicateView,
+mappin.and.ellipse,map-pin-area,regular,Exact,ViewRank,Region filter
+minus.circle.fill,minus-circle,fill,Exact,SheetConfirmBet; SheetConfirmParlay,Stepper -
+paint.bucket.classic,paint-bucket,regular,Exact,ViewRank,Color filter
+paintpalette,palette,regular,Exact,Team,Team category: Color
+pawprint,paw-print,regular,Exact,Team,Team category: Animal
+pencil,pencil-simple,regular,Exact,SheetEditProfile; SheetSyndicateCreate; SheetSyndicateEdit,
+pencil.circle,pencil-circle,regular,Exact,CardProfile; CardSyndicate,
+pencil.circle.fill,pencil-circle,fill,Exact,SheetEditProfile; SheetSyndicateCreate; SheetSyndicateEdit,
+person,user,regular,Exact,Team,Team category: Person
+person.2,users,regular,Exact,CardLeague,
+person.3,users-three,regular,Exact,MainTabView; TabJuiceView,Syndicate tab; use fill when tab is selected
+person.3.fill,users-three,fill,Exact,SheetSyndicateSelector; TabPicksView; TabSyndicateView; ViewSyndicate,
+person.badge.plus,user-plus,regular,Exact,TabSyndicateView,Join syndicate
+person.circle.fill,user-circle,fill,Exact,SharedToolbar; TabSyndicateView; ViewSyndicate,Default leagueSymbol
+person.crop.circle.fill,user-circle,fill,Exact,CardProfile,
+person.fill,user,fill,Exact,CardBetSlim; CardSyndicate; CardUnitBreakdown; PreviewMocks; SharedToolbar; SheetAddJuice; SheetConfirmBet; SheetConfirmParlay; SheetSyndicateBalances; SheetSyndicateSelector; ViewSyndicate,Default runner symbol
+plus.circle,plus-circle,regular,Exact,TabSyndicateView,Create syndicate
+plus.circle.fill,plus-circle,fill,Exact,SheetConfirmBet; SheetConfirmParlay,Stepper +
+plus.forwardslash.minus,plus-minus,regular,Exact,MainTabView,Research tab
+popcorn.fill,popcorn,fill,Exact,TabSyndicateView,
+puzzlepiece.fill,puzzle-piece,fill,Exact,TabSyndicateView,
+questionmark,question-mark,regular,Exact,Team,Unknown category/region
+questionmark.circle,question,regular,Exact,CardEnhancement,Fallback enhancement symbol
+questionmark.circle.fill,question,fill,Exact,LearnComponents,Learn: FAQ
+rainbow,rainbow,regular,Exact,TabSyndicateView,
+receipt.fill,receipt,fill,Exact,TabPicksView; TabSyndicateView,Active bets
+shippingbox.fill,package,fill,Exact,TabSyndicateView,
+slider.vertical.3,faders,regular,Exact,TabSyndicateView,Edit syndicate order
+sportscourt,court-basketball,regular,Exact,CardSyndicate; League,Fallback league icon / public syndicate
+square.stack.3d.up.fill,stack,fill,Exact,LearnComponents,Learn: Syndicate types
+syringe.fill,syringe,fill,Exact,SheetConfirmBet; TabJuiceView; TabPicksView,Add Juice
+toilet.fill,toilet,fill,Exact,TabSyndicateView,
+trash.fill,trash,fill,Exact,TabSyndicateView,
+trophy.fill,trophy,fill,Exact,LearnComponents; TabSyndicateView,
+wallet.bifold.fill,wallet,fill,Exact,TabSyndicateView,
+x.circle.fill,x-circle,fill,Exact,TabPicksView,Loss filter

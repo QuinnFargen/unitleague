@@ -490,7 +490,7 @@ main .btn:hover { filter: brightness(1.1); border-color: var(--muted); }
 main .btn:disabled { opacity: 0.5; cursor: default; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px; }
 .sign-in-buttons { display: grid; gap: 12px; justify-items: start; margin: 24px 0; }
-.btn-apple { color: #fff; background: #000; width: 280px; padding: 10px 14px; font-size: 15px; }
+.btn-apple { display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: #fff; background: #000; width: 280px; padding: 10px 14px; font-size: 15px; }
 @media (prefers-color-scheme: dark) { .btn-apple { color: #000; background: #fff; } }
 .table-scroll { overflow-x: auto; }
 .section-filter a[aria-current="page"] { color: #fff; background: var(--accent); border-color: var(--accent); }

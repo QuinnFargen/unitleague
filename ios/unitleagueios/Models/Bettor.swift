@@ -7,6 +7,8 @@ struct Bettor: Codable {
     let appleEmail: String?
     let appleName: String?
     let googleName: String?
+    /// Editable email; starts as the Apple or Google one.
+    let email: String?
     let profileName: String?
     let symbol: String?
     let color: String?
@@ -20,6 +22,7 @@ struct Bettor: Codable {
         case appleEmail = "apple_email"
         case appleName = "apple_name"
         case googleName = "google_name"
+        case email
         case profileName = "profile_name"
         case symbol
         case color

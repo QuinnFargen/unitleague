@@ -22,6 +22,7 @@ struct SheetEditProfile: View {
     @AppStorage("profileSaved")   private var profileSaved: Bool     = false
     @AppStorage("bettorId")       private var bettorId: Int          = 0
     @AppStorage("appleSub")       private var appleSub: String       = ""
+    @AppStorage("email")          private var bettorEmail: String    = ""
     @AppStorage("appleEmail")     private var appleEmail: String     = ""
     @AppStorage("notificationsEnabled") private var notificationsEnabled: Bool = true
 
@@ -133,6 +134,7 @@ struct SheetEditProfile: View {
                                 Button {
                                     appleUserName = ""
                                     customUserName = ""
+                                    bettorEmail = ""
                                     appleEmail = ""
                                     appleSub = ""
                                     bettorId = 0
@@ -240,6 +242,7 @@ struct SheetEditProfile: View {
         theme.accentOption = AccentOption.defaultProfileColor
         appleUserName = ""
         customUserName = ""
+        bettorEmail = ""
         appleEmail = ""
         appleSub = ""
         bettorId = 0
@@ -328,7 +331,7 @@ struct SheetEditProfile: View {
 
                     Button("Save") {
                         let trimmed = emailInput.trimmingCharacters(in: .whitespaces)
-                        if !trimmed.isEmpty { appleEmail = trimmed }
+                        if !trimmed.isEmpty { bettorEmail = trimmed }
                         isEditingEmail = false
                     }
                     .tint(theme.accent)
@@ -336,13 +339,13 @@ struct SheetEditProfile: View {
                 .padding(.horizontal, 32)
             } else {
                 Button {
-                    emailInput = appleEmail
+                    emailInput = bettorEmail
                     isEditingEmail = true
                 } label: {
                     HStack(spacing: 8) {
-                        Text(appleEmail.isEmpty ? "Add email" : appleEmail)
+                        Text(bettorEmail.isEmpty ? "Add email" : bettorEmail)
                             .font(.body)
-                            .foregroundStyle(appleEmail.isEmpty ? Color.secondary : theme.primaryText(colorScheme))
+                            .foregroundStyle(bettorEmail.isEmpty ? Color.secondary : theme.primaryText(colorScheme))
                         Image(systemName: "pencil")
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -406,7 +409,7 @@ struct SheetEditProfile: View {
         }
         if isEditingEmail, !isRunnerMode {
             let trimmed = emailInput.trimmingCharacters(in: .whitespaces)
-            if !trimmed.isEmpty { appleEmail = trimmed }
+            if !trimmed.isEmpty { bettorEmail = trimmed }
             isEditingEmail = false
         }
 
@@ -438,7 +441,7 @@ struct SheetEditProfile: View {
             let name = customUserName.isEmpty ? appleUserName : customUserName
             let symbol = profileSymbol
             let color = theme.accentOption.rawValue
-            let email = appleEmail
+            let email = bettorEmail
             let teamId = favoriteTeamId
             // No bettor (e.g. the local test user): the profile only lives on this device.
             guard id != 0 else {
@@ -455,7 +458,7 @@ struct SheetEditProfile: View {
                         profileName: name,
                         symbol: symbol,
                         color: color,
-                        appleEmail: email.isEmpty ? nil : email,
+                        email: email.isEmpty ? nil : email,
                         favoriteTeamId: teamId
                     )
                     profileSaved = true

@@ -26,10 +26,11 @@ def create_bettor(bettor: BettorCreate):
         "apple_name": bettor.apple_name,
     }
     q = """
-        INSERT INTO odd.bettor (apple_sub, apple_email, apple_name)
-        VALUES (:apple_sub, :apple_email, :apple_name)
+        INSERT INTO odd.bettor (apple_sub, apple_email, apple_name, email)
+        VALUES (:apple_sub, :apple_email, :apple_name, :apple_email)
         ON CONFLICT (apple_sub) DO UPDATE
             SET apple_email = COALESCE(EXCLUDED.apple_email, odd.bettor.apple_email),
+                email       = COALESCE(odd.bettor.email, EXCLUDED.email),
                 apple_name  = COALESCE(EXCLUDED.apple_name,  odd.bettor.apple_name),
                 last_login_ts = now()
         RETURNING *, (xmax = 0) AS is_new
@@ -44,10 +45,11 @@ def create_google_bettor(bettor: BettorGoogleCreate):
     claims = verify_google_id_token(bettor.id_token)
     params = {"google_sub": claims["sub"], "google_email": claims.get("email"), "google_name": claims.get("name")}
     q = """
-        INSERT INTO odd.bettor (google_sub, google_email, google_name)
-        VALUES (:google_sub, :google_email, :google_name)
+        INSERT INTO odd.bettor (google_sub, google_email, google_name, email)
+        VALUES (:google_sub, :google_email, :google_name, :google_email)
         ON CONFLICT (google_sub) DO UPDATE
             SET google_email = COALESCE(EXCLUDED.google_email, odd.bettor.google_email),
+                email        = COALESCE(odd.bettor.email, EXCLUDED.email),
                 google_name  = COALESCE(EXCLUDED.google_name,  odd.bettor.google_name),
                 last_login_ts = now()
         RETURNING *, (xmax = 0) AS is_new

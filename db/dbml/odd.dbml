@@ -19,6 +19,7 @@ Table odd.bettor {
   google_sub varchar(100) [unique]
   google_email varchar(300)
   google_name varchar(100)
+  email varchar(300)
   profile_name varchar(100)
   symbol varchar(100)
   color varchar(100)

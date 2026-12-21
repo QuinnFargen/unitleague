@@ -23,13 +23,13 @@ This page describes the rules as the code implements them today. Where the code 
 ## 1. Getting units
 
 - A new bettor gets **100 Ⓝ** in their wallet.
-- Every unit movement is a row in `odd.txn`. Grants and buy-ins are `unit` transactions (type 3).
+- Every unit movement is a row in `odd.txn`. Grants and syndicate start units are `unit` transactions (type 3).
 
 ## 2. Syndicates
 
-1. **Create.** Any bettor can create a syndicate. They become its admin. Settings: name, sport, **type** (H2H, Unit or Survivor, see [Game modes](#6-game-modes)), symbol and colour, public or private (public syndicates can be found and joined by anyone; private ones only with the code), optional password, optional max runners, **start units** (the buy-in) and a `config` (e.g. `max_active_edges`).
+1. **Create.** Any bettor can create a syndicate. They become its admin. Settings: name, sport, **type** (H2H, Unit or Survivor, see [Game modes](#6-game-modes)), symbol and colour, public or private (public syndicates can be found and joined by anyone; private ones only with the code), optional password, optional max runners, **start units** (what each runner begins with) and a `config` (e.g. `max_active_edges`).
 2. **Join.** Others join with the syndicate's join code (and password, if set). Joining fails if the syndicate is full.
-3. **Start.** The admin starts the syndicate. Each active runner pays the start units from their wallet into the syndicate. If any runner's wallet is short, the start is refused and the API lists who is short. Before the start, a runner's balance shows their wallet. Starting also writes the syndicate's **rounds** to `odd.round` (see below).
+3. **Start.** The admin starts the syndicate. Each active runner is given the start units in the syndicate; wallets are not touched. Each runner also needs a paid-for spot: **pro** members are always covered, **free** members spend one of their `prepaid_syndicates` (everyone begins with 1, their free syndicate), and the admin pays $1 for each runner with none left (a placeholder paywall, nothing is charged). Joining costs nothing. Before the start, a runner's balance shows their wallet. Starting also writes the syndicate's **rounds** to `odd.round` (see below).
 4. **Play.** Runners place picks on games in the syndicate's sport. Balances are ranked in the syndicate standings.
 
 ## 3. Picks
@@ -73,7 +73,7 @@ A runner's balance is the sum of their transactions in the syndicate:
 
 | Transaction | Effect on balance |
 |---|---|
-| Unit grant / buy-in | `+ units` (negative for a buy-in out of the wallet) |
+| Unit grant / start units | `+ units` (syndicates started under the old buy-in rule left a negative one in the wallet) |
 | Pick, pending or lost | `− units` |
 | Pick, won | `+ units × price` |
 

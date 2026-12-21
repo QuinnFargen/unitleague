@@ -36,14 +36,17 @@ class SyndicateService {
         return try JSONDecoder().decode(CreateSyndicateResponse.self, from: data).syndicate
     }
 
-    func startSyndicate(syndicateId: Int, bettorId: Int) async throws -> Syndicate {
+    func startSyndicate(syndicateId: Int, bettorId: Int, paidCount: Int) async throws -> Syndicate {
         guard let url = URL(string: "\(APIClient.baseURL)/odd/syndicate/\(syndicateId)/start") else {
             throw URLError(.badURL)
         }
         var request = APIClient.authorizedRequest(url, method: "PATCH")
-        request.httpBody = try JSONSerialization.data(withJSONObject: ["bettor_id": bettorId])
+        request.httpBody = try JSONSerialization.data(withJSONObject: ["bettor_id": bettorId, "paid_count": paidCount])
 
-        let (data, _) = try await APIClient.send(request)
+        let (data, response) = try await APIClient.send(request)
+        if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
+            throw APIError.from(response, data: data)
+        }
 
         struct StartResponse: Codable {
             let syndicate: Syndicate

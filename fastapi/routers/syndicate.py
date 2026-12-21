@@ -49,6 +49,11 @@ def _require_admin(conn, syndicate_id: int, bettor_id: int) -> None:
         raise HTTPException(status_code=403, detail="Only an active admin can edit the syndicate")
 
 
+def needs_payment(membership: str, prepaid_syndicates: int) -> bool:
+    """True when the admin has to pay for this bettor to start a syndicate."""
+    return membership != "pro" and prepaid_syndicates < 1
+
+
 @router.post("/odd/syndicate")
 def create_syndicate(syndicate: SyndicateCreate, current: CurrentBettor):
     require_self(syndicate.bettor_id, current)
@@ -122,6 +127,7 @@ def start_syndicate(syndicate_id: int, body: SyndicateStart, current: CurrentBet
         syndicate = conn.execute(text("""
             SELECT syndicate_id, start_units, is_started, syndicate_type, league_id FROM odd.syndicate
             WHERE syndicate_id = :syndicate_id
+            FOR UPDATE
         """), {"syndicate_id": syndicate_id}).fetchone()
 
         if syndicate is None:
@@ -132,38 +138,30 @@ def start_syndicate(syndicate_id: int, body: SyndicateStart, current: CurrentBet
         start_units = syndicate.start_units or 0
 
         runners = conn.execute(text("""
-            SELECT runner_id, bettor_id FROM odd.runner
-            WHERE syndicate_id = :syndicate_id AND active = true
+            SELECT r.runner_id, r.bettor_id, b.membership, b.prepaid_syndicates
+            FROM odd.runner r
+            JOIN odd.bettor b ON b.bettor_id = r.bettor_id
+            WHERE r.syndicate_id = :syndicate_id AND r.active = true
+            ORDER BY b.bettor_id
+            FOR UPDATE OF b
         """), {"syndicate_id": syndicate_id}).fetchall()
 
-        if start_units > 0:
-            shortfall = []
-            for runner in runners:
-                balance = conn.execute(text("""
-                    SELECT COALESCE(SUM(unit), 0) AS balance FROM odd.txn
-                    WHERE bettor_id = :bettor_id AND syndicate_id = 0 AND canceled = false
-                """), {"bettor_id": runner.bettor_id}).scalar()
-                if balance < start_units:
-                    shortfall.append({"bettor_id": runner.bettor_id, "balance": balance})
-            if shortfall:
-                raise HTTPException(status_code=402, detail={"message": "Insufficient balance", "runners": shortfall})
+        # shortcut: paid_count is trusted from the client, verify a real receipt before charging money
+        owed = sum(needs_payment(r.membership, r.prepaid_syndicates) for r in runners)
+        if body.paid_count != owed:
+            raise HTTPException(status_code=402, detail=f"{owed} runner(s) need to be paid for, but {body.paid_count} were")
+
+        conn.execute(text("""
+            UPDATE odd.bettor SET prepaid_syndicates = prepaid_syndicates - 1
+            WHERE bettor_id = ANY(:bettor_ids) AND membership <> 'pro' AND prepaid_syndicates > 0
+        """), {"bettor_ids": [r.bettor_id for r in runners]})
 
         conn.execute(text("""
             UPDATE odd.syndicate SET is_started = true WHERE syndicate_id = :syndicate_id
         """), {"syndicate_id": syndicate_id})
 
-        txn_pairs = []
+        txns = []
         for runner in runners:
-            debit = conn.execute(text("""
-                INSERT INTO odd.txn (bettor_id, syndicate_id, unit, price, txn_type_id, description)
-                VALUES (:bettor_id, 0, :unit, 1.0, 3, :description)
-                RETURNING *
-            """), {
-                "bettor_id":   runner.bettor_id,
-                "unit":        -start_units,
-                "description": f"syndicate buy-in {syndicate_id}",
-            }).fetchone()
-
             credit = conn.execute(text("""
                 INSERT INTO odd.txn (bettor_id, syndicate_id, unit, price, txn_type_id, description)
                 VALUES (:bettor_id, :syndicate_id, :unit, 1.0, 3, :description)
@@ -175,7 +173,7 @@ def start_syndicate(syndicate_id: int, body: SyndicateStart, current: CurrentBet
                 "description":  "syndicate start units",
             }).fetchone()
 
-            txn_pairs.append({"debit": dict(debit._mapping), "credit": dict(credit._mapping)})
+            txns.append(dict(credit._mapping))
 
         season_end = conn.execute(text(SEASON_END_SQL), {"league_id": syndicate.league_id}).scalar()
         round_weeks = weeks(date.today(), season_end) if season_end else []
@@ -207,7 +205,7 @@ def start_syndicate(syndicate_id: int, body: SyndicateStart, current: CurrentBet
             SELECT * FROM odd.syndicate WHERE syndicate_id = :syndicate_id
         """), {"syndicate_id": syndicate_id}).fetchone()
 
-    return {"syndicate": dict(syndicate_row._mapping), "txns": txn_pairs, "rounds": len(round_rows)}
+    return {"syndicate": dict(syndicate_row._mapping), "txns": txns, "rounds": len(round_rows)}
 
 @router.patch("/odd/syndicate/{syndicate_id}")
 def update_syndicate(syndicate_id: int, body: SyndicateUpdate, current: CurrentBettor):

@@ -19,10 +19,8 @@ struct ViewSyndicate: View {
     @State private var fetchError: String?
     @State private var showingEdit = false
     @State private var capsulesExpanded = false
-    @State private var showingStartConfirm = false
+    @State private var showingStart = false
     @State private var showingRules = false
-    @State private var isStarting = false
-    @State private var startError: String?
     @State private var isJoiningPublic = false
     @State private var joinPublicError: String?
     @State private var selectedRunner: Runner?
@@ -184,33 +182,12 @@ struct ViewSyndicate: View {
         .sheet(isPresented: $showingRules) {
             SheetSyndicateRules(syndicate: $syndicate, isAdmin: isAdmin)
         }
+        .sheet(isPresented: $showingStart, onDismiss: { Task { await load() } }) {
+            SheetSyndicateStart(syndicate: $syndicate)
+        }
         .sheet(item: $selectedRunner, onDismiss: { Task { await load() } }) { runner in
             SheetRunner(runner: runner)
         }
-        .confirmationDialog(
-            "Start the league?",
-            isPresented: $showingStartConfirm,
-            titleVisibility: .visible
-        ) {
-            Button("Start League", role: .destructive) {
-                Task { await startLeague() }
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            let units = syndicate.startUnits ?? 0
-            Text("This will lock in all \(runners.count) members and deduct \(units) units each.")
-        }
-    }
-
-    private func startLeague() async {
-        isStarting = true
-        startError = nil
-        do {
-            syndicate = try await SyndicateService().startSyndicate(syndicateId: syndicate.syndicateId, bettorId: bettorId)
-        } catch {
-            startError = error.localizedDescription
-        }
-        isStarting = false
     }
 
     private func joinLeague() async {
@@ -247,28 +224,17 @@ struct ViewSyndicate: View {
             }
 
             if isAdmin && !syndicate.isStarted {
-                if let err = startError {
-                    Text(err)
-                        .font(.caption)
-                        .foregroundStyle(.red)
-                }
                 Button {
-                    showingStartConfirm = true
+                    showingStart = true
                 } label: {
-                    HStack(spacing: 6) {
-                        if isStarting {
-                            ProgressView().scaleEffect(0.7)
-                        }
-                        Text("Start League")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(theme.accent)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 10)
-                    .background(theme.accent.opacity(0.12))
-                    .clipShape(Capsule())
+                    Text("Start League")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(theme.accent)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background(theme.accent.opacity(0.12))
+                        .clipShape(Capsule())
                 }
-                .disabled(isStarting)
             }
 
             if canJoinPublic {
@@ -379,6 +345,7 @@ private struct RunnerRow: View {
     private func badge(_ text: String, prominent: Bool) -> some View {
         Text(text)
             .font(.caption2.weight(.semibold))
+            .fixedSize()
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .foregroundStyle(prominent ? theme.accent : .secondary)
@@ -400,12 +367,18 @@ private struct RunnerRow: View {
             HStack(spacing: 6) {
                 Text(runner.profileName ?? "Unknown")
                     .font(.body).fontWeight(isCurrentUser ? .semibold : .regular)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
                     .foregroundStyle(theme.primaryText(colorScheme))
 
                 if runner.role == "admin" {
                     badge("admin", prominent: true)
                 }
+                if runner.isPro {
+                    badge("degen", prominent: true)
+                }
             }
+            .layoutPriority(1)
 
             Spacer()
 
@@ -415,6 +388,7 @@ private struct RunnerRow: View {
             }
             .font(.subheadline)
             .foregroundStyle(theme.primaryText(colorScheme))
+            .fixedSize()
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)

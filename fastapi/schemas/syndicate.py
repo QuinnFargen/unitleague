@@ -22,6 +22,7 @@ class RunnerCreate(BaseModel):
 
 class SyndicateStart(BaseModel):
     bettor_id: int
+    paid_count: int = 0  # runners the admin is paying for
 
 class SyndicateUpdate(BaseModel):
     name: Optional[str] = None

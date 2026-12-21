@@ -15,6 +15,8 @@ select
     r.profile_name,
     r.symbol,
     r.color,
+    b.membership,
+    b.prepaid_syndicates,
 
     coalesce(sum(
         case
@@ -33,6 +35,7 @@ select
     ), 0) as balance_enhanced
 
 from {{ source('odd', 'runner') }} r
+left join {{ source('odd', 'bettor') }} b on b.bettor_id = r.bettor_id
 left join {{ source('odd', 'syndicate') }} s on s.syndicate_id = r.syndicate_id
 left join {{ ref('mart_txn') }} t
     on  t.bettor_id    = r.bettor_id
@@ -48,4 +51,6 @@ group by
     r.active,
     r.profile_name,
     r.symbol,
-    r.color
+    r.color,
+    b.membership,
+    b.prepaid_syndicates

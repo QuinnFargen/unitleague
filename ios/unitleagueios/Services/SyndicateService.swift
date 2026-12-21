@@ -14,6 +14,16 @@ class SyndicateService {
         return try JSONDecoder().decode([Syndicate].self, from: data)
     }
 
+    /// Every league, in id order, with its newest Open.
+    func fetchLeagueOpens() async throws -> [LeagueOpen] {
+        async let leagues = LeagueService().fetchLeagues()
+        async let opens = fetchSyndicate(isOpen: true)
+        let (allLeagues, allOpens) = try await (leagues, opens)
+        return allLeagues.sorted { $0.id < $1.id }.map { league in
+            LeagueOpen(league: league, syndicate: allOpens.first { $0.syndicateId == league.openSyndicateId })
+        }
+    }
+
     func createSyndicate(bettorId: Int, name: String, description: String? = nil, isPublic: Bool = false, password: String? = nil, symbol: String? = nil, color: String? = nil, syndicateType: String? = nil, leagueId: Int) async throws -> Syndicate {
         guard let url = URL(string: "\(APIClient.baseURL)/odd/syndicate") else {
             throw URLError(.badURL)

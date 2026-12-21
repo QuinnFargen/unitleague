@@ -375,20 +375,36 @@ Reusable views used across the app's tab structure. Each file ends with a `#Prev
 
 ---
 
+## CardOpens
+
+**Purpose:** "Opens" title over one capsule per league (symbol, abbreviation, year), green while its Open is on and red otherwise, outlined when it's the active syndicate. The parent wraps each capsule in its own link or button.
+
+**Models:** `LeagueOpen`, `Syndicate`
+
+**Data source:** Passed in by parent (`SyndicateService.fetchLeagueOpens()`) — no network calls.
+
+**Used in:**
+- `TabSyndicateView` (opens `ViewSyndicate`)
+- `SheetSyndicateSelector` (picks a joined Open)
+
+**Sub-components:** None
+
+---
+
 ## SheetSyndicateSelector
 
-**Purpose:** Syndicate picker modal — lists the user's syndicates, sets the active syndicate in `@AppStorage`.
+**Purpose:** Syndicate picker modal — Opens capsules on top (only joined ones can be picked), then the user's other syndicates. Sets the active syndicate in `@AppStorage`.
 
 **Models:** `Syndicate`
 
-**Data source:** `SyndicateService.fetchSyndicate(bettorId:)` on `.task`. Skips fetch when `bettorId == 0`.
+**Data source:** `SyndicateService.fetchSyndicate(bettorId:)` and `fetchLeagueOpens()` on `.task`. Skips fetch when `bettorId == 0`.
 
 **Used in:**
 - `SharedToolbar` (active syndicate selector)
 - `SheetConfirmBet` (syndicate selection before placing)
 - `SheetConfirmParlay` (syndicate selection before placing)
 
-**Sub-components:** None
+**Sub-components:** `CardOpens`
 
 **Environment:** `AppTheme`
 

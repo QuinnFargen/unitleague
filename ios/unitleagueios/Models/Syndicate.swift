@@ -21,10 +21,11 @@ struct Syndicate: Codable, Identifiable {
     let isOpen: Bool
     /// Season over; an Open can no longer be joined.
     let isCompleted: Bool
-    /// Position in the bettor's Syndicate tab (from their runner row); nil means hidden.
+    /// Position in the bettor's Syndicate tab (from their runner row); nil means hidden, except for Opens.
     var sortOrder: Int?
 
-    var isHidden: Bool { sortOrder == nil }
+    /// Opens sit in their own section and can't be hidden.
+    var isHidden: Bool { sortOrder == nil && !isOpen }
 
     enum CodingKeys: String, CodingKey {
         case syndicateId = "syndicate_id"
@@ -96,6 +97,13 @@ struct Syndicate: Codable, Identifiable {
         isCompleted = try c.decodeIfPresent(Bool.self, forKey: .isCompleted) ?? false
         sortOrder = try c.decodeIfPresent(Int.self, forKey: .sortOrder)
     }
+}
+
+/// A league and its newest Open, if it has had one.
+struct LeagueOpen: Identifiable {
+    var id: Int { league.id }
+    let league: League
+    let syndicate: Syndicate?
 }
 
 // MARK: - Memberwise init (custom Decodable above suppresses the synthesized one)

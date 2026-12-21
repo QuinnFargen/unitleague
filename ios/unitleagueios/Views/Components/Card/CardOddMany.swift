@@ -33,7 +33,7 @@ struct CardOddMany: View {
                            price: oddMany.price, points: oddMany.points,
                            awayAbbr: oddMany.awayAbbr, homeAbbr: oddMany.homeAbbr,
                            gameTime: oddMany.gameTime, gameDate: oddMany.gameDt,
-                           team: oddMany.teamAbbr)
+                           team: oddMany.teamAbbr, leagueId: oddMany.leagueId)
     }
 
     private var filteredOdds: [OddMany] {

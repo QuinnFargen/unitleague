@@ -194,7 +194,7 @@ struct CardGameOdds: View {
                         onBetSelected(SelectedBet(betHash: h, type: "ML", side: "Away", price: p, points: nil,
                                                   awayAbbr: odd.awayAbbr, homeAbbr: odd.homeAbbr,
                                                   gameTime: odd.gameTime, gameDate: odd.gameDt,
-                                                  homeTeamId: odd.homeTeamId, awayTeamId: odd.awayTeamId))
+                                                  homeTeamId: odd.homeTeamId, awayTeamId: odd.awayTeamId, leagueId: odd.leagueId))
                     }
                     if sprAwayLost, let marginText = odd.margin.map(OddsFormatting.formatPoints) {
                         completedValueText(marginText)
@@ -206,7 +206,7 @@ struct CardGameOdds: View {
                             onBetSelected(SelectedBet(betHash: h, type: "SPR", side: "Away", price: p, points: odd.sprAwayPoints,
                                                       awayAbbr: odd.awayAbbr, homeAbbr: odd.homeAbbr,
                                                       gameTime: odd.gameTime, gameDate: odd.gameDt,
-                                                      homeTeamId: odd.homeTeamId, awayTeamId: odd.awayTeamId))
+                                                      homeTeamId: odd.homeTeamId, awayTeamId: odd.awayTeamId, leagueId: odd.leagueId))
                         }
                     }
                     if awayOUWon == false, let totalText = odd.total.map(OddsFormatting.formatPoints) {
@@ -225,7 +225,7 @@ struct CardGameOdds: View {
                             onBetSelected(SelectedBet(betHash: h, type: "O/U", side: awayIsFav ? "Under" : "Over",
                                                       price: p, points: pts, awayAbbr: odd.awayAbbr,
                                                       homeAbbr: odd.homeAbbr, gameTime: odd.gameTime, gameDate: odd.gameDt,
-                                                      homeTeamId: odd.homeTeamId, awayTeamId: odd.awayTeamId))
+                                                      homeTeamId: odd.homeTeamId, awayTeamId: odd.awayTeamId, leagueId: odd.leagueId))
                         }
                     }
                 }
@@ -241,7 +241,7 @@ struct CardGameOdds: View {
                         onBetSelected(SelectedBet(betHash: h, type: "ML", side: "Home", price: p, points: nil,
                                                   awayAbbr: odd.awayAbbr, homeAbbr: odd.homeAbbr,
                                                   gameTime: odd.gameTime, gameDate: odd.gameDt,
-                                                  homeTeamId: odd.homeTeamId, awayTeamId: odd.awayTeamId))
+                                                  homeTeamId: odd.homeTeamId, awayTeamId: odd.awayTeamId, leagueId: odd.leagueId))
                     }
                     if sprHomeLost, let marginText = odd.margin.map(OddsFormatting.formatPoints) {
                         completedValueText(marginText)
@@ -253,7 +253,7 @@ struct CardGameOdds: View {
                             onBetSelected(SelectedBet(betHash: h, type: "SPR", side: "Home", price: p, points: odd.sprHomePoints,
                                                       awayAbbr: odd.awayAbbr, homeAbbr: odd.homeAbbr,
                                                       gameTime: odd.gameTime, gameDate: odd.gameDt,
-                                                      homeTeamId: odd.homeTeamId, awayTeamId: odd.awayTeamId))
+                                                      homeTeamId: odd.homeTeamId, awayTeamId: odd.awayTeamId, leagueId: odd.leagueId))
                         }
                     }
                     if homeOUWon == false, let totalText = odd.total.map(OddsFormatting.formatPoints) {
@@ -272,7 +272,7 @@ struct CardGameOdds: View {
                             onBetSelected(SelectedBet(betHash: h, type: "O/U", side: awayIsFav ? "Over" : "Under",
                                                       price: p, points: pts, awayAbbr: odd.awayAbbr,
                                                       homeAbbr: odd.homeAbbr, gameTime: odd.gameTime, gameDate: odd.gameDt,
-                                                      homeTeamId: odd.homeTeamId, awayTeamId: odd.awayTeamId))
+                                                      homeTeamId: odd.homeTeamId, awayTeamId: odd.awayTeamId, leagueId: odd.leagueId))
                         }
                     }
                 }

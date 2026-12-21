@@ -84,6 +84,12 @@ struct SheetConfirmParlay: View {
         return "\(Int((1.0 / combinedOdds * 100.0).rounded()))%"
     }
 
+    private var blockReason: String? {
+        BetGuard.blockReason(legs: selectedLegs.map { ($0.gameTime, $0.leagueId) }, syndicate: syndicate)
+    }
+
+    private var canSubmit: Bool { selectedLegs.count >= 2 && blockReason == nil }
+
     private func wagerLabel(_ units: Double) -> String {
         units == 0.5 ? "½" : String(format: "%.4g", units)
     }
@@ -287,16 +293,16 @@ struct SheetConfirmParlay: View {
                         } label: {
                             HStack(spacing: 6) {
                                 Image(systemName: "lock.fill")
-                                Text("Submit Parlay")
+                                Text(blockReason ?? "Submit Parlay")
                             }
                             .font(.body.weight(.semibold))
-                            .foregroundStyle(selectedLegs.count >= 2 ? theme.accent : theme.accent.opacity(0.4))
+                            .foregroundStyle(canSubmit ? theme.accent : theme.accent.opacity(0.4))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
-                            .background(theme.accent.opacity(selectedLegs.count >= 2 ? 0.12 : 0.06))
+                            .background(theme.accent.opacity(canSubmit ? 0.12 : 0.06))
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
-                        .disabled(selectedLegs.count < 2)
+                        .disabled(!canSubmit)
 
                         // Bookmark Parlay
                         Button {
@@ -306,7 +312,8 @@ struct SheetConfirmParlay: View {
                                     price: leg.price, points: leg.points, units: wagerUnits,
                                     awayAbbr: leg.awayAbbr, homeAbbr: leg.homeAbbr,
                                     gameTime: leg.gameTime, gameDate: leg.gameDate,
-                                    bettorId: bettorId, syndicateId: localSyndicateId
+                                    bettorId: bettorId, syndicateId: localSyndicateId,
+                                    homeTeamId: leg.homeTeamId, awayTeamId: leg.awayTeamId, leagueId: leg.leagueId
                                 )
                             }
                             betStore.bookmarkParlay(parlayLegs)

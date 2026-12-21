@@ -307,14 +307,19 @@ struct DateNavigationHeader: View {
     }()
 
     private func step(_ direction: Int) -> Date {
+        Self.step(from: selectedDate, direction: direction, validDates: validDates)
+    }
+
+    /// Next/prior date: the nearest valid date when `validDates` is set, else a plain calendar day.
+    static func step(from date: Date, direction: Int, validDates: Set<Date>?) -> Date {
         guard let validDates, !validDates.isEmpty else {
-            return Calendar.current.date(byAdding: .day, value: direction, to: selectedDate) ?? selectedDate
+            return Calendar.current.date(byAdding: .day, value: direction, to: date) ?? date
         }
         let sortedDates = validDates.sorted()
         if direction > 0 {
-            return sortedDates.first(where: { $0 > selectedDate }) ?? selectedDate
+            return sortedDates.first(where: { $0 > date }) ?? date
         } else {
-            return sortedDates.last(where: { $0 < selectedDate }) ?? selectedDate
+            return sortedDates.last(where: { $0 < date }) ?? date
         }
     }
 

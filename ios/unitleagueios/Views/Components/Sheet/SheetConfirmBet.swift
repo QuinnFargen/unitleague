@@ -75,6 +75,10 @@ struct SheetConfirmBet: View {
         return "\(Int((1.0 / effectivePrice * 100.0).rounded()))%"
     }
 
+    private var blockReason: String? {
+        BetGuard.blockReason(legs: [(bet.gameTime, bet.leagueId)], syndicate: syndicate)
+    }
+
     private func wagerLabel(_ units: Double) -> String {
         units == 0.5 ? "½" : String(format: "%.4g", units)
     }
@@ -244,15 +248,16 @@ struct SheetConfirmBet: View {
                         } label: {
                             HStack(spacing: 6) {
                                 Image(systemName: "lock.fill")
-                                Text("Submit Bet")
+                                Text(blockReason ?? "Submit Bet")
                             }
                             .font(.body.weight(.semibold))
-                            .foregroundStyle(theme.accent)
+                            .foregroundStyle(blockReason == nil ? theme.accent : theme.accent.opacity(0.4))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
-                            .background(theme.accent.opacity(0.12))
+                            .background(theme.accent.opacity(blockReason == nil ? 0.12 : 0.06))
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
+                        .disabled(blockReason != nil)
 
                         // Bookmark
                         Button {

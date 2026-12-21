@@ -25,6 +25,9 @@ struct TabPicksView: View {
     @State private var errorMessage: String?
     @State private var selectedBet: SelectedBet?
     @State private var juiceTeamLevels: [Int: Int] = [:]
+    /// League of the selected syndicate; while set, the league filter can't change.
+    @State private var lockedLeagueId: Int? = nil
+    @State private var gameDates: [LeagueGameDate] = []
 
     @State private var txnRecords: [Txn] = []
     @State private var syndicates: [Int: Syndicate] = [:]
@@ -82,6 +85,7 @@ struct TabPicksView: View {
     private let txnService = TxnService()
     private let syndicateService = SyndicateService()
     private let runnerService = RunnerService()
+    private let gameDateService = LeagueGameDateService()
 
     private let leagues: [(label: String, id: Int)] = [
         ("NBA", 1), ("NFL", 2), ("NHL", 3),
@@ -117,6 +121,11 @@ struct TabPicksView: View {
     }
 
     private var dateKey: String { dateFormatter.string(from: selectedDate) }
+    /// Game dates of the selected league; nil (plain day stepping) when no league is picked.
+    private var validDateSet: Set<Date>? {
+        guard selectedLeagueId != nil, !gameDates.isEmpty else { return nil }
+        return Set(gameDates.compactMap { dateFormatter.date(from: $0.gameDt) })
+    }
     private var fetchKey: String { "\(dateKey)-\(selectedLeagueId ?? 0)" }
     private var leaguesWithOdds: Set<Int> { Set(allOdds.map(\.leagueId)) }
     private var leaguesWithGames: Set<Int> { Set(allGames.map(\.leagueId)) }
@@ -198,6 +207,7 @@ struct TabPicksView: View {
     }
 
     private func tapLeague(_ id: Int) {
+        guard lockedLeagueId == nil else { return }
         withAnimation(.easeInOut(duration: 0.2)) {
             selectedLeagueId = (selectedLeagueId == id) ? nil : id
             selectedTeamId = nil
@@ -455,7 +465,7 @@ struct TabPicksView: View {
                 theme.appBackground(colorScheme).ignoresSafeArea()
 
                 VStack(spacing: 0) {
-                    DateNavigationHeader(selectedDate: $selectedDate)
+                    DateNavigationHeader(selectedDate: $selectedDate, validDates: validDateSet)
 
                     // League filter — collapses to the picked league, then Conf → Div capsules
                     ScrollView(.horizontal, showsIndicators: false) {
@@ -576,11 +586,7 @@ struct TabPicksView: View {
                             let horizontal = value.translation.width
                             let vertical = abs(value.translation.height)
                             guard abs(horizontal) > vertical else { return }
-                            if horizontal < 0 {
-                                selectedDate = Calendar.current.date(byAdding: .day, value: 1, to: selectedDate) ?? selectedDate
-                            } else {
-                                selectedDate = Calendar.current.date(byAdding: .day, value: -1, to: selectedDate) ?? selectedDate
-                            }
+                            selectedDate = DateNavigationHeader.step(from: selectedDate, direction: horizontal < 0 ? 1 : -1, validDates: validDateSet)
                         }
                 )
             }
@@ -589,6 +595,8 @@ struct TabPicksView: View {
         .task(id: fetchKey) { await fetchContent() }
         .task(id: dateKey) { await fetchAllContent() }
         .task(id: selectedSyndicateId) { await loadJuiceTeams() }
+        .task(id: selectedSyndicateId) { await loadSyndicateLeague() }
+        .task(id: selectedLeagueId) { await loadGameDates() }
         .task(id: bettorId) { await fetchActiveBetsData() }
         .task(id: bettorId) { await loadRunners() }
         .task(id: bettorId) { await loadHistoryData() }
@@ -1059,6 +1067,39 @@ struct TabPicksView: View {
         async let fetchedOdds = oddsService.fetchOddBest(gameDt: dateKey, leagueId: nil)
         allGames = (try? await fetchedGames) ?? []
         allOdds = (try? await fetchedOdds) ?? []
+    }
+
+    /// League-bound syndicates lock the Picks league filter; Solo Loser / unbound shows every league.
+    private func loadSyndicateLeague() async {
+        let leagueId = selectedSyndicateId == 0 ? nil
+            : (try? await syndicateService.fetchSyndicate(syndicateId: selectedSyndicateId, bettorId: nil))?.first?.leagueId
+        lockedLeagueId = leagueId
+        guard selectedLeagueId != leagueId else { return }
+        withAnimation(.easeInOut(duration: 0.2)) {
+            selectedLeagueId = leagueId
+            selectedTeamId = nil
+            selectedConf = nil
+            selectedDiv = nil
+        }
+    }
+
+    private func loadGameDates() async {
+        guard let leagueId = selectedLeagueId else { gameDates = []; return }
+        gameDates = GameDatesCache.load(leagueId: leagueId)
+        jumpToGameDate()
+        if let fresh = try? await gameDateService.fetchGameDates(leagueId: leagueId) {
+            gameDates = GameDatesCache.merge(fresh, leagueId: leagueId)
+            jumpToGameDate()
+        }
+    }
+
+    /// If the selected day has no games for the league, move to the next game date from today (else the last one).
+    private func jumpToGameDate() {
+        let days = gameDates.map(\.gameDt)
+        guard !days.isEmpty, !days.contains(dateKey) else { return }
+        let today = dateFormatter.string(from: .now)
+        let target = days.sorted().first(where: { $0 >= today }) ?? days.max()!
+        if let date = dateFormatter.date(from: target) { selectedDate = date }
     }
 
     private func fetchTeams(leagueId: Int) async {

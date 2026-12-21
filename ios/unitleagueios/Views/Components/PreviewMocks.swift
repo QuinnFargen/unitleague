@@ -107,14 +107,19 @@ enum Mock {
     static let runnerAdmin = Runner(
         runnerId: 1, bettorId: 42, syndicateId: 1, role: "admin",
         active: true, balance: 250, profileName: "SharpQuinn",
-        symbol: "person.fill", color: "Green"
+        symbol: "person.fill", color: "Green", membership: "pro", prepaidSyndicates: 1
     )
     static let runnerMember = Runner(
         runnerId: 2, bettorId: 77, syndicateId: 1, role: "member",
         active: true, balance: 180, profileName: "BetBot99",
-        symbol: "bolt.fill", color: "Blue"
+        symbol: "bolt.fill", color: "Blue", membership: "free", prepaidSyndicates: 1
     )
-    static var runners: [Runner] { [runnerAdmin, runnerMember] }
+    static let runnerUnpaid = Runner(
+        runnerId: 3, bettorId: 78, syndicateId: 1, role: "member",
+        active: true, balance: 95, profileName: "LineBuster",
+        symbol: "flame.fill", color: "Red", membership: "free", prepaidSyndicates: 0
+    )
+    static var runners: [Runner] { [runnerAdmin, runnerMember, runnerUnpaid] }
 
     // MARK: SelectedBet
 

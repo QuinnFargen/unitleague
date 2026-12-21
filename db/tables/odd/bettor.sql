@@ -12,5 +12,7 @@ create table IF NOT EXISTS odd.bettor(
   profile_name        varchar(100),
   symbol              varchar(100),
   color               varchar(100),
-  favorite_team_id    int references ball.team(team_id)
+  favorite_team_id    int references ball.team(team_id),
+  membership          varchar(20) not null default 'free' check (membership in ('free', 'pro')),
+  prepaid_syndicates  int not null default 1 check (prepaid_syndicates >= 0)  -- syndicates left to start; the first is free, 'pro' never spends it
 );

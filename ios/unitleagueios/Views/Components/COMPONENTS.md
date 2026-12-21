@@ -87,7 +87,7 @@ Reusable views used across the app's tab structure. Each file ends with a `#Prev
 **Used in:**
 - `TabSyndicateView` (NavigationLink destination from syndicate list)
 
-**Sub-components:** `RunnerRow` (private), `SheetSyndicateEdit`
+**Sub-components:** `RunnerRow` (private), `SheetSyndicateEdit`, `SheetSyndicateStart`
 
 **Environment:** `AppTheme`, `@AppStorage("bettorId")`, `@AppStorage("selectedSyndicateId")`, `@AppStorage("leagueSymbol")`, `@AppStorage("leagueColorName")`, `@AppStorage("leagueRank")`
 
@@ -141,6 +141,23 @@ Reusable views used across the app's tab structure. Each file ends with a `#Prev
 **Sub-components:** None
 
 **Environment:** `AppTheme`
+
+---
+
+## SheetSyndicateStart
+
+**Purpose:** Admin's start-league sheet: which runners are covered (pro, free or pre-paid), which need paying for, a placeholder $1-per-runner paywall, and the start button.
+
+**Models:** `Syndicate`, `Runner`
+
+**Data source:** `RunnerService.fetchRunner(syndicateId:)` on `.task`; `SyndicateService.startSyndicate(...)` on submit.
+
+**Used in:**
+- `ViewSyndicate` (Start League button)
+
+**Sub-components:** None
+
+**Environment:** `AppTheme`, `@AppStorage("bettorId")`
 
 ---
 
@@ -462,7 +479,8 @@ All preview mock data lives in `PreviewMocks.swift` inside a `#if DEBUG` block. 
 | `Mock.syndicates` | `[Syndicate]` | All three syndicates |
 | `Mock.runnerAdmin` | `Runner` | bettorId 42, 250 balance, admin role |
 | `Mock.runnerMember` | `Runner` | bettorId 77, 180 balance, member role |
-| `Mock.runners` | `[Runner]` | Both runners |
+| `Mock.runnerUnpaid` | `Runner` | bettorId 78, no pre-paid syndicates left |
+| `Mock.runners` | `[Runner]` | All three runners |
 | `Mock.selectedBetML` | `SelectedBet` | BOS @ LAL, ML, Away, 2.10 |
 | `Mock.selectedBetSPR` | `SelectedBet` | BOS @ LAL, SPR, Away +5.5, 1.91 |
 | `Mock.selectedBetOU` | `SelectedBet` | BOS @ LAL, O/U, Over 224.5, 1.91 |

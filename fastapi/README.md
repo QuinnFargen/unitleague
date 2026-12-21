@@ -101,7 +101,7 @@ All query params are optional filters.
 | POST | `/odd/syndicate` | `bettor_id`, `name`, `league_id`, `description?`, `is_public?`, `password?`, `max_runner?`, `start_units?`, `config?`, `syndicate_type?`, `symbol?`, `color?` | Create a syndicate; the creator is added as admin runner |
 | POST | `/odd/syndicate/join/{code}` | `bettor_id`, `password?` | Join by code; checks password and capacity |
 | PATCH | `/odd/syndicate/{syndicate_id}` | `name?`, `description?`, `symbol?`, `color?`, `config?`, `max_runner?`, `start_units?` | Update a syndicate (admin only) |
-| PATCH | `/odd/syndicate/{syndicate_id}/start` | `bettor_id` | Start the syndicate (admin only): moves `start_units` from each runner's wallet into the syndicate; 402 with the short runners if any can't cover it |
+| PATCH | `/odd/syndicate/{syndicate_id}/start` | `bettor_id`, `paid_count?` | Start the syndicate (admin only): gives each runner `start_units` and spends one `prepaid_syndicates` per free runner; 402 unless `paid_count` equals the number of free runners with none left |
 | PUT | `/odd/runner/order` | `bettor_id`, `syndicate_ids` | Set the order of the bettor's syndicate tabs; omitted ones are hidden |
 | PATCH | `/odd/runner/{runner_id}` | `profile_name?`, `symbol?`, `color?` | Update a runner's profile in one syndicate |
 | POST | `/odd/txn` | `bettor_id`, `syndicate_id`, `bet_hash`, `unit`, `price`, `game_dt?`, `unit_enhanced?`, `price_enhanced?` | Place a straight bet |

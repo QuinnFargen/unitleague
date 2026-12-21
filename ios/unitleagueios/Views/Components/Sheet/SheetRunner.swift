@@ -170,7 +170,7 @@ struct SheetRunner: View {
     }
 
     /// Falls back to the leagues actually being bet on when the syndicate has no `league_id`
-    /// (e.g. Solo Loser or older syndicates), so the week list can still resolve instead of
+    /// (older syndicates), so the week list can still resolve instead of
     /// silently staying empty.
     private func resolvedLeagueIds() -> [Int]? {
         if let id = syndicates.first(where: { $0.syndicateId == runner.syndicateId })?.leagueId {

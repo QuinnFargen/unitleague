@@ -32,6 +32,8 @@ SEASON_END_SQL = """
     WHERE l.league_id = :league_id
 """
 
+OPEN_UNITS = 100  # what a runner starts an Open with when it sets no start_units
+
 # New syndicates land at the bottom of the bettor's Syndicate tab.
 NEXT_SORT_ORDER_SQL = """
     coalesce((SELECT max(sort_order) FROM odd.runner
@@ -47,6 +49,31 @@ def _require_admin(conn, syndicate_id: int, bettor_id: int) -> None:
     """), {"bettor_id": bettor_id, "syndicate_id": syndicate_id}).fetchone()
     if admin is None:
         raise HTTPException(status_code=403, detail="Only an active admin can edit the syndicate")
+
+
+def _grant_units(conn, bettor_id: int, syndicate_id: int, unit: int, description: str) -> dict:
+    row = conn.execute(text("""
+        INSERT INTO odd.txn (bettor_id, syndicate_id, unit, price, txn_type_id, description)
+        VALUES (:bettor_id, :syndicate_id, :unit, 1.0, 3, :description)
+        RETURNING *
+    """), {"bettor_id": bettor_id, "syndicate_id": syndicate_id, "unit": unit, "description": description}).fetchone()
+    return dict(row._mapping)
+
+
+def _enter_open(conn, bettor_id: int, syndicate) -> None:
+    """Log the Open's season on the bettor and grant their units. Anyone may join for now; the paywall goes here."""
+    if syndicate.is_completed:
+        raise HTTPException(status_code=409, detail="This Open is over")
+    # The row lock plus the NOT ANY check means a double tap can't enter (or be granted units) twice.
+    entered = conn.execute(text("""
+        UPDATE odd.bettor SET open_season_ids = array_append(open_season_ids, :season_id)
+        WHERE bettor_id = :bettor_id AND NOT (:season_id = ANY(open_season_ids))
+        RETURNING bettor_id
+    """), {"bettor_id": bettor_id, "season_id": syndicate.league_id * 100000 + syndicate.yr}).fetchone()
+    if entered is None:
+        raise HTTPException(status_code=409, detail="Bettor has already joined this Open")
+    units = OPEN_UNITS if syndicate.start_units is None else syndicate.start_units
+    _grant_units(conn, bettor_id, syndicate.syndicate_id, units, "open start units")
 
 
 def needs_payment(membership: str, prepaid_syndicates: int) -> bool:
@@ -77,7 +104,8 @@ def join_syndicate(code: str, body: RunnerCreate, current: CurrentBettor):
     require_self(body.bettor_id, current)
     with engine.begin() as conn:
         syndicate = conn.execute(text("""
-            SELECT syndicate_id, password, max_runner FROM odd.syndicate
+            SELECT syndicate_id, password, max_runner, start_units, league_id, yr, is_open, is_completed
+            FROM odd.syndicate
             WHERE code = :code
         """), {"code": code}).fetchone()
 
@@ -102,6 +130,9 @@ def join_syndicate(code: str, body: RunnerCreate, current: CurrentBettor):
             """), {"syndicate_id": syndicate.syndicate_id}).scalar()
             if count >= syndicate.max_runner:
                 raise HTTPException(status_code=409, detail="Syndicate is full")
+
+        if syndicate.is_open:
+            _enter_open(conn, body.bettor_id, syndicate)
 
         runner_row = conn.execute(text(f"""
             INSERT INTO odd.runner (bettor_id, syndicate_id, role, sort_order)
@@ -160,20 +191,10 @@ def start_syndicate(syndicate_id: int, body: SyndicateStart, current: CurrentBet
             UPDATE odd.syndicate SET is_started = true WHERE syndicate_id = :syndicate_id
         """), {"syndicate_id": syndicate_id})
 
-        txns = []
-        for runner in runners:
-            credit = conn.execute(text("""
-                INSERT INTO odd.txn (bettor_id, syndicate_id, unit, price, txn_type_id, description)
-                VALUES (:bettor_id, :syndicate_id, :unit, 1.0, 3, :description)
-                RETURNING *
-            """), {
-                "bettor_id":    runner.bettor_id,
-                "syndicate_id": syndicate_id,
-                "unit":         start_units,
-                "description":  "syndicate start units",
-            }).fetchone()
-
-            txns.append(dict(credit._mapping))
+        txns = [
+            _grant_units(conn, runner.bettor_id, syndicate_id, start_units, "syndicate start units")
+            for runner in runners
+        ]
 
         season_end = conn.execute(text(SEASON_END_SQL), {"league_id": syndicate.league_id}).scalar()
         round_weeks = weeks(date.today(), season_end) if season_end else []

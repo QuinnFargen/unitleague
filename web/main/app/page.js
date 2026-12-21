@@ -6,7 +6,7 @@ import { getTodayOdds } from "@/lib/api";
 const TOP_BETS = 8;
 
 const FEATURES = [
-  { title: "Fake units, real standings", body: "Every bettor starts with 100 units. No deposits, no cash value, no real money ever." },
+  { title: "Fake units, real standings", body: "You start each league's Open with 100 units. No deposits, no cash value, no real money ever." },
   { title: "Syndicates", body: "Start a league with friends or join a public one. Everyone gets the same starting units; best balance wins." },
   { title: "Real odds", body: "Picks use the best real sportsbook prices for NBA, NFL, MLB, NHL and college games." },
   { title: "Juice", body: "Add enhancements to your runner that boost odds, stakes or payouts. Juice that works for you, not the book." },

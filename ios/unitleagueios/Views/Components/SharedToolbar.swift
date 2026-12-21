@@ -432,7 +432,6 @@ struct TabToolbar: ViewModifier {
     @AppStorage("profileSymbol")       private var profileSymbol: String       = ProfileOption.symbols[0]
     @AppStorage("leagueSymbol")        private var leagueSymbol: String        = "person.circle.fill"
     @AppStorage("leagueColorName")     private var leagueColorName: String     = AccentOption.allCases[0].rawValue
-    @AppStorage("userUnits")           private var userUnits: Int              = 100
     @AppStorage("bettorId")            private var bettorId: Int               = 0
     @AppStorage("selectedSyndicateId") private var selectedSyndicateId: Int    = 0
     @AppStorage("leagueRank")          private var leagueRank: Int             = 0
@@ -443,13 +442,8 @@ struct TabToolbar: ViewModifier {
     private let runnerService = RunnerService()
 
     private func rankLabel(_ rank: Int) -> String {
-        switch rank {
-        case 1:  return "1st"
-        case 2:  return "2nd"
-        case 3:  return "3rd"
-        case let n where n > 3: return "\(n)th"
-        default: return "Last"
-        }
+        guard selectedSyndicateId != 0 else { return "None" }
+        return rank > 0 ? ordinal(rank) : "Last"
     }
 
     private var leagueLeadingItem: some View {
@@ -473,7 +467,7 @@ struct TabToolbar: ViewModifier {
     }
 
     private var displayedBalance: Int {
-        selectedSyndicateId == 0 ? userUnits : Int((currentRunner?.balance ?? 0).rounded())
+        Int((currentRunner?.balance ?? 0).rounded())
     }
 
     private var profileTrailingItem: some View {

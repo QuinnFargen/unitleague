@@ -1,11 +1,12 @@
 import Foundation
 
 class SyndicateService {
-    func fetchSyndicate(syndicateId: Int? = nil, bettorId: Int? = nil) async throws -> [Syndicate] {
+    func fetchSyndicate(syndicateId: Int? = nil, bettorId: Int? = nil, isOpen: Bool? = nil) async throws -> [Syndicate] {
         var components = URLComponents(string: "\(APIClient.baseURL)/mart/syndicate")!
         var queryItems: [URLQueryItem] = []
         if let syndicateId { queryItems.append(URLQueryItem(name: "syndicate_id", value: "\(syndicateId)")) }
         if let bettorId    { queryItems.append(URLQueryItem(name: "bettor_id",    value: "\(bettorId)")) }
+        if let isOpen      { queryItems.append(URLQueryItem(name: "is_open",      value: "\(isOpen)")) }
         if !queryItems.isEmpty { components.queryItems = queryItems }
         guard let url = components.url else { throw URLError(.badURL) }
         // Signed in, the API includes join codes for syndicates this bettor belongs to.

@@ -15,5 +15,11 @@ create table IF NOT EXISTS odd.syndicate(
   insert_ts             timestamp not null default now(),
   syndicate_type        text,
   league_id             smallint,
-  yr                    smallint -- ball.season.yr of the league's season at creation
+  yr                    smallint, -- ball.season.yr of the league's season at creation
+  is_open               boolean not null default false, -- an Open: free, no admin, one per league and season
+  is_completed          boolean not null default false  -- season over, no longer joinable
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_syndicate_open
+    ON odd.syndicate (league_id, yr)
+    WHERE is_open;

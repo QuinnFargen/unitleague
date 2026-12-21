@@ -1057,6 +1057,8 @@ struct TabPicksView: View {
             games = try await fetchedGames
             odds = try await fetchedOdds
         } catch {
+            // A newer load replaced this one and owns the loading and error state.
+            if Task.isCancelled { return }
             errorMessage = error.localizedDescription
         }
         isLoading = false
@@ -1069,7 +1071,7 @@ struct TabPicksView: View {
         allOdds = (try? await fetchedOdds) ?? []
     }
 
-    /// League-bound syndicates lock the Picks league filter; Solo Loser / unbound shows every league.
+    /// League-bound syndicates lock the Picks league filter; none selected or unbound shows every league.
     private func loadSyndicateLeague() async {
         let leagueId = selectedSyndicateId == 0 ? nil
             : (try? await syndicateService.fetchSyndicate(syndicateId: selectedSyndicateId, bettorId: nil))?.first?.leagueId
@@ -1119,6 +1121,7 @@ struct TabPicksView: View {
         )
     }
 
+    /// Label for old bets placed outside any syndicate, before Opens replaced that.
     private var soloSyndicate: Syndicate {
         Syndicate(
             syndicateId: 0,

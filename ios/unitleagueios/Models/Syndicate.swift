@@ -17,6 +17,10 @@ struct Syndicate: Codable, Identifiable {
     let syndicateType: String?
     let leagueId: Int?
     let yr: Int?
+    /// An Open: free, no admin, one per league and season.
+    let isOpen: Bool
+    /// Season over; an Open can no longer be joined.
+    let isCompleted: Bool
     /// Position in the bettor's Syndicate tab (from their runner row); nil means hidden.
     var sortOrder: Int?
 
@@ -39,6 +43,8 @@ struct Syndicate: Codable, Identifiable {
         case syndicateType = "syndicate_type"
         case leagueId = "league_id"
         case yr
+        case isOpen = "is_open"
+        case isCompleted = "is_completed"
         case sortOrder = "sort_order"
     }
 
@@ -59,6 +65,8 @@ struct Syndicate: Codable, Identifiable {
         try c.encodeIfPresent(syndicateType, forKey: .syndicateType)
         try c.encodeIfPresent(leagueId, forKey: .leagueId)
         try c.encodeIfPresent(yr, forKey: .yr)
+        try c.encode(isOpen, forKey: .isOpen)
+        try c.encode(isCompleted, forKey: .isCompleted)
         try c.encodeIfPresent(sortOrder, forKey: .sortOrder)
     }
 
@@ -84,6 +92,8 @@ struct Syndicate: Codable, Identifiable {
         syndicateType = try c.decodeIfPresent(String.self, forKey: .syndicateType)
         leagueId = try c.decodeIfPresent(Int.self, forKey: .leagueId)
         yr = try c.decodeIfPresent(Int.self, forKey: .yr)
+        isOpen = try c.decodeIfPresent(Bool.self, forKey: .isOpen) ?? false
+        isCompleted = try c.decodeIfPresent(Bool.self, forKey: .isCompleted) ?? false
         sortOrder = try c.decodeIfPresent(Int.self, forKey: .sortOrder)
     }
 }
@@ -107,6 +117,8 @@ extension Syndicate {
         syndicateType: String? = nil,
         leagueId: Int? = nil,
         yr: Int? = nil,
+        isOpen: Bool = false,
+        isCompleted: Bool = false,
         sortOrder: Int? = 1
     ) {
         self.syndicateId = syndicateId
@@ -124,6 +136,8 @@ extension Syndicate {
         self.syndicateType = syndicateType
         self.leagueId = leagueId
         self.yr = yr
+        self.isOpen = isOpen
+        self.isCompleted = isCompleted
         self.sortOrder = sortOrder
     }
 }

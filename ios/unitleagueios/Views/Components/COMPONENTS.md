@@ -78,18 +78,53 @@ Reusable views used across the app's tab structure. Each file ends with a `#Prev
 
 ## ViewSyndicate
 
-**Purpose:** Syndicate detail page — member leaderboard ranked by unit balance, admin edit access, select/deselect as active syndicate.
+**Purpose:** Syndicate detail page — top 10 standings, active bets, 10 most recent completed bets, admin edit access, Join League (running Opens and unstarted public syndicates), select/deselect as active syndicate.
 
 **Models:** `Syndicate`, `Runner`
 
-**Data source:** `RunnerService.fetchRunner(syndicateId:)` on `.task`. `Syndicate` is passed in by parent.
+**Data source:** `RunnerService.fetchRunner(syndicateId:)` and `TxnService` on `.task`. `Syndicate` is passed in by parent.
 
 **Used in:**
-- `TabSyndicateView` (NavigationLink destination from syndicate list)
+- `TabSyndicateView` (NavigationLink destination from the Opens row and syndicate list)
+- `SheetSyndicateJoin` (public syndicate list)
 
-**Sub-components:** `RunnerRow` (private), `SheetSyndicateEdit`, `SheetSyndicateStart`
+**Sub-components:** `StandingsList`, `SyndicateBetRow`, `ViewSyndicateStandings`, `ViewSyndicateBets`, `SheetSyndicateEdit`, `SheetSyndicateStart`
 
 **Environment:** `AppTheme`, `@AppStorage("bettorId")`, `@AppStorage("selectedSyndicateId")`, `@AppStorage("leagueSymbol")`, `@AppStorage("leagueColorName")`, `@AppStorage("leagueRank")`
+
+---
+
+## ViewSyndicateStandings
+
+**Purpose:** Every runner in a syndicate, ranked. Also holds `StandingsList` and `RunnerRow`, shared with `ViewSyndicate`.
+
+**Models:** `Runner`
+
+**Data source:** Passed in by parent, already sorted — no network calls.
+
+**Used in:**
+- `ViewSyndicate` ("Full Standings", shown above 10 runners)
+
+**Sub-components:** `StandingsList`, `RunnerRow`, `SheetRunner`
+
+**Environment:** `AppTheme`, `@AppStorage("bettorId")`
+
+---
+
+## ViewSyndicateBets
+
+**Purpose:** All of a syndicate's completed bets, a week at a time (every bet when the season has no weeks). Also holds `SyndicateBetRow`, shared with `ViewSyndicate`.
+
+**Models:** `Syndicate`, `Txn`, `Runner`, `Week`
+
+**Data source:** Bets and runners passed in by parent; weeks from `SyndicateWeeksStore` on `.task`.
+
+**Used in:**
+- `ViewSyndicate` ("All Bets", shown above 10 completed bets)
+
+**Sub-components:** `WeekNavigationHeader`, `SyndicateBetRow`, `CardBetSlim`
+
+**Environment:** `AppTheme`
 
 ---
 

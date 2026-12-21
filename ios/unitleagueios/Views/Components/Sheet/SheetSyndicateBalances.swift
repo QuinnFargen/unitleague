@@ -10,8 +10,6 @@ struct SheetSyndicateBalances: View {
     @EnvironmentObject private var theme: AppTheme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
-    @AppStorage("profileSymbol") private var profileSymbol: String = ProfileOption.symbols[0]
-    @AppStorage("userUnits")     private var userUnits: Int         = 100
 
     let bettorId: Int
     var mockData: (syndicates: [Syndicate], runners: [Int: Runner], txns: [Txn])? = nil
@@ -37,31 +35,6 @@ struct SheetSyndicateBalances: View {
         txns(for: syndicateId).reduce(0) { $0 + $1.unit * ($1.price ?? 0) }
     }
 
-    private var soloSyndicate: Syndicate {
-        Syndicate(
-            syndicateId: 0,
-            name: "Solo Loser",
-            isPublic: false,
-            createdByBettorId: bettorId,
-            symbol: profileSymbol,
-            color: theme.accentOption.rawValue
-        )
-    }
-
-    private var soloRunner: Runner {
-        Runner(
-            runnerId: 0,
-            bettorId: bettorId,
-            syndicateId: 0,
-            role: "solo",
-            active: true,
-            balance: Double(userUnits),
-            profileName: nil,
-            symbol: profileSymbol,
-            color: theme.accentOption.rawValue
-        )
-    }
-
     var body: some View {
         NavigationStack {
             ZStack {
@@ -70,7 +43,7 @@ struct SheetSyndicateBalances: View {
                 if isLoading {
                     ProgressView()
                 } else if syndicates.isEmpty {
-                    Text("No syndicates found.")
+                    Text("Join an Open or a syndicate from the Syndicate tab to get units.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 } else {
@@ -163,11 +136,9 @@ struct SheetSyndicateBalances: View {
         let visible = raw
             .filter { !$0.isHidden && seen.insert($0.syndicateId).inserted }
             .sorted { ($0.sortOrder ?? .max, $0.syndicateId) < ($1.sortOrder ?? .max, $1.syndicateId) }
-        syndicates = [soloSyndicate] + visible
+        syndicates = visible
         let runnerList = (try? await runnersTask) ?? []
-        var runnerMap = Dictionary(runnerList.map { ($0.syndicateId, $0) }, uniquingKeysWith: { first, _ in first })
-        runnerMap[0] = soloRunner
-        runners = runnerMap
+        runners = Dictionary(runnerList.map { ($0.syndicateId, $0) }, uniquingKeysWith: { first, _ in first })
         activeTxns = (try? await txnsTask) ?? []
     }
 }

@@ -13,8 +13,6 @@ struct SheetSyndicateSelector: View {
     @EnvironmentObject private var theme: AppTheme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
-    @AppStorage("profileSymbol") private var profileSymbol: String = ProfileOption.symbols[0]
-    @AppStorage("customUserName") private var customUserName: String = ""
 
     let bettorId: Int
     @Binding var selectedSyndicateId: Int
@@ -39,44 +37,14 @@ struct SheetSyndicateSelector: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .padding()
+                } else if syndicates.isEmpty {
+                    Text("Join an Open or a syndicate from the Syndicate tab to start betting.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(32)
                 } else {
                     List {
-                        Button {
-                            selectedSyndicateId = 0
-                            leagueSymbol = profileSymbol
-                            leagueColorName = theme.accentOption.rawValue
-                            leagueRank = 0
-                            dismiss()
-                        } label: {
-                            HStack(spacing: 14) {
-                                Image(systemName: profileSymbol)
-                                    .font(.title2)
-                                    .foregroundStyle(theme.accent)
-                                    .frame(width: 40, height: 40)
-
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text("Solo Loser")
-                                        .foregroundStyle(theme.primaryText(colorScheme))
-
-                                    if !customUserName.isEmpty {
-                                        HStack(spacing: 4) {
-                                            Image(systemName: profileSymbol)
-                                            Text(customUserName)
-                                        }
-                                        .font(.caption2)
-                                        .foregroundStyle(.secondary)
-                                    }
-                                }
-
-                                Spacer()
-
-                                if selectedSyndicateId == 0 {
-                                    Image(systemName: "checkmark")
-                                        .foregroundStyle(theme.accent)
-                                }
-                            }
-                        }
-
                         ForEach(syndicates) { syndicate in
                             let iconName = syndicate.symbol ?? "person.3.fill"
                             let iconColor = ProfileOption.color(for: syndicate.color ?? "")

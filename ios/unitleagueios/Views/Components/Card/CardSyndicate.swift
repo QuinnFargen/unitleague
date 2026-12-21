@@ -157,7 +157,7 @@ struct CardSyndicate: View {
             CardSyndicate(syndicate: Mock.syndicate, style: .compact, isSelected: true)
             CardSyndicate(syndicate: Mock.syndicate2, style: .compact, isSelected: false)
             CardSyndicate(
-                syndicate: Syndicate(syndicateId: 0, name: "Solo Loser", isPublic: false, symbol: "person.fill", color: "Green"),
+                syndicate: Syndicate(syndicateId: 7, name: "NFL Open", symbol: "american.football", color: "Green", leagueId: 2, yr: 2026, isOpen: true),
                 style: .compact,
                 isSelected: false
             )

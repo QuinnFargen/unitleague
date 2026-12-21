@@ -11,6 +11,9 @@ struct League: Codable, Identifiable {
     let status: String
     let seasonStartDt: String?
     let lastSchedDt: String?
+    /// This league's newest Open; a finished one stays until the next season's exists.
+    var openSyndicateId: Int? = nil
+    var isOpen: Bool? = nil
 
     enum CodingKeys: String, CodingKey {
         case id = "league_id"
@@ -19,6 +22,8 @@ struct League: Codable, Identifiable {
         case yrData       = "yr_data"
         case seasonStartDt = "season_start_dt"
         case lastSchedDt   = "lastscheddate"
+        case openSyndicateId = "open_syndicate_id"
+        case isOpen        = "is_open"
     }
 
     var sportIcon: String { League.sportIcon(for: id) }

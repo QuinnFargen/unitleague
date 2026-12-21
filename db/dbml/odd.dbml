@@ -26,6 +26,7 @@ Table odd.bettor {
   favorite_team_id int [note: 'ball.team.team_id']
   membership varchar(20) [not null, default: 'free', note: "'free' | 'pro'"]
   prepaid_syndicates int [not null, default: 1, note: "syndicates left to start; the first is free, 'pro' never spends it"]
+  open_season_ids "int[]" [not null, default: `'{}'`, note: 'ball.season.season_id of each Open joined']
 }
 
 Table odd.syndicate {
@@ -46,6 +47,12 @@ Table odd.syndicate {
   syndicate_type text
   league_id smallint [note: 'ball.league.league_id']
   yr smallint [note: 'ball.season.yr of the league season at creation']
+  is_open boolean [not null, default: false, note: 'an Open: free, no admin, one per league and season']
+  is_completed boolean [not null, default: false, note: 'season over, no longer joinable']
+
+  indexes {
+    (league_id, yr) [unique, note: 'where is_open']
+  }
 }
 
 Table odd.runner {

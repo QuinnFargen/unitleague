@@ -11,8 +11,7 @@ struct TabSyndicateView: View {
     @AppStorage("leagueRank")          private var leagueRank: Int = 0
 
     @State private var syndicates: [Syndicate] = SyndicateCache.load()
-    @State private var leagues: [League] = []
-    @State private var opens: [Int: Syndicate] = [:]
+    @State private var leagueOpens: [LeagueOpen] = []
     @State private var isLoading = false
     @State private var fetchError: String?
     @State private var showingJoin = false
@@ -23,7 +22,7 @@ struct TabSyndicateView: View {
 
     private var visibleSyndicates: [Syndicate] {
         syndicates
-            .filter { !$0.isHidden }
+            .filter { !$0.isHidden && !$0.isOpen }
             .sorted { ($0.sortOrder ?? .max, $0.syndicateId) < ($1.sortOrder ?? .max, $1.syndicateId) }
     }
 
@@ -74,7 +73,17 @@ struct TabSyndicateView: View {
     private var syndicateList: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
-                opensRow
+                if !leagueOpens.isEmpty {
+                    CardOpens(leagueOpens: leagueOpens, selectedSyndicateId: selectedSyndicateId) { open, capsule in
+                        if let open {
+                            NavigationLink(destination: ViewSyndicate(syndicate: open)) { capsule }
+                                .buttonStyle(.plain)
+                        } else {
+                            capsule
+                        }
+                    }
+                    .padding(.bottom, 10)
+                }
 
                 Text("Syndicates")
                     .font(.headline)
@@ -101,7 +110,7 @@ struct TabSyndicateView: View {
                         .buttonStyle(.plain)
                     }
                 } else {
-                    Text(syndicates.isEmpty ? "You're not in any syndicates yet. Tap a green Open above to join one free." : "All your syndicates are hidden.")
+                    Text(emptyText)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -114,45 +123,11 @@ struct TabSyndicateView: View {
         }
     }
 
-    /// One symbol per league: green while its Open is on, red when it's over or doesn't exist yet.
-    @ViewBuilder
-    private var opensRow: some View {
-        if !leagues.isEmpty {
-            Text("Opens")
-                .font(.headline)
-                .foregroundStyle(.secondary)
-
-            HStack(spacing: 8) {
-                ForEach(leagues) { league in
-                    if let open = league.openSyndicateId.flatMap({ opens[$0] }) {
-                        NavigationLink(destination: ViewSyndicate(syndicate: open)) { openSymbol(league) }
-                            .buttonStyle(.plain)
-                    } else {
-                        openSymbol(league)
-                    }
-                }
-            }
-            .padding(.bottom, 10)
-        }
-    }
-
-    private func openSymbol(_ league: League) -> some View {
-        let isOpen = league.isOpen ?? false
-        let tint = isOpen ? theme.win : theme.loss
-        return VStack(spacing: 4) {
-            Image(systemName: league.sportIcon)
-                .font(.title3)
-                .frame(height: 24)
-            Text(league.abbr)
-                .font(.caption2.weight(.semibold))
-        }
-        .foregroundStyle(tint)
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
-        .background(tint.opacity(0.15))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(league.abbr) Open, \(isOpen ? "open" : "closed")")
+    private var emptyText: String {
+        if !hiddenSyndicates.isEmpty { return "All your syndicates are hidden." }
+        return syndicates.isEmpty
+            ? "You're not in any syndicates yet. Tap a green Open above to join one free."
+            : "Join or create a syndicate to play with friends."
     }
 
     /// Drag to reorder; eye buttons hide/unhide. Hidden syndicates stay listed here so they can be added back.
@@ -261,11 +236,7 @@ struct TabSyndicateView: View {
     }
 
     private func loadOpens() async {
-        async let leaguesTask = try? LeagueService().fetchLeagues()
-        async let opensTask = try? service.fetchSyndicate(isOpen: true)
-        let (fetchedLeagues, fetchedOpens) = await (leaguesTask, opensTask)
-        if let fetchedLeagues { leagues = fetchedLeagues.sorted { $0.id < $1.id } }
-        if let fetchedOpens { opens = Dictionary(uniqueKeysWithValues: fetchedOpens.map { ($0.syndicateId, $0) }) }
+        if let fetched = try? await service.fetchLeagueOpens() { leagueOpens = fetched }
     }
 
     private func load() async {

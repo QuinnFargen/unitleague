@@ -156,7 +156,7 @@ struct ViewLeagueSched: View {
 
 // MARK: - GameDatesCache
 
-private enum GameDatesCache {
+enum GameDatesCache {
     private static func key(leagueId: Int) -> String { "cachedGameDates_\(leagueId)" }
 
     static func load(leagueId: Int) -> [LeagueGameDate] {

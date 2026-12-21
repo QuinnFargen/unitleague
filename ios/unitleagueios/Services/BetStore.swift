@@ -29,7 +29,8 @@ final class BetStore: ObservableObject {
                 awayAbbr: leg.awayAbbr, homeAbbr: leg.homeAbbr,
                 gameTime: leg.gameTime, gameDate: leg.gameDate,
                 bettorId: leg.bettorId, syndicateId: leg.syndicateId,
-                parlayGroupId: groupId
+                parlayGroupId: groupId, homeTeamId: leg.homeTeamId, awayTeamId: leg.awayTeamId,
+                leagueId: leg.leagueId
             )
             bookmarks.append(tagged)
         }

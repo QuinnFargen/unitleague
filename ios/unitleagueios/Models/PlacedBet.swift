@@ -17,11 +17,13 @@ struct PlacedBet: Codable, Identifiable {
     let parlayGroupId: UUID? // nil = straight bet; shared UUID identifies parlay legs
     let homeTeamId: Int?
     let awayTeamId: Int?
+    let leagueId: Int?
 
     init(id: UUID = UUID(), betHash: String, type: String, side: String, price: Double,
          points: Double?, units: Double, awayAbbr: String, homeAbbr: String,
          gameTime: String?, gameDate: String?, bettorId: Int, syndicateId: Int,
-         parlayGroupId: UUID? = nil, homeTeamId: Int? = nil, awayTeamId: Int? = nil) {
+         parlayGroupId: UUID? = nil, homeTeamId: Int? = nil, awayTeamId: Int? = nil,
+         leagueId: Int? = nil) {
         self.id            = id
         self.betHash       = betHash
         self.type          = type
@@ -38,6 +40,7 @@ struct PlacedBet: Codable, Identifiable {
         self.parlayGroupId = parlayGroupId
         self.homeTeamId    = homeTeamId
         self.awayTeamId    = awayTeamId
+        self.leagueId      = leagueId
     }
 
     var displayLabel: String {
@@ -68,7 +71,8 @@ extension PlacedBet {
             syndicateId:   syndicateId,
             parlayGroupId: parlayGroupId,
             homeTeamId:    selected.homeTeamId,
-            awayTeamId:    selected.awayTeamId
+            awayTeamId:    selected.awayTeamId,
+            leagueId:      selected.leagueId
         )
     }
 }

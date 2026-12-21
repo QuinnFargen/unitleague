@@ -15,6 +15,7 @@ func selectedBet(from txn: Txn) -> SelectedBet {
         gameDate: txn.gameDate,
         team:     txn.team,
         unit:     txn.unit,
+        leagueId: txn.leagueId,
         unitEnhanced:  txn.unitEnhanced,
         priceEnhanced: txn.priceEnhanced,
         homeScore: txn.homeScore,

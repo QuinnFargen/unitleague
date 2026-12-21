@@ -97,14 +97,23 @@ struct SheetSyndicateSelector: View {
                                         Text(syndicate.name)
                                             .foregroundStyle(theme.primaryText(colorScheme))
 
-                                        if let mine = myRunners[syndicate.syndicateId] {
-                                            HStack(spacing: 4) {
+                                        HStack(spacing: 4) {
+                                            if let mine = myRunners[syndicate.syndicateId] {
                                                 Image(systemName: mine.symbol ?? "person.fill")
                                                 Text(mine.profileName ?? "")
                                             }
-                                            .font(.caption2)
-                                            .foregroundStyle(.secondary)
+                                            if let leagueId = syndicate.leagueId {
+                                                tagCapsule {
+                                                    Image(systemName: League.sportIcon(for: leagueId))
+                                                    if let yr = syndicate.yr { Text(String(yr)) }
+                                                }
+                                            }
+                                            if let type = syndicate.syndicateType {
+                                                tagCapsule { Text(type) }
+                                            }
                                         }
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
                                     }
 
                                     Spacer()
@@ -130,6 +139,16 @@ struct SheetSyndicateSelector: View {
             }
             .task { await load() }
         }
+    }
+
+    /// Matches `CardSyndicate`'s compact tag capsules.
+    private func tagCapsule<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        HStack(spacing: 3) { content() }
+            .font(.caption2.weight(.semibold))
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .background(theme.cardBackgroundProminent(colorScheme))
+            .clipShape(Capsule())
     }
 
     private func load() async {

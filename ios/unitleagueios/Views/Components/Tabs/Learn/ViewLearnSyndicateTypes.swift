@@ -41,8 +41,8 @@ struct ViewLearnSyndicateTypes: View {
                 "**Private** syndicates need the short code, plus a password if the admin set one.",
             ])
 
-            LearnHeading("Solo")
-            LearnText("Not in a syndicate? Your picks still count under **Solo Loser**, your personal league of one. It's a private record of how you'd do on your own.")
+            LearnHeading("Opens")
+            LearnText("Not in a syndicate? Join an **Open**. Every league has one each season, it's free, anyone can enter, and you start with **100 units**.")
 
             LearnHeading("Sports leagues")
             LearnText("A syndicate can be limited to certain sports leagues (**NBA**, **NFL**, **NHL**, **MLB**, **CFB**, **CBB**). Leaving them all unselected allows every league.")

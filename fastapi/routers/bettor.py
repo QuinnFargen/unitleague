@@ -33,7 +33,7 @@ def create_bettor(bettor: BettorCreate):
                 email       = COALESCE(odd.bettor.email, EXCLUDED.email),
                 apple_name  = COALESCE(EXCLUDED.apple_name,  odd.bettor.apple_name),
                 last_login_ts = now()
-        RETURNING *, (xmax = 0) AS is_new
+        RETURNING *
     """
     return _upsert_bettor(q, params)
 
@@ -52,21 +52,16 @@ def create_google_bettor(bettor: BettorGoogleCreate):
                 email        = COALESCE(odd.bettor.email, EXCLUDED.email),
                 google_name  = COALESCE(EXCLUDED.google_name,  odd.bettor.google_name),
                 last_login_ts = now()
-        RETURNING *, (xmax = 0) AS is_new
+        RETURNING *
     """
     return _upsert_bettor(q, params)
 
 
 def _upsert_bettor(q: str, params: dict) -> dict:
-    """Run an upsert RETURNING *, is_new; grant a new bettor their initial units; attach a session token."""
+    """Run an upsert RETURNING * and attach a session token."""
     with engine.begin() as conn:
         row = conn.execute(text(q), params).fetchone()
-        mapping = dict(row._mapping)
-        if mapping.pop("is_new"):
-            conn.execute(text("""
-                INSERT INTO odd.txn (bettor_id, syndicate_id, unit, price, txn_type_id, description)
-                VALUES (:bettor_id, 0, 100, 1.0, 3, 'initial units')
-            """), {"bettor_id": mapping["bettor_id"]})
+    mapping = dict(row._mapping)
     mapping["session_token"] = issue_session_token(mapping["bettor_id"])
     return mapping
 

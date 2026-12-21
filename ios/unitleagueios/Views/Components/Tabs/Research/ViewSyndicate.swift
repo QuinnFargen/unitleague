@@ -24,24 +24,26 @@ struct ViewSyndicate: View {
     @State private var isJoiningPublic = false
     @State private var joinPublicError: String?
     @State private var selectedRunner: Runner?
-    @StateObject private var weeksStore = SyndicateWeeksStore()
-    @State private var selectedWeekId: Int?
+    @State private var hasLoadedRunners = false
+
+    /// Standings and completed bets show this many before linking to the full list.
+    private static let previewCount = 10
 
     private var currentRunner: Runner? { runners.first(where: { $0.bettorId == bettorId }) }
     private var isAdmin: Bool { currentRunner?.role == "admin" }
-    private var canJoinPublic: Bool { currentRunner == nil && syndicate.isPublic && !syndicate.isStarted }
+    /// Opens take runners all season; other public syndicates only until they start.
+    private var canJoinPublic: Bool {
+        guard hasLoadedRunners, currentRunner == nil else { return false }
+        return syndicate.isOpen ? !syndicate.isCompleted : syndicate.isPublic && !syndicate.isStarted
+    }
 
     private var sortedRunners: [Runner] {
         runners.sorted { ($0.balance ?? 0) > ($1.balance ?? 0) }
     }
 
-    private func ordinal(_ n: Int) -> String {
-        switch n {
-        case 1:  return "1st"
-        case 2:  return "2nd"
-        case 3:  return "3rd"
-        default: return "\(n)th"
-        }
+    /// Newest first.
+    private var recentBets: [Txn] {
+        completedBets.sorted { ($0.gameDate ?? "", $0.insertDt ?? "") > ($1.gameDate ?? "", $1.insertDt ?? "") }
     }
 
     var body: some View {
@@ -68,26 +70,11 @@ struct ViewSyndicate: View {
                                 .foregroundStyle(.secondary)
                                 .padding(.horizontal, 4)
 
-                            VStack(spacing: 0) {
-                                ForEach(Array(sortedRunners.enumerated()), id: \.element.id) { index, runner in
-                                    Button {
-                                        selectedRunner = runner
-                                    } label: {
-                                        RunnerRow(
-                                            rank: index + 1,
-                                            runner: runner,
-                                            isCurrentUser: runner.bettorId == bettorId,
-                                            ordinal: ordinal
-                                        )
-                                    }
-                                    .buttonStyle(.plain)
-                                    if index < sortedRunners.count - 1 {
-                                        Divider().padding(.horizontal, 16)
-                                    }
-                                }
+                            StandingsList(runners: Array(sortedRunners.prefix(Self.previewCount)), selectedRunner: $selectedRunner)
+
+                            if sortedRunners.count > Self.previewCount {
+                                moreLink("Full Standings") { ViewSyndicateStandings(runners: sortedRunners) }
                             }
-                            .background(theme.cardBackground(colorScheme))
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
                         }
                         .padding(.horizontal, 16)
                     }
@@ -127,13 +114,15 @@ struct ViewSyndicate: View {
                             }
                             .padding(.horizontal, 4)
 
-                            if !weeksStore.weeks.isEmpty {
-                                WeekNavigationHeader(weeks: weeksStore.weeks, selectedWeekId: $selectedWeekId)
+                            VStack(spacing: 8) {
+                                ForEach(recentBets.prefix(Self.previewCount)) { txn in
+                                    betRow(txn)
+                                }
                             }
 
-                            VStack(spacing: 8) {
-                                ForEach(completedBets.filter { $0.weekId == selectedWeekId }) { txn in
-                                    betRow(txn)
+                            if completedBets.count > Self.previewCount {
+                                moreLink("All Bets") {
+                                    ViewSyndicateBets(syndicate: syndicate, bets: recentBets, runners: runners)
                                 }
                             }
                         }
@@ -161,10 +150,7 @@ struct ViewSyndicate: View {
                                 leagueColorName = AccentOption.allCases[0].rawValue
                                 leagueRank = 0
                             } else {
-                                selectedSyndicateId = syndicate.syndicateId
-                                leagueSymbol = syndicate.symbol ?? "person.3.fill"
-                                leagueColorName = syndicate.color ?? AccentOption.allCases[0].rawValue
-                                leagueRank = rankInSyndicate()
+                                select()
                             }
                         } label: {
                             Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
@@ -175,7 +161,7 @@ struct ViewSyndicate: View {
                 }
             }
         }
-        .task { await loadAll() }
+        .task { await load() }
         .sheet(isPresented: $showingEdit) {
             SheetSyndicateEdit(syndicate: $syndicate)
         }
@@ -199,6 +185,7 @@ struct ViewSyndicate: View {
         joinPublicError = nil
         do {
             _ = try await SyndicateService().joinSyndicate(bettorId: bettorId, code: code)
+            if selectedSyndicateId == 0 { select() }  // nothing picked yet, so bet here
             if let onJoined {
                 onJoined()
             } else {
@@ -223,7 +210,7 @@ struct ViewSyndicate: View {
                 withAnimation(.snappy) { capsulesExpanded.toggle() }
             }
 
-            if isAdmin && !syndicate.isStarted {
+            if isAdmin && !syndicate.isStarted && !syndicate.isOpen {
                 Button {
                     showingStart = true
                 } label: {
@@ -250,7 +237,7 @@ struct ViewSyndicate: View {
                         if isJoiningPublic {
                             ProgressView().scaleEffect(0.7)
                         }
-                        Text("Join this league")
+                        Text("Join League")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(theme.accent)
                     }
@@ -266,19 +253,28 @@ struct ViewSyndicate: View {
         .padding(.top, 16)
     }
 
-    @ViewBuilder
     private func betRow(_ txn: Txn) -> some View {
-        let card = CardBetSlim(txn: txn, runner: runners.first(where: { $0.bettorId == txn.bettorId }), showEnhanced: showEnhanced)
-        if let gameId = txn.gameId {
-            NavigationLink {
-                ViewGameDetailLoader(gameId: gameId)
-            } label: {
-                card
-            }
-            .buttonStyle(.plain)
-        } else {
-            card
+        SyndicateBetRow(txn: txn, runner: runners.first { $0.bettorId == txn.bettorId }, showEnhanced: showEnhanced)
+    }
+
+    private func moreLink<Destination: View>(_ title: String, @ViewBuilder destination: () -> Destination) -> some View {
+        NavigationLink(destination: destination()) {
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(theme.accent)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 10)
+                .background(theme.accent.opacity(0.12))
+                .clipShape(Capsule())
         }
+    }
+
+    /// Makes this the active syndicate new bets go to.
+    private func select() {
+        selectedSyndicateId = syndicate.syndicateId
+        leagueSymbol = syndicate.symbol ?? "person.3.fill"
+        leagueColorName = syndicate.color ?? AccentOption.allCases[0].rawValue
+        leagueRank = rankInSyndicate()
     }
 
     private func rankInSyndicate() -> Int {
@@ -289,39 +285,18 @@ struct ViewSyndicate: View {
         return 0
     }
 
-    private func loadAll() async {
-        await load()
-        await weeksStore.load(syndicateId: syndicate.syndicateId, leagueIds: resolvedLeagueIds())
-        updateDefaultWeekIfNeeded()
-    }
-
-    /// Falls back to the leagues actually being bet on when the syndicate has no `league_id`
-    /// (e.g. Solo Loser or older syndicates), so the week list can still resolve instead of
-    /// silently staying empty.
-    private func resolvedLeagueIds() -> [Int]? {
-        if let id = syndicate.leagueId { return [id] }
-        let fromBets = Set(completedBets.compactMap(\.leagueId)).union(activeBets.compactMap(\.leagueId))
-        return fromBets.isEmpty ? nil : Array(fromBets)
-    }
-
-    private func updateDefaultWeekIfNeeded() {
-        guard selectedWeekId == nil else { return }
-        selectedWeekId = weeksStore.weeks
-            .filter { week in completedBets.contains { $0.weekId == week.weekId } }
-            .max { $0.weekStartDt < $1.weekStartDt }?
-            .weekId
-    }
-
     private func load() async {
-        isLoading = true
+        isLoading = runners.isEmpty  // a reload keeps the list, and the scroll position
         fetchError = nil
         do {
             async let runnersTask = RunnerService().fetchRunner(syndicateId: syndicate.syndicateId)
             async let betsTask = TxnService().fetchActiveBets(syndicateId: syndicate.syndicateId)
             async let completedTask = TxnService().fetchCompletedBets(syndicateId: syndicate.syndicateId)
             runners = try await runnersTask
+            hasLoadedRunners = true
             activeBets = (try? await betsTask) ?? []
-            completedBets = (try? await completedTask) ?? []
+            // /mart/txn also returns unit grants and ungraded bets.
+            completedBets = ((try? await completedTask) ?? []).filter { $0.txnType != "unit" && $0.won != nil }
             if selectedSyndicateId == syndicate.syndicateId {
                 leagueRank = rankInSyndicate()
             }
@@ -329,70 +304,6 @@ struct ViewSyndicate: View {
             fetchError = error.localizedDescription
         }
         isLoading = false
-    }
-}
-
-// MARK: - RunnerRow
-
-private struct RunnerRow: View {
-    @EnvironmentObject private var theme: AppTheme
-    @Environment(\.colorScheme) private var colorScheme
-    let rank: Int
-    let runner: Runner
-    let isCurrentUser: Bool
-    let ordinal: (Int) -> String
-
-    private func badge(_ text: String, prominent: Bool) -> some View {
-        Text(text)
-            .font(.caption2.weight(.semibold))
-            .fixedSize()
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .foregroundStyle(prominent ? theme.accent : .secondary)
-            .background(prominent ? theme.accent.opacity(0.15) : theme.cardBackgroundProminent(colorScheme))
-            .clipShape(Capsule())
-    }
-
-    var body: some View {
-        HStack(spacing: 14) {
-            Text(ordinal(rank))
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .frame(width: 28, alignment: .leading)
-
-            Image(systemName: runner.symbol ?? "person.fill")
-                .font(.title2)
-                .foregroundStyle(ProfileOption.color(for: runner.color ?? ""))
-
-            HStack(spacing: 6) {
-                Text(runner.profileName ?? "Unknown")
-                    .font(.body).fontWeight(isCurrentUser ? .semibold : .regular)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
-                    .foregroundStyle(theme.primaryText(colorScheme))
-
-                if runner.role == "admin" {
-                    badge("admin", prominent: true)
-                }
-                if runner.isPro {
-                    badge("degen", prominent: true)
-                }
-            }
-            .layoutPriority(1)
-
-            Spacer()
-
-            HStack(spacing: 3) {
-                Image(systemName: "nairasign.circle.fill")
-                Text(txnWagerLabel(runner.balance ?? 0)).fontWeight(.semibold)
-            }
-            .font(.subheadline)
-            .foregroundStyle(theme.primaryText(colorScheme))
-            .fixedSize()
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-        .background(isCurrentUser ? theme.cardBackgroundProminent(colorScheme) : Color.clear)
     }
 }
 

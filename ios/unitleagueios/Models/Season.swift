@@ -6,7 +6,6 @@ struct Season: Codable, Identifiable {
     let leagueId: Int
     let seasonConcat: String?
     let yr: Int
-    let yrVar: String?
     let preDt: String?
     let regStartDt: String?
     let regEndDt: String?
@@ -22,7 +21,6 @@ struct Season: Codable, Identifiable {
         case leagueId = "league_id"
         case seasonConcat = "season_concat"
         case yr
-        case yrVar = "yr_var"
         case preDt = "pre_dt"
         case regStartDt = "reg_start_dt"
         case regEndDt = "reg_end_dt"

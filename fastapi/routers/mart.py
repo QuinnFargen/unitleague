@@ -291,29 +291,33 @@ def get_mart_txn_bets(bettor_id: int = Query(None), syndicate_id: int = Query(No
 # Never returns the join password. The join code is only shown for public syndicates or to
 # an active member (identified by the optional bearer token), since syndicate ids are guessable.
 @router.get("/mart/syndicate")
-def get_syndicate(viewer: ViewerBettor, syndicate_id: int = Query(None), bettor_id: int = Query(None)):
+def get_syndicate(viewer: ViewerBettor, syndicate_id: int = Query(None), bettor_id: int = Query(None),
+                  is_open: bool = Query(None)):
     q = """
         SELECT s.syndicate_id, s.name, s.description, s.is_public, s.max_runner,
                s.created_by_bettor_id, s.symbol, s.color, s.start_units, s.config, s.is_started,
-               s.insert_ts, s.syndicate_type, s.league_id, s.yr,
+               s.insert_ts, s.syndicate_type, s.league_id, s.yr, s.is_open, s.is_completed,
                CASE WHEN s.is_public OR EXISTS (
                         SELECT 1 FROM odd.runner me
                         WHERE me.syndicate_id = s.syndicate_id AND me.bettor_id = :viewer_id AND me.active = true
                     ) THEN s.code END AS code,
                r.sort_order
         FROM odd.syndicate s
-        JOIN odd.runner r ON s.syndicate_id = r.syndicate_id
-        WHERE r.active = true
+        LEFT JOIN odd.runner r ON s.syndicate_id = r.syndicate_id AND r.active = true AND r.bettor_id = :bettor_id
+        WHERE 1=1
     """
-    query_params = {"viewer_id": viewer}
+    query_params = {"viewer_id": viewer, "bettor_id": bettor_id}
 
     if syndicate_id:
         q += " AND s.syndicate_id = :syndicate_id"
         query_params["syndicate_id"] = syndicate_id
 
     if bettor_id:
-        q += " AND r.bettor_id = :bettor_id"
-        query_params["bettor_id"] = bettor_id
+        q += " AND r.runner_id IS NOT NULL"
+
+    if is_open is not None:
+        q += " AND s.is_open = :is_open"
+        query_params["is_open"] = is_open
 
     q += " ORDER BY r.sort_order NULLS LAST, s.syndicate_id"
 
@@ -335,7 +339,7 @@ def get_public_syndicates(bettor_id: int = Query(None), league_id: int = Query(N
                COALESCE(rc.active_runner_count, 0) AS active_runner_count
         FROM odd.syndicate s
         LEFT JOIN runner_counts rc ON rc.syndicate_id = s.syndicate_id
-        WHERE s.is_public = true AND s.is_started = false
+        WHERE s.is_public = true AND s.is_started = false AND s.is_open = false
           AND (s.max_runner IS NULL OR COALESCE(rc.active_runner_count, 0) < s.max_runner)
     """
     query_params = {}

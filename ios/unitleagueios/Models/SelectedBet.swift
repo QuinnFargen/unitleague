@@ -59,17 +59,18 @@ enum BetGuard {
         return now >= start.addingTimeInterval(-cutoff)
     }
 
-    /// A league-bound syndicate only takes bets from its league; Solo Loser / unbound takes all.
+    /// A league-bound syndicate only takes bets from its league; an unbound one takes all.
     static func leagueAllowed(_ leagueId: Int?, syndicate: Syndicate?) -> Bool {
         guard let required = syndicate?.leagueId else { return true }
         return leagueId == required
     }
 
     /// Why a set of legs can't be submitted, or nil when they can.
-    static func blockReason(legs: [(gameTime: String?, leagueId: Int?)], syndicate: Syndicate?, now: Date = .now) -> String? {
+    static func blockReason(legs: [(gameTime: String?, leagueId: Int?)], syndicateId: Int, syndicate: Syndicate?, now: Date = .now) -> String? {
         #if DEBUG
         _ = _betGuardSelfCheck
         #endif
+        if syndicateId == 0 { return "Pick a Syndicate" }
         if legs.contains(where: { gameStarted($0.gameTime, now: now) }) { return "Game has Started" }
         if legs.contains(where: { !leagueAllowed($0.leagueId, syndicate: syndicate) }) { return "Wrong League for Syndicate" }
         return nil

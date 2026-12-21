@@ -29,9 +29,6 @@ struct SheetConfirmBet: View {
     @State private var selectorColorName: String = ""
     @State private var selectorRank: Int = 0
 
-    @AppStorage("profileSymbol") private var profileSymbol: String = ProfileOption.symbols[0]
-    @AppStorage("customUserName") private var customUserName: String = ""
-
     private let runnerService = RunnerService()
     private let syndicateService = SyndicateService()
     private let enhancementService = EnhancementService()
@@ -76,7 +73,7 @@ struct SheetConfirmBet: View {
     }
 
     private var blockReason: String? {
-        BetGuard.blockReason(legs: [(bet.gameTime, bet.leagueId)], syndicate: syndicate)
+        BetGuard.blockReason(legs: [(bet.gameTime, bet.leagueId)], syndicateId: localSyndicateId, syndicate: syndicate)
     }
 
     private func wagerLabel(_ units: Double) -> String {
@@ -325,18 +322,8 @@ struct SheetConfirmBet: View {
 
     private func fetchIdentity() async {
         let sid = localSyndicateId
-        if sid == 0 {
-            syndicate = Syndicate(
-                syndicateId: 0, name: "Solo Loser", isPublic: false,
-                createdByBettorId: bettorId, symbol: profileSymbol, color: theme.accentOption.rawValue
-            )
-            runner = Runner(
-                runnerId: 0, bettorId: bettorId, syndicateId: 0, role: "solo",
-                active: true, balance: nil,
-                profileName: customUserName.isEmpty ? nil : customUserName,
-                symbol: profileSymbol, color: theme.accentOption.rawValue
-            )
-            enhancements = (try? await enhancementService.fetchEnhanced(bettorId: bettorId, syndicateId: sid)) ?? []
+        guard sid != 0 else {
+            (runner, syndicate, enhancements) = (nil, nil, [])
             return
         }
         async let runnerTask    = try? runnerService.fetchRunner(bettorId: bettorId, syndicateId: sid)

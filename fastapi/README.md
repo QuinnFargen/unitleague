@@ -66,7 +66,7 @@ All query params are optional filters.
 
 | Path | Query params | Returns |
 |---|---|---|
-| `/mart/league` | — | Leagues with season status (`preseason`, `regular season`, `playoffs`, `offseason`) |
+| `/mart/league` | — | Leagues with season status (`preseason`, `regular season`, `playoffs`, `offseason`), the newest Open (`open_syndicate_id`) and whether it is running (`is_open`) |
 | `/mart/league_game_dates` | `league_id` | Dates that have games |
 | `/mart/season` | `league_id`, `active` | Seasons |
 | `/mart/week` | `season_id`, `league_id` | Weeks |
@@ -79,8 +79,8 @@ All query params are optional filters.
 | `/mart/game_oddall` | `game_id` | Every bookmaker's price for a game |
 | `/mart/bettor` | `bettor_id` | Bettor summary |
 | `/mart/bettor_league` | `bettor_id` | Bettor results by league |
-| `/mart/syndicate` | `syndicate_id`, `bettor_id` | Syndicates. Never returns the password; the join code only for public syndicates or to an active member (optional bearer token) |
-| `/mart/syndicate/public` | `bettor_id`, `league_id` | Public syndicates to browse |
+| `/mart/syndicate` | `syndicate_id`, `bettor_id`, `is_open` | Syndicates, one row each; `sort_order` only with `bettor_id`. Never returns the password; the join code only for public syndicates or to an active member (optional bearer token) |
+| `/mart/syndicate/public` | `bettor_id`, `league_id` | Public syndicates to browse (not Opens) |
 | `/mart/runner` | `syndicate_id`, `bettor_id`, `competition` (default true) | Runners with balances. With `bettor_id` and `competition`, every runner in that bettor's syndicates |
 | `/mart/txn` | `bettor_id`, `syndicate_id`, `game_id` | Graded transactions |
 | `/mart/txn/bets` | `bettor_id`, `syndicate_id` | Bet history |
@@ -94,18 +94,18 @@ All query params are optional filters.
 
 | Method | Path | Body | Description |
 |---|---|---|---|
-| POST | `/odd/bettor` | `identity_token`, `apple_email?`, `apple_name?` | Sign in with Apple: create or update the bettor for the verified `sub` (a new bettor gets 100 units); returns the bettor plus `session_token` |
+| POST | `/odd/bettor` | `identity_token`, `apple_email?`, `apple_name?` | Sign in with Apple: create or update the bettor for the verified `sub`; returns the bettor plus `session_token` |
 | POST | `/odd/bettor/signin` | — | Update last login; returns the bettor plus a refreshed `session_token` |
 | PATCH | `/odd/bettor/{bettor_id}/profile` | `profile_name?`, `symbol?`, `color?` | Update the bettor's display profile |
 | DELETE | `/odd/bettor/{bettor_id}` | `authorization_code?` | Delete the bettor and all their txns, parlays, runners and enhancements; revoke their Apple token (code is a fresh Sign in with Apple `authorizationCode`, and its `sub` must match). Syndicates they admin pass to the longest-standing remaining member, or are deleted if no one else is active |
 | POST | `/odd/syndicate` | `bettor_id`, `name`, `league_id`, `description?`, `is_public?`, `password?`, `max_runner?`, `start_units?`, `config?`, `syndicate_type?`, `symbol?`, `color?` | Create a syndicate; the creator is added as admin runner |
-| POST | `/odd/syndicate/join/{code}` | `bettor_id`, `password?` | Join by code; checks password and capacity |
+| POST | `/odd/syndicate/join/{code}` | `bettor_id`, `password?` | Join by code; checks password and capacity. For an Open: logs the season on the bettor and grants 100 units; 409 if it's over or already joined |
 | PATCH | `/odd/syndicate/{syndicate_id}` | `name?`, `description?`, `symbol?`, `color?`, `config?`, `max_runner?`, `start_units?` | Update a syndicate (admin only) |
 | PATCH | `/odd/syndicate/{syndicate_id}/start` | `bettor_id`, `paid_count?` | Start the syndicate (admin only): gives each runner `start_units` and spends one `prepaid_syndicates` per free runner; 402 unless `paid_count` equals the number of free runners with none left |
 | PUT | `/odd/runner/order` | `bettor_id`, `syndicate_ids` | Set the order of the bettor's syndicate tabs; omitted ones are hidden |
 | PATCH | `/odd/runner/{runner_id}` | `profile_name?`, `symbol?`, `color?` | Update a runner's profile in one syndicate |
-| POST | `/odd/txn` | `bettor_id`, `syndicate_id`, `bet_hash`, `unit`, `price`, `game_dt?`, `unit_enhanced?`, `price_enhanced?` | Place a straight bet |
-| POST | `/odd/parlay` | `bettor_id`, `syndicate_id`, `unit`, `legs[]` (`bet_hash`, `price`, `price_enhanced?`), `game_dt?`, `unit_enhanced?` | Place a parlay; price = product of leg prices |
+| POST | `/odd/txn` | `bettor_id`, `syndicate_id`, `bet_hash`, `unit`, `price`, `game_dt?`, `unit_enhanced?`, `price_enhanced?` | Place a straight bet; 403 unless the bettor is an active runner in the syndicate |
+| POST | `/odd/parlay` | `bettor_id`, `syndicate_id`, `unit`, `legs[]` (`bet_hash`, `price`, `price_enhanced?`), `game_dt?`, `unit_enhanced?` | Place a parlay; price = product of leg prices; same runner check |
 | PATCH | `/odd/txn/{txn_id}/cancel` | — | Cancel your own pick |
 | POST | `/odd/enhanced` | `bettor_id`, `syndicate_id`, `runner_id`, `enhancement_id`, `option_hash`, `team_id?`, `level?`, `sell_enhanced_id?` | Take a Juice option. At the syndicate's `max_active_edges`, a new Edge needs `sell_enhanced_id` |
 

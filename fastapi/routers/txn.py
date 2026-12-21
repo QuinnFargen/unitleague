@@ -8,8 +8,15 @@ from schemas.txn import TxnCreate, ParlayLeg, ParlayCreate
 router = APIRouter(tags=["txn"])
 
 
-def _check_bets(conn, syndicate_id: int, bet_hashes: list[str]):
-    """Reject bets on games starting within 5 minutes, or outside a league-bound syndicate's league."""
+def _check_bets(conn, bettor_id: int, syndicate_id: int, bet_hashes: list[str]):
+    """Reject bets from outside the syndicate, on games starting within 5 minutes, or outside its league."""
+    syndicate = conn.execute(text("""
+        SELECT s.league_id FROM odd.syndicate s
+        JOIN odd.runner r ON r.syndicate_id = s.syndicate_id
+        WHERE s.syndicate_id = :sid AND r.bettor_id = :bettor_id AND r.active = true
+    """), {"sid": syndicate_id, "bettor_id": bettor_id}).fetchone()
+    if syndicate is None:
+        raise HTTPException(status_code=403, detail="Join the syndicate before betting in it")
     rows = conn.execute(text("""
         SELECT b.league_id, g.game_ts <= now() + interval '5 minutes' AS started
         FROM odd.bet b JOIN mart.game g ON g.game_id = b.game_id
@@ -17,12 +24,8 @@ def _check_bets(conn, syndicate_id: int, bet_hashes: list[str]):
     """), {"hashes": bet_hashes}).fetchall()
     if any(r.started for r in rows):
         raise HTTPException(status_code=400, detail="Game has started")
-    if syndicate_id:
-        league_id = conn.execute(
-            text("SELECT league_id FROM odd.syndicate WHERE syndicate_id = :sid"), {"sid": syndicate_id}
-        ).scalar()
-        if league_id is not None and any(r.league_id != league_id for r in rows):
-            raise HTTPException(status_code=400, detail="Wrong league for syndicate")
+    if syndicate.league_id is not None and any(r.league_id != syndicate.league_id for r in rows):
+        raise HTTPException(status_code=400, detail="Wrong league for syndicate")
 
 
 @router.post("/odd/txn")
@@ -34,7 +37,7 @@ def create_txn(txn: TxnCreate, current: CurrentBettor):
         RETURNING *
     """
     with engine.begin() as conn:
-        _check_bets(conn, txn.syndicate_id, [txn.bet_hash])
+        _check_bets(conn, txn.bettor_id, txn.syndicate_id, [txn.bet_hash])
         row = conn.execute(text(q), txn.model_dump()).fetchone()
         return dict(row._mapping)
 
@@ -49,7 +52,7 @@ def create_parlay(parlay: ParlayCreate, current: CurrentBettor):
         price_mult *= leg.price
 
     with engine.begin() as conn:
-        _check_bets(conn, parlay.syndicate_id, [leg.bet_hash for leg in parlay.legs])
+        _check_bets(conn, parlay.bettor_id, parlay.syndicate_id, [leg.bet_hash for leg in parlay.legs])
         parlay_row = conn.execute(text("""
             INSERT INTO odd.parlay (price_mult, unit_enhanced)
             VALUES (:price_mult, :unit_enhanced)

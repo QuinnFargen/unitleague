@@ -50,6 +50,17 @@ season_start as (
     group by league_id
 ),
 
+-- Newest Open per league. A finished one keeps showing until the next season's exists.
+latest_open as (
+    select distinct on (league_id)
+        league_id,
+        syndicate_id as open_syndicate_id,
+        not is_completed as is_open
+    from {{ source('odd', 'syndicate') }}
+    where is_open
+    order by league_id, yr desc
+),
+
 game_dates_summary as (
     select
         league_id,
@@ -74,11 +85,14 @@ select
         when coalesce(s.status, 'offseason') != 'offseason'
              and coalesce(gd.has_game_today, false)                 then current_date
         else gd.last_game_dt
-    end                                                              as lastscheddate
+    end                                                              as lastscheddate,
+    lo.open_syndicate_id,
+    coalesce(lo.is_open, false)                                      as is_open
 
 from {{ ref('league') }} l
 left join season_status s on s.league_id = l.league_id
 left join season_max_yr my on my.league_id = l.league_id
 left join current_season cs on cs.league_id = l.league_id
 left join season_start ss on ss.league_id = l.league_id
+left join latest_open lo on lo.league_id = l.league_id
 left join game_dates_summary gd on gd.league_id = l.league_id

@@ -16,7 +16,7 @@ struct CardBetSlim: View {
                 .foregroundStyle(ProfileOption.color(for: runner?.color ?? ""))
                 .frame(width: 16)
 
-            Text(betLabel(for: bet))
+            Text(txn.txnType == "parlay" ? "Parlay" : betLabel(for: bet))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(theme.primaryText(colorScheme))
                 .lineLimit(1)

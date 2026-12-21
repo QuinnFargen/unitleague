@@ -12,8 +12,8 @@ This page describes the rules as the code implements them today. Where the code 
 |---|---|
 | **Unit (Ⓝ)** | The play-money currency. |
 | **Bettor** | A user account (Sign in with Apple). |
-| **Wallet** | A bettor's units outside any syndicate (stored as `syndicate_id = 0`). |
 | **Syndicate** | A league of friends, tied to one sport (NFL, NBA, NHL, MLB, CFB or CBB) and season. |
+| **Open** | A free syndicate anyone can join, one per league and season ("NFL Open"). No admin. |
 | **Runner** | A bettor's seat in one syndicate, with its own balance. The same bettor can run in several syndicates. |
 | **Pick** | One bet: a straight bet or a parlay. |
 | **Price** | Decimal odds. A 2 Ⓝ pick at 2.46 returns 4.92 Ⓝ. |
@@ -22,15 +22,24 @@ This page describes the rules as the code implements them today. Where the code 
 
 ## 1. Getting units
 
-- A new bettor gets **100 Ⓝ** in their wallet.
+- Joining an **Open** gives the runner **100 Ⓝ** in it (its `start_units`, or 100 if unset). Other syndicates grant their start units when they start.
+- Units always belong to a syndicate. Older bettors may have picks from before Opens, stored as `syndicate_id = 0` ("Solo Loser"); new picks there are refused.
 - Every unit movement is a row in `odd.txn`. Grants and syndicate start units are `unit` transactions (type 3).
 
 ## 2. Syndicates
 
 1. **Create.** Any bettor can create a syndicate. They become its admin. Settings: name, sport, **type** (H2H, Unit or Survivor, see [Game modes](#6-game-modes)), symbol and colour, public or private (public syndicates can be found and joined by anyone; private ones only with the code), optional password, optional max runners, **start units** (what each runner begins with) and a `config` (e.g. `max_active_edges`).
 2. **Join.** Others join with the syndicate's join code (and password, if set). Joining fails if the syndicate is full.
-3. **Start.** The admin starts the syndicate. Each active runner is given the start units in the syndicate; wallets are not touched. Each runner also needs a paid-for spot: **pro** members are always covered, **free** members spend one of their `prepaid_syndicates` (everyone begins with 1, their free syndicate), and the admin pays $1 for each runner with none left (a placeholder paywall, nothing is charged). Joining costs nothing. Before the start, a runner's balance shows their wallet. Starting also writes the syndicate's **rounds** to `odd.round` (see below).
-4. **Play.** Runners place picks on games in the syndicate's sport. Balances are ranked in the syndicate standings.
+3. **Start.** The admin starts the syndicate. Each active runner is given the start units in the syndicate. Each runner also needs a paid-for spot: **pro** members are always covered, **free** members spend one of their `prepaid_syndicates` (everyone begins with 1, their free syndicate), and the admin pays $1 for each runner with none left (a placeholder paywall, nothing is charged). Joining costs nothing. Before the start, a runner's balance is 0. Starting also writes the syndicate's **rounds** to `odd.round` (see below).
+4. **Play.** Runners place picks on games in the syndicate's sport. Balances are ranked in the syndicate standings. Only the syndicate's own runners can bet in it.
+
+### Opens
+
+An Open is a syndicate with `is_open = true`. There is at most one per league and season, it has no admin and never needs starting, and anyone can look inside without joining.
+
+- **Joining** is free for now, at any point until the Open is marked `is_completed`. Each bettor can join each Open once; `odd.bettor.open_season_ids` logs the seasons (202026 = NFL 2026).
+- **Green or red** on the Syndicate tab comes from `mart.league.is_open`: green while the league's newest Open is running, red when it is completed or there isn't one. A completed Open can still be viewed until the next season's exists.
+- Opens don't write rounds to `odd.round`.
 
 ## 3. Picks
 
@@ -73,7 +82,7 @@ A runner's balance is the sum of their transactions in the syndicate:
 
 | Transaction | Effect on balance |
 |---|---|
-| Unit grant / start units | `+ units` (syndicates started under the old buy-in rule left a negative one in the wallet) |
+| Unit grant / start units | `+ units` |
 | Pick, pending or lost | `− units` |
 | Pick, won | `+ units × price` |
 
